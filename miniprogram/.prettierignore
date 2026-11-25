@@ -1,0 +1,9 @@
+node_modules/
+miniprogram_npm/
+page/common/lib/
+packageComponent/pages/form/editor/assets/
+common/compressed.br
+*.wxs
+project.config.json
+project.private.config.json
+package-lock.json

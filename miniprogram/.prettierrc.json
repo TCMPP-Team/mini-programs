@@ -1,0 +1,12 @@
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "printWidth": 100,
+  "trailingComma": "es5",
+  "endOfLine": "lf",
+  "overrides": [
+    { "files": "*.wxml", "options": { "parser": "html", "htmlWhitespaceSensitivity": "css" } },
+    { "files": "*.wxss", "options": { "parser": "css" } }
+  ]
+}
