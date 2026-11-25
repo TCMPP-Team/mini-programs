@@ -248,7 +248,5 @@
   "embeddedAppIdList": ["wxfdcee92a299bcaf1"],
   "lazyCodeLoading": "requiredComponents",
   "debug": false,
-  "usingComponents": {
-    "auto-text": "./auto-text/index"
-  }
+  "usingComponents": {}
 }
