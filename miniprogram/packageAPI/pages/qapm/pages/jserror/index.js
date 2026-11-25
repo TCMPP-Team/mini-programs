@@ -19,6 +19,7 @@ Page({
     throw new SyntaxError('this is a hard-code Error');
   },
   ReferenceErrorFunc: function () {
+    // eslint-disable-next-line no-undef
     console.log(abc);
   },
   RangeErrorFunc: function () {
@@ -26,6 +27,7 @@ Page({
     console.log(testArr[-1]);
   },
   TypeErrorFunc: function () {
+    // eslint-disable-next-line no-undef
     typeFunc();
   },
   URIErrorFunc: function () {

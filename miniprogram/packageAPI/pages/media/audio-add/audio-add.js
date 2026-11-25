@@ -160,7 +160,7 @@ Page({
     }
   },
   loadAudio(url) {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       wx.request({
         url,
         responseType: 'arraybuffer',

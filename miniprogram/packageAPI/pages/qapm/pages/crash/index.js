@@ -9,10 +9,12 @@ Page({
     });
 
     var txt = 'a';
+    // eslint-disable-next-line no-constant-condition
     while (1) {
       txt = txt += 'a'; //add as much as the browser can handle
     }
 
+    // eslint-disable-next-line no-unreachable
     setInterval(() => {
       setInterval(() => {
         setInterval(() => {

@@ -59,6 +59,7 @@ Page({
   },
 
   clickError() {
+    // eslint-disable-next-line no-undef
     console.log('aaa', aaa);
   },
 

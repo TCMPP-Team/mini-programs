@@ -255,7 +255,7 @@ Page({
     this.playA();
   },
   loadAudio(url, context) {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       wx.request({
         url,
         responseType: 'arraybuffer',

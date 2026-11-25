@@ -7,7 +7,7 @@ Page({
   onShareAppMessage() {
     return {
       title: i18n['request-payment4'],
-      money,
+      money: this.data.money,
       path: 'packageAPI/pages/api/request-payment/request-payment',
     };
   },
