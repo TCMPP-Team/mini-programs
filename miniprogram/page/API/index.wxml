@@ -1,7 +1,7 @@
 <set-tab-bar wx:if="{{isSetTabBarPage}}" bindunmount="leaveSetTabBarPage"></set-tab-bar>
 <view wx:else class="index page">
   <view class="index-hd">
-    <image class="index-logo" src="static/logo.png"></image>
+    <image class="index-logo" src="/image/api/logo.png"></image>
     <view class="index-desc">
       {{t['paragraph2']}}
       <navigator url="/page/component/pages/doc-web-view/doc-web-view" class="weui-agree__link">
@@ -23,9 +23,9 @@
             <image
               wx:if="{{theme === 'dark'}}"
               class="kind-list-img"
-              src="static/{{item.id}}_dark.png"
+              src="/image/api/{{item.id}}_dark.png"
             ></image>
-            <image wx:else class="kind-list-img" src="static/{{item.id}}.png"></image>
+            <image wx:else class="kind-list-img" src="/image/api/{{item.id}}.png"></image>
           </view>
           <view class="kind-list-item-bd {{item.open ? 'kind-list-item-bd-show' : ''}}">
             <view class="navigator-box {{item.open ? 'navigator-box-show' : ''}}">

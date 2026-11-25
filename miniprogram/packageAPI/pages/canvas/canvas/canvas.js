@@ -101,7 +101,7 @@ Page({
       this._img = img;
     };
     // Local image
-    img.src = './car.png';
+    img.src = '/packageAPI/image/car.png';
     // Selected local image
     // const { tempFilePaths } = await wx.chooseImage({ count: 1 })
     // img.src = tempFilePaths[0]

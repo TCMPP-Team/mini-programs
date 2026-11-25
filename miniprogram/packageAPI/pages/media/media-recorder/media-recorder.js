@@ -132,7 +132,7 @@ Page({
     camera.position.z = 400;
     scene = new THREE.Scene();
     var texture = await new Promise((resolve) =>
-      new THREE.TextureLoader().load('../../../image/icon_foot_zh.png', resolve)
+      new THREE.TextureLoader().load('/packageAPI/image/icon_foot_zh.png', resolve)
     );
     texture.minFilter = THREE.LinearFilter;
     var geometry = new THREE.BoxBufferGeometry(200, 200, 200);

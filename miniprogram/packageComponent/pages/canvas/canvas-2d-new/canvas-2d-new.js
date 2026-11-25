@@ -90,7 +90,7 @@ Page({
         canvas.width = res[0].width;
         canvas.height = res[0].height;
         const img = canvas.createImage();
-        img.src = './car.png';
+        img.src = '/packageComponent/image/car.png';
         img.onload = () => {
           this.setData({
             imgReady: true,
@@ -298,7 +298,7 @@ Page({
           },
           createPattern() {
             const img = canvas.createImage();
-            img.src = './car.png';
+            img.src = '/packageComponent/image/car.png';
             img.onload = () => {
               // Only use the image after it's loaded
               const pattern = ctx.createPattern(img, 'repeat');

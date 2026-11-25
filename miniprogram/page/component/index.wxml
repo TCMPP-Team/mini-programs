@@ -29,9 +29,9 @@
               <image
                 wx:if="{{theme === 'dark'}}"
                 class="kind-list-img"
-                src="static/{{item.id}}_dark.png"
+                src="/image/component/{{item.id}}_dark.png"
               ></image>
-              <image wx:else class="kind-list-img" src="static/{{item.id}}.png"></image>
+              <image wx:else class="kind-list-img" src="/image/component/{{item.id}}.png"></image>
             </view>
             <view class="kind-list-item-bd {{item.open ? 'kind-list-item-bd-show' : ''}}">
               <view class="navigator-box {{item.open ? 'navigator-box-show' : ''}}">

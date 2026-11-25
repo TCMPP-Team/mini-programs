@@ -33,10 +33,10 @@
       </picker-view-column>
       <picker-view-column>
         <view class="icon-container">
-          <image class="picker-icon" src="../../../resources/kind/daytime.png" />
+          <image class="picker-icon" src="/packageComponent/image/daytime.png" />
         </view>
         <view class="icon-container">
-          <image class="picker-icon" src="../../../resources/kind/night.png" />
+          <image class="picker-icon" src="/packageComponent/image/night.png" />
         </view>
       </picker-view-column>
     </picker-view>

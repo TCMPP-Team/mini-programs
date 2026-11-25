@@ -61,7 +61,7 @@ Page({
         id: 103,
         customCallout: { display: 'ALWAYS' },
         joinCluster: true,
-        iconPath: '/packageComponent/resources/kind/daytime.png',
+        iconPath: '/packageAPI/image/daytime.png',
         latitude: 23.099994,
         longitude: 113.32252,
         name: i18n['map2'],
@@ -80,7 +80,7 @@ Page({
       {
         id: 104,
         joinCluster: true,
-        iconPath: '/packageComponent/resources/kind/daytime.png',
+        iconPath: '/packageAPI/image/daytime.png',
         latitude: 23.099994,
         longitude: 113.32652,
         name: i18n['map2'],
@@ -99,7 +99,7 @@ Page({
       {
         id: 105,
         joinCluster: true,
-        iconPath: '/packageComponent/resources/kind/daytime.png',
+        iconPath: '/packageAPI/image/daytime.png',
         latitude: 23.096994,
         longitude: 113.32952,
         name: i18n['map2'],
@@ -891,7 +891,7 @@ Page({
       ],
       onConfirm: (res) => {
         this.data.mapContext.setLocMarkerIcon({
-          iconPath: res.iconPath || '/packageComponent/resources/kind/map_dark.png',
+          iconPath: res.iconPath || '/packageAPI/image/map_dark.png',
           success: (res) => {
             log('success', res);
             // this.showResult(JSON.stringify(res));

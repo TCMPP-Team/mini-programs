@@ -80,10 +80,12 @@ Page({
     this.canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
 
-    this.getImageData('./car.png', this.canvas.width, this.canvas.height).then((imageData) => {
-      // Draw the off-screen canvas image onto a non-off-screen canvas
-      ctx.putImageData(imageData, 0, 0);
-    });
+    this.getImageData('/packageAPI/image/car.png', this.canvas.width, this.canvas.height).then(
+      (imageData) => {
+        // Draw the off-screen canvas image onto a non-off-screen canvas
+        ctx.putImageData(imageData, 0, 0);
+      }
+    );
   },
 
   onUnload() {

@@ -12,7 +12,7 @@
         <view class="bg-compass-line"></view>
         <image
           class="bg-compass"
-          src="compass.png"
+          src="/packageAPI/image/compass.png"
           style="transform: rotate({{direction}}deg)"
         ></image>
         <view class="direction-value">

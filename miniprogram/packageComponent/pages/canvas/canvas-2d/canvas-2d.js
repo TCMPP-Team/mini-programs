@@ -56,7 +56,7 @@ Page({
     // img.onload = () => {
     //   this._img = img
     // }
-    // img.src = './car.png'
+    // img.src = '/packageComponent/image/car.png'
 
     const ctx = wx.createCanvasContext('canvas2D');
     log('=====ctx', ctx);

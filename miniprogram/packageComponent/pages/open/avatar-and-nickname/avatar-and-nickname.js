@@ -3,7 +3,7 @@ const app = getApp();
 
 Page({
   data: {
-    avatarUrl: '../../../resources/pic/defaultAvatar.png',
+    avatarUrl: '/packageComponent/image/defaultAvatar.png',
     theme: wx.getSystemInfoSync().theme,
   },
   onLoad() {

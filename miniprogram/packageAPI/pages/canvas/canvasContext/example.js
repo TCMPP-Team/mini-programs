@@ -34,7 +34,7 @@ example.saveAndRestore = function (ctx) {
 };
 
 example.drawImage = function (context) {
-  context.drawImage('../canvas/car.png', 0, 0);
+  context.drawImage('/packageAPI/image/car.png', 0, 0);
   context.draw();
 };
 
@@ -479,7 +479,7 @@ example.createCircularGradient = function (ctx) {
 };
 
 example.createPattern = function (ctx) {
-  const pattern = ctx.createPattern('../../../image/icon_foot_en.png', 'repeat-y');
+  const pattern = ctx.createPattern('/packageAPI/image/icon_foot_en.png', 'repeat-y');
   ctx.fillStyle = pattern;
   ctx.fillRect(0, 0, 300, 150);
   ctx.draw();
