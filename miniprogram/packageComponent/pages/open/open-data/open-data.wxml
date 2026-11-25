@@ -1,6 +1,6 @@
-<import src="../../../../common/head.wxml" />
-<import src="../../../../common/foot.wxml" />
-<import src="../../../../common/foot_en.wxml" />
+<import src="/common/head.wxml" />
+<import src="/common/foot.wxml" />
+<import src="/common/foot_en.wxml" />
 
 <!--
       <open-data type="userAvatarUrl" lang="zh_CN"></open-data>

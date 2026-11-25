@@ -1,6 +1,6 @@
-<import src="../../../../common/head.wxml" />
-<import src="../../../../common/foot.wxml" />
-<import src="../../../../common/foot_en.wxml" />
+<import src="/common/head.wxml" />
+<import src="/common/foot.wxml" />
+<import src="/common/foot_en.wxml" />
 
 <wxs module="utils">
   module.exports.max = function(n1, n2) { return Math.max(n1, n2) } module.exports.len =

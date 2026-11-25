@@ -1,7 +1,7 @@
 <!--packageAPI/pages/device/bluetooth-peripheral/bluetooth-peripheral.wxml-->
-<import src="../../../../common/head.wxml" />
-<import src="../../../../common/foot.wxml" />
-<import src="../../../../common/foot_en.wxml" />
+<import src="/common/head.wxml" />
+<import src="/common/foot.wxml" />
+<import src="/common/foot_en.wxml" />
 <view class="container page">
   <template is="head" data="{{title: 'bluetoothPeripheralServer'}}" />
   <view class="devices_summary"

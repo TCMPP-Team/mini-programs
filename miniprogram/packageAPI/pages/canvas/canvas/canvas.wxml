@@ -1,5 +1,5 @@
-<import src="../../../../common/foot.wxml" />
-<import src="../../../../common/foot_en.wxml" />
+<import src="/common/foot.wxml" />
+<import src="/common/foot_en.wxml" />
 
 <scroll-view class="page-scroll-view" scroll-y type="list">
   <view class="container page">
