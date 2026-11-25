@@ -1,4 +1,3 @@
-// miniprogram/page/API/pages/mdns/mdns.js
 let serviceList = [];
 let resolveFailList = [];
 import { i18n, lang } from '../../../../i18n/lang';

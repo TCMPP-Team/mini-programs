@@ -1,4 +1,3 @@
-// miniprogram/page/API/pages/get-battery-info/get-battery-info.js
 import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {

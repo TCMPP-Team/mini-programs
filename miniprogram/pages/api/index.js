@@ -4,7 +4,7 @@ Page({
   onShareAppMessage() {
     return {
       title: 'Application interface ability display',
-      path: 'page/API/index',
+      path: 'pages/api/index',
     };
   },
   loadI18n() {

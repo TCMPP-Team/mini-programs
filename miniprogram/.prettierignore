@@ -1,6 +1,6 @@
 node_modules/
 miniprogram_npm/
-page/common/lib/
+pages/common/lib/
 **/assets/iconfont.wxss
 packageAPI/pages/media/media-recorder/three.js
 common/compressed.br

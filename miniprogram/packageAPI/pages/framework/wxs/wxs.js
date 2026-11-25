@@ -1,4 +1,3 @@
-// miniprogram/page/API/pages/wxs/wxs.js
 import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {

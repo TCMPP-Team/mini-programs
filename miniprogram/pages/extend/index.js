@@ -55,7 +55,7 @@ CustomPage({
   onShareAppMessage() {
     return {
       title: 'Extension',
-      path: 'page/extend/index',
+      path: 'pages/extend/index',
     };
   },
   themeToggle() {

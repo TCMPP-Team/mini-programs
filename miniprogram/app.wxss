@@ -1,6 +1,6 @@
-@import './page/common/lib/weui-old.wxss';
-/* @import "./page/common/lib/weui.wxss"; */
-@import './page/common/common.wxss';
+@import './pages/common/lib/weui-old.wxss';
+/* @import "./pages/common/lib/weui.wxss"; */
+@import './pages/common/common.wxss';
 
 /* reset */
 page {

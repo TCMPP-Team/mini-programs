@@ -87,7 +87,7 @@ Page({
   },
   reLaunch: function (e) {
     wx.reLaunch({
-      url: '/page/component/index', // Close all pages that jump to the tab bar
+      url: '/pages/component/index', // Close all pages that jump to the tab bar
       success: function (e) {
         console.log(e, 'reLaunch');
       },
@@ -103,7 +103,7 @@ Page({
   },
   switchTab: function (e) {
     wx.switchTab({
-      url: '/page/component/index',
+      url: '/pages/component/index',
       success: function (e) {
         console.log(e, 'switchTab');
       },

@@ -133,7 +133,7 @@ Page({
   onShareAppMessage() {
     return {
       title: i18n['title'],
-      path: 'page/component/index',
+      path: 'pages/component/index',
     };
   },
   onShareTimeline() {

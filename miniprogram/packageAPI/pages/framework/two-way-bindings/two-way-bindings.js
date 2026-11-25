@@ -1,4 +1,3 @@
-// miniprogram/page/API/pages/two-way-bindings/two-way-bindings.js
 import { i18n, lang } from '../../../../i18n/lang';
 Page({
   /**

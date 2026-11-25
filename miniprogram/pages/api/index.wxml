@@ -4,7 +4,7 @@
     <image class="index-logo" src="/image/api/logo.png"></image>
     <view class="index-desc">
       {{t['paragraph2']}}
-      <navigator url="/page/component/pages/doc-web-view/doc-web-view" class="weui-agree__link">
+      <navigator url="/pages/component/pages/doc-web-view/doc-web-view" class="weui-agree__link">
         {{t['miniProgramDocument']}}
       </navigator>
       。

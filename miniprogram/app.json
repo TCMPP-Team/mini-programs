@@ -1,5 +1,5 @@
 {
-  "pages": ["page/component/index", "page/API/index", "page/extend/index"],
+  "pages": ["pages/component/index", "pages/api/index", "pages/extend/index"],
   "subpackages": [
     {
       "root": "packageComponent",
@@ -200,19 +200,19 @@
     "backgroundColor": "@tabBarBackgroundColor",
     "list": [
       {
-        "pagePath": "page/component/index",
+        "pagePath": "pages/component/index",
         "iconPath": "@iconPathComponent",
         "selectedIconPath": "@selectedIconPathComponent",
         "text": "Component"
       },
       {
-        "pagePath": "page/API/index",
+        "pagePath": "pages/api/index",
         "iconPath": "@iconPathAPI",
         "selectedIconPath": "@selectedIconPathAPI",
         "text": "Interface"
       },
       {
-        "pagePath": "page/extend/index",
+        "pagePath": "pages/extend/index",
         "iconPath": "@iconPathCloud",
         "selectedIconPath": "@selectedIconPathCloud",
         "text": "More"

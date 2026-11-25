@@ -1,4 +1,3 @@
-// miniprogram/page/API/pages/get-performance/get-performance.js
 const util = require('./util');
 const performance = wx.getPerformance ? wx.getPerformance() : {};
 const performanceObserver = performance.createObserver
