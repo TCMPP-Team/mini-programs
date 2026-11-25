@@ -22,7 +22,12 @@ module.exports = {
     global: 'writable',
     worker: 'readonly',
   },
-  ignorePatterns: ['node_modules/', 'miniprogram_npm/', '*.wxs'],
+  ignorePatterns: [
+    'node_modules/',
+    'miniprogram_npm/',
+    '*.wxs',
+    'packageAPI/pages/media/media-recorder/three.js',
+  ],
   rules: {
     'no-unused-vars': 'warn',
     'no-console': 'warn',

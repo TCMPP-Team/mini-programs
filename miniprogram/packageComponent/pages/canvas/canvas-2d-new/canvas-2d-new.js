@@ -1,11 +1,11 @@
 let loaded = false;
-import { i18n, lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'canvas',
-      path: 'packageComponent/pages/canvas/canvas-2d-new/canvas-2d-new'
-    }
+      path: 'packageComponent/pages/canvas/canvas-2d-new/canvas-2d-new',
+    };
   },
   data: {
     theme: 'light',
@@ -32,41 +32,42 @@ Page({
       'getImageData',
       'putImageData',
       'isPointInStroke',
-      'isPointInPath'
+      'isPointInPath',
     ].sort(),
     testMethodIndex: 0,
-    imgReady: false
+    imgReady: false,
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
   },
   onReady() {
     loaded = true;
-    const {
-      SDKVersion
-    } = wx.getSystemInfoSync();
+    const { SDKVersion } = wx.getSystemInfoSync();
     console.log({
-      SDKVersion
+      SDKVersion,
     });
     const query = wx.createSelectorQuery();
     const missingProps = [];
     const missingMethods = [];
     const experimentProps = ['fontStretch', 'fontVariantCaps'];
     const experimentMethods = ['isContextLost'];
-    const expectPropString = 'canvas direction fillStyle filter font fontKerning fontStretch fontVariantCaps globalAlpha globalCompositeOperation imageSmoothingEnabled imageSmoothingQuality lineCap lineDashOffset lineJoin lineWidth miterLimit shadowBlur shadowColor shadowOffsetX shadowOffsetY strokeStyle textAlign textBaseline';
-    const expectMethodString = 'arc arcTo beginPath bezierCurveTo clearRect clip closePath createConicGradient createImageData createLinearGradient createPattern createRadialGradient drawFocusIfNeeded drawImage ellipse fill fillRect fillText getContextAttributes getImageData getLineDash getTransform isContextLost isPointInPath isPointInStroke lineTo measureText moveTo putImageData quadraticCurveTo rect reset resetTransform restore rotate roundRect save scale setLineDash setTransform stroke strokeRect strokeText transform translate';
-    query.select('#mycanvas')
+    const expectPropString =
+      'canvas direction fillStyle filter font fontKerning fontStretch fontVariantCaps globalAlpha globalCompositeOperation imageSmoothingEnabled imageSmoothingQuality lineCap lineDashOffset lineJoin lineWidth miterLimit shadowBlur shadowColor shadowOffsetX shadowOffsetY strokeStyle textAlign textBaseline';
+    const expectMethodString =
+      'arc arcTo beginPath bezierCurveTo clearRect clip closePath createConicGradient createImageData createLinearGradient createPattern createRadialGradient drawFocusIfNeeded drawImage ellipse fill fillRect fillText getContextAttributes getImageData getLineDash getTransform isContextLost isPointInPath isPointInStroke lineTo measureText moveTo putImageData quadraticCurveTo rect reset resetTransform restore rotate roundRect save scale setLineDash setTransform stroke strokeRect strokeText transform translate';
+    query
+      .select('#mycanvas')
       .fields({
         node: true,
-        size: true
+        size: true,
       })
       .exec((res) => {
         const canvas = res[0].node;
         const ctx = canvas.getContext('2d');
-        expectPropString.split(' ').forEach(prop => {
+        expectPropString.split(' ').forEach((prop) => {
           if (!(prop in ctx)) {
             // Missing properties in ctx
             if (!experimentProps.includes(prop)) {
@@ -74,7 +75,7 @@ Page({
             }
           }
         });
-        expectMethodString.split(' ').forEach(method => {
+        expectMethodString.split(' ').forEach((method) => {
           if (!(method in ctx && typeof ctx[method] === 'function')) {
             // Missing methods in ctx
             if (!experimentMethods.includes(method)) {
@@ -84,7 +85,7 @@ Page({
         });
         console.log({
           missingMethods,
-          missingProps
+          missingProps,
         });
         canvas.width = res[0].width;
         canvas.height = res[0].height;
@@ -92,7 +93,7 @@ Page({
         img.src = './car.png';
         img.onload = () => {
           this.setData({
-            imgReady: true
+            imgReady: true,
           });
         };
         // Test Functions
@@ -221,15 +222,15 @@ Page({
             ctx.rect(0, 0, 200, 200);
             ctx.stroke();
             ctx.strokeStyle = '#ff0000';
-            ctx.lineWidth = 2
-            ctx.moveTo(160, 100)
-            ctx.arc(100, 100, 60, 0, 2 * Math.PI, true)
-            ctx.moveTo(140, 100)
-            ctx.arc(100, 100, 40, 0, Math.PI, false)
-            ctx.moveTo(85, 80)
-            ctx.arc(80, 80, 5, 0, 2 * Math.PI, true)
-            ctx.moveTo(125, 80)
-            ctx.arc(120, 80, 5, 0, 2 * Math.PI, true)
+            ctx.lineWidth = 2;
+            ctx.moveTo(160, 100);
+            ctx.arc(100, 100, 60, 0, 2 * Math.PI, true);
+            ctx.moveTo(140, 100);
+            ctx.arc(100, 100, 40, 0, Math.PI, false);
+            ctx.moveTo(85, 80);
+            ctx.arc(80, 80, 5, 0, 2 * Math.PI, true);
+            ctx.moveTo(125, 80);
+            ctx.arc(120, 80, 5, 0, 2 * Math.PI, true);
             ctx.stroke();
           },
           setLineDash() {
@@ -331,18 +332,21 @@ Page({
           isPointInStroke() {
             ctx.rect(10, 10, 100, 100);
             ctx.stroke();
-            console.log('isPointInStroke expect to be true, in fact =', ctx.isPointInStroke(50, 10));
+            console.log(
+              'isPointInStroke expect to be true, in fact =',
+              ctx.isPointInStroke(50, 10)
+            );
           },
           isPointInPath() {
             ctx.rect(10, 10, 100, 100);
             ctx.fill();
             console.log('isPointInPath expect to be true, in fact =', ctx.isPointInPath(30, 70));
-          }
+          },
         };
 
         this.bindPickerChangeInner = function (selectedIndex = this.data.testMethodIndex) {
           this.setData({
-            testMethodIndex: +selectedIndex
+            testMethodIndex: +selectedIndex,
           });
           ctx.resetTransform();
           ctx.clearRect(0, 0, 300, 300);
@@ -358,12 +362,12 @@ Page({
     let value;
     try {
       value = arg.detail.value;
-    } catch (e) { }
+    } catch (e) {}
     this.bindPickerChangeInner(value);
   },
-  onShow() { },
+  onShow() {},
   onUnload() {
     // clearInterval(this.interval)
     loaded = false;
-  }
+  },
 });

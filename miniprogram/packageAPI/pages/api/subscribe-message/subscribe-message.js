@@ -1,30 +1,29 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
-
   /**
    * Page initial data
    */
   data: {
     t: i18n,
     lang,
-    theme: 'light'
+    theme: 'light',
   },
 
   // Request subscription
   requestSubscribeMessage() {
-    const self = this
+    const self = this;
     wx.requestSubscribeMessage({
       tmplIds: ['y1bXHAg_oDuvrQ3pHgcODcMPl-2hZHenWugsqdB2CXY'],
       success(res) {
-        console.log(res)
+        console.log(res);
         if (res.errMsg === 'requestSubscribeMessage:ok') {
-          self.subscribeMessageSend()
+          self.subscribeMessageSend();
         }
       },
       complete(res) {
-        console.log(res)
-      }
-    })
+        console.log(res);
+      },
+    });
   },
 
   // Send subscription message
@@ -33,26 +32,26 @@ Page({
       name: 'openapi',
       data: {
         theme: 'light',
-        action: 'sendSubscribeMessage'
+        action: 'sendSubscribeMessage',
       },
-      success: res => {
-        console.warn('[Cloud Function] [openapi] templateMessage.send call successful:', res)
+      success: (res) => {
+        console.warn('[Cloud Function] [openapi] templateMessage.send call successful:', res);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: 'Successful subscription',
           content: 'Please return to WeChat main interface to view',
-          showCancel: false
-        })
+          showCancel: false,
+        });
       },
-      fail: err => {
+      fail: (err) => {
         wx.showToast({
           icon: 'none',
-          title: 'Call failure'
-        })
-        console.error('[Cloud Function] [openapi] templateMessage.send call failed:', err)
-      }
-    })
+          title: 'Call failure',
+        });
+        console.error('[Cloud Function] [openapi] templateMessage.send call failed:', err);
+      },
+    });
   },
 
   /**
@@ -61,58 +60,45 @@ Page({
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-
   },
 
   /**
    * Life cycle function--The first rendering of the monitoring page is completed
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * Life cycle function--Surveillance page display
    */
-  onShow() {
-
-  },
+  onShow() {},
 
   /**
    * Life cycle function--Monitoring page hidden
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * Life cycle function--Supervision page uninstallation
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * Page related event processing function--Surveying user drop -down action
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * Page the processing function of the bottoming event
    */
-  onReachBottom() {
-
-  },
+  onReachBottom() {},
 
   /**
    * User click to share in the upper right corner
@@ -120,7 +106,7 @@ Page({
   onShareAppMessage() {
     return {
       title: 'Subscription message',
-      path: 'packageAPI/pages/api/subscribe-message/subscribe-message'
-    }
-  }
-})
+      path: 'packageAPI/pages/api/subscribe-message/subscribe-message',
+    };
+  },
+});

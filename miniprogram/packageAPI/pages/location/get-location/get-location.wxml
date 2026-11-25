@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'getLocation'}}"/>
+  <template is="head" data="{{title: 'getLocation'}}" />
 
   <view class="page-body">
     <view class="page-section">

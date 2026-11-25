@@ -2,28 +2,28 @@
 Page({
   SyntaxErrorFunc: function () {
     wx.request({
-      url: 'https://fian628.pixnet.net'
-    })
+      url: 'https://fian628.pixnet.net',
+    });
     wx.request({
-      url: 'https://www.m-toy.com.tw/products/eg001'
-    })
+      url: 'https://www.m-toy.com.tw/products/eg001',
+    });
     wx.request({
-      url: 'https://baisrobot.timelog.to/a177612579'
-    })
+      url: 'https://baisrobot.timelog.to/a177612579',
+    });
     wx.request({
-      url: 'https://ha-blog.tw/tag/%E7%B7%A8%E5%8A%87/'
-    })
+      url: 'https://ha-blog.tw/tag/%E7%B7%A8%E5%8A%87/',
+    });
     wx.request({
-      url: 'https://www.nasa.gov/'
-    })
+      url: 'https://www.nasa.gov/',
+    });
     throw new SyntaxError('this is a hard-code Error');
   },
   ReferenceErrorFunc: function () {
     console.log(abc);
   },
   RangeErrorFunc: function () {
-    var testArr = new Array(-1)
-    console.log(testArr[-1])
+    var testArr = new Array(-1);
+    console.log(testArr[-1]);
   },
   TypeErrorFunc: function () {
     typeFunc();
@@ -32,7 +32,7 @@ Page({
     decodeURI('%%');
   },
   EvalErrorFunc: function () {
-    throw new EvalError('this is a hard code evalError')
+    throw new EvalError('this is a hard code evalError');
   },
   UnhandleRejection: function () {
     new Promise(function (resolve, reject) {
@@ -43,19 +43,19 @@ Page({
         // reject('reject')
         try {
           var a = [];
-          a.length = -1
+          a.length = -1;
         } catch (e) {
           reject(e);
         }
       }, timeOut * 1000);
     }).then(function (r) {
       console.log('Done: ' + r);
-    })
+    });
   },
-  GoBack:function() {
-    console.log('navigation back manually')
+  GoBack: function () {
+    console.log('navigation back manually');
     wx.navigateBack({
-      delta: 1
-    })
-  }
-})
+      delta: 1,
+    });
+  },
+});

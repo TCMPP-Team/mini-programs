@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'addPhoneContact'}}"/>
+  <template is="head" data="{{title: 'addPhoneContact'}}" />
 
   <view class="page-body">
     <form bindsubmit="submit">

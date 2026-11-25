@@ -1,8 +1,8 @@
 @import '../common.wxss';
 
 .demo-block {
-    padding: 10px;
-    text-algin: center;
+  padding: 10px;
+  text-algin: center;
 }
 
 .kind-list-item {
@@ -15,7 +15,7 @@
 .kind-list-item:first-child {
   margin-top: 0;
 }
-.kind-list-text{
+.kind-list-text {
   flex: 1;
 }
 .kind-list-img {
@@ -30,10 +30,10 @@
   display: flex;
   align-items: center;
 
-  transition: opacity .3s;
+  transition: opacity 0.3s;
 }
 .kind-list-item-hd-show {
-  opacity: .2;
+  opacity: 0.2;
 }
 .kind-list-item-bd {
   height: 0;

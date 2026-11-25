@@ -3,7 +3,16 @@
 <import src="../../../../common/foot.wxml" />
 <import src="../../../../common/foot_en.wxml" />
 <view class="container page">
-  <input-dialog show="{{inputOptions.show}}" inputs="{{inputOptions.inputs}}" title="{{inputOptions.title}}" cancelText="{{inputOptions.cancelText}}" showCancel="{{inputOptions.showCancel}}" confirmText="{{inputOptions.confirmText}}" bindcancel="onInutCancel" bindconfirm="onInputConfirm"></input-dialog>
+  <input-dialog
+    show="{{inputOptions.show}}"
+    inputs="{{inputOptions.inputs}}"
+    title="{{inputOptions.title}}"
+    cancelText="{{inputOptions.cancelText}}"
+    showCancel="{{inputOptions.showCancel}}"
+    confirmText="{{inputOptions.confirmText}}"
+    bindcancel="onInutCancel"
+    bindconfirm="onInputConfirm"
+  ></input-dialog>
   <template is="head" data="{{title: 'map'}}" />
   <view class="page-body">
     <view class="page-section-title">
@@ -14,7 +23,34 @@
       。
     </view>
     <view class="page-section page-section-gap">
-      <map id="myMap" type="google" subkey="{{subKey}}" style="width: 100%; height: 300px;" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{18}}" markers="{{markers}}" show-compass="{{showCompass}}" enable-zoom="{{enableZoom}}" enable-rotate="{{enableRotate}}" enable-satellite="{{enableSatellite}}" enable-traffic="{{enableTraffic}}" enable-overlooking="{{enableOverlooking}}" enable-scroll="{{enableScroll}}" polygons="{{drawPolygon ? polygons : []}}" polyline="{{drawPolyline ? polyline : []}}" circles="{{ drawCircle ? circle : []}}" setting="{{setting}}" bindtap="onTap" bindmarkertap="onMarkerTap" bindupdated="onUpdated" bindregionchange="onRegionChange" bindanchorpointtap="onAnchorpointTap" bindpoitap="onPoiTap" show-location>
+      <map
+        id="myMap"
+        type="google"
+        subkey="{{subKey}}"
+        style="width: 100%; height: 300px"
+        latitude="{{latitude}}"
+        longitude="{{longitude}}"
+        scale="{{18}}"
+        markers="{{markers}}"
+        show-compass="{{showCompass}}"
+        enable-zoom="{{enableZoom}}"
+        enable-rotate="{{enableRotate}}"
+        enable-satellite="{{enableSatellite}}"
+        enable-traffic="{{enableTraffic}}"
+        enable-overlooking="{{enableOverlooking}}"
+        enable-scroll="{{enableScroll}}"
+        polygons="{{drawPolygon ? polygons : []}}"
+        polyline="{{drawPolyline ? polyline : []}}"
+        circles="{{ drawCircle ? circle : []}}"
+        setting="{{setting}}"
+        bindtap="onTap"
+        bindmarkertap="onMarkerTap"
+        bindupdated="onUpdated"
+        bindregionchange="onRegionChange"
+        bindanchorpointtap="onAnchorpointTap"
+        bindpoitap="onPoiTap"
+        show-location
+      >
         <cover-view slot="callout">
           <cover-view marker-id="103">33333</cover-view>
           <cover-view marker-id="101">44444</cover-view>
@@ -61,10 +97,20 @@
       <!-- <button type="default" bindtap="mapOn" data-event="visualLayerEvent" disabled="{{ visualLayerEventHasOn }}">
         on-visualLayerEvent
       </button> -->
-      <button type="default" bindtap="mapOn" data-event="markerClusterCreate" disabled="{{ markerClusterCreateHasOn }}">
+      <button
+        type="default"
+        bindtap="mapOn"
+        data-event="markerClusterCreate"
+        disabled="{{ markerClusterCreateHasOn }}"
+      >
         on-markerClusterCreate
       </button>
-      <button type="default" bindtap="mapOn" data-event="markerClusterClick" disabled="{{ markerClusterClickHasOn }}">
+      <button
+        type="default"
+        bindtap="mapOn"
+        data-event="markerClusterClick"
+        disabled="{{ markerClusterClickHasOn }}"
+      >
         on-markerClusterClick
       </button>
       <button type="default" bindtap="initMarkerCluster">initMarkerCluster</button>

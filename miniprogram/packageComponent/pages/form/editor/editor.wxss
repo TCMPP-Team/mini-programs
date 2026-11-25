@@ -1,14 +1,14 @@
 /* @import "../../../weui/components/weui-wxss/dist/style/weui.wxss"; */
-@import "./assets/iconfont.wxss";
+@import './assets/iconfont.wxss';
 
-page>view {
+page > view {
   max-width: 100%;
 }
 
 .container {
-  position: absolute; 
-  top: 0; 
-  left: 0; 
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
 }
 
@@ -20,12 +20,12 @@ page>view {
   line-height: 1.5;
   overflow: auto;
   padding: 10px 10px 20px 10px;
-  border: 1px solid #ECECEC;
+  border: 1px solid #ececec;
   -webkit-overflow-scrolling: touch; /* Inertial scroll */
 }
 
 .ql-active {
-  color: #22C704;
+  color: #22c704;
 }
 
 .iconfont {
@@ -48,10 +48,9 @@ page>view {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #ECECEC;
+  border: 1px solid #ececec;
   border-left: none;
   border-right: none;
   padding-bottom: constant(safe-area-inset-bottom);
   padding-bottom: env(safe-area-inset-bottom);
 }
-

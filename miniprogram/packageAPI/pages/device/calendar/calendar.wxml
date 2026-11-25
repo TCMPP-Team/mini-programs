@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: t['calendar0']}}"/>
+  <template is="head" data="{{title: t['calendar0']}}" />
 
   <view class="page-body">
     <view class="btn-area">

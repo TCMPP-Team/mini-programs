@@ -1,12 +1,12 @@
 module.exports = Behavior({
   data: {
-    theme: 'light'
+    theme: 'light',
   },
   methods: {
     themeChanged(theme) {
       this.setData({
-        theme
-      })
-    }
-  }
-})
+        theme,
+      });
+    },
+  },
+});

@@ -8,7 +8,13 @@
       <view class="weui-cells__title">{{t['external0']}}</view>
       <view class="weui-cells weui-cells_after-title">
         <view class="weui-cell weui-cell_input">
-          <external-element bindexternalelementevent="eventHandle" id="comp1" type="maTestView" _insert2WebLayer style="width: 200px;height: 100px;"></external-element>
+          <external-element
+            bindexternalelementevent="eventHandle"
+            id="comp1"
+            type="maTestView"
+            _insert2WebLayer
+            style="width: 200px; height: 100px"
+          ></external-element>
         </view>
       </view>
       <!-- <button bindtap="initCtx">{{t['external1']}}</button> -->
@@ -18,7 +24,12 @@
       <view class="weui-cells__title">{{t['external3']}}</view>
       <view class="weui-cells weui-cells_after-title">
         <view class="weui-cell weui-cell_input">
-          <external-element bindexternalelementevent="eventHandle2" type="maTestView" style="width: 200px;height: 100px;" id="comp2"></external-element>
+          <external-element
+            bindexternalelementevent="eventHandle2"
+            type="maTestView"
+            style="width: 200px; height: 100px"
+            id="comp2"
+          ></external-element>
         </view>
       </view>
       <button bindtap="opt2">{{t['external4']}}</button>

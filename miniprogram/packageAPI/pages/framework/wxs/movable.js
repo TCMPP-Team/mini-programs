@@ -1,11 +1,11 @@
 // pages/movable/movable.js
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'movable',
-      path: 'packageAPI/pages/framework/wxs/movable'
-    }
+      path: 'packageAPI/pages/framework/wxs/movable',
+    };
   },
   /**
    * Page initial data
@@ -17,8 +17,8 @@ Page({
     taptest: 'taptest',
     show: true,
     dataObj: {
-      obj: 1
-    }
+      obj: 1,
+    },
   },
 
   /**
@@ -27,15 +27,14 @@ Page({
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-
   },
 
   /**
@@ -45,12 +44,12 @@ Page({
     setTimeout(() => {
       this.setData({
         // show: false,
-      })
-    }, 3000)
+      });
+    }, 3000);
   },
   taptest() {
     this.setData({
-      show: false
-    })
-  }
-})
+      show: false,
+    });
+  },
+});

@@ -1,9 +1,5 @@
 {
-  "pages": [
-    "page/component/index",
-    "page/API/index",
-    "page/extend/index"
-  ],
+  "pages": ["page/component/index", "page/API/index", "page/extend/index"],
   "subpackages": [
     {
       "root": "packageComponent",
@@ -248,13 +244,8 @@
   "themeLocation": "demo.theme.json",
   "resizable": true,
   "frameset": true,
-  "requiredBackgroundModes": [
-    "audio",
-    "location"
-  ],
-  "embeddedAppIdList": [
-    "wxfdcee92a299bcaf1"
-  ],
+  "requiredBackgroundModes": ["audio", "location"],
+  "embeddedAppIdList": ["wxfdcee92a299bcaf1"],
   "lazyCodeLoading": "requiredComponents",
   "debug": false,
   "usingComponents": {

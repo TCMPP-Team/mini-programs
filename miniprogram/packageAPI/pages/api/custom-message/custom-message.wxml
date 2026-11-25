@@ -3,12 +3,14 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'customMessage'}}"/>
+  <template is="head" data="{{title: 'customMessage'}}" />
 
   <view class="page-body">
     <view class="page-body-wrapper">
       <view class="page-body-line">
-        <button type="primary" open-type="contact" bindcontact="handleContact">{{t['Customer service']}}</button>
+        <button type="primary" open-type="contact" bindcontact="handleContact">
+          {{t['Customer service']}}
+        </button>
       </view>
     </view>
   </view>

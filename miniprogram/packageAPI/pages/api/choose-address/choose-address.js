@@ -1,40 +1,40 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'Shipping address',
-      path: 'packageAPI/pages/api/choose-address/choose-address'
-    }
+      path: 'packageAPI/pages/api/choose-address/choose-address',
+    };
   },
 
   data: {
     t: i18n,
     lang,
     theme: 'light',
-    addressInfo: null
+    addressInfo: null,
   },
   chooseAddress() {
     wx.chooseAddress({
       success: (res) => {
         this.setData({
-          addressInfo: res
-        })
+          addressInfo: res,
+        });
       },
       fail(err) {
-        console.log(err)
-      }
-    })
+        console.log(err);
+      },
+    });
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

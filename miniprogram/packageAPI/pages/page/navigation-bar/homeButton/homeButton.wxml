@@ -3,11 +3,13 @@
 <import src="../../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'toast'}}"/>
+  <template is="head" data="{{title: 'toast'}}" />
 
   <view class="page-body">
     <view class="btn-area">
-      <button class="modal" bindtap="hideHomeButton" style="margin-top: 20px;">{{t['homeButton0']}}</button>
+      <button class="modal" bindtap="hideHomeButton" style="margin-top: 20px">
+        {{t['homeButton0']}}
+      </button>
     </view>
   </view>
 

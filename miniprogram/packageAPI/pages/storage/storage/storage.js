@@ -1,10 +1,10 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['storage0'],
-      path: 'packageAPI/pages/storage/storage/storage'
-    }
+      path: 'packageAPI/pages/storage/storage/storage',
+    };
   },
 
   data: {
@@ -14,102 +14,101 @@ Page({
     dialog: {
       title: '',
       content: '',
-      hidden: true
+      hidden: true,
     },
-    batchResult: ''
+    batchResult: '',
   },
 
   keyChange(e) {
-    this.data.key = e.detail.value
+    this.data.key = e.detail.value;
   },
 
   dataChange(e) {
-    this.data.data = e.detail.value
+    this.data.data = e.detail.value;
   },
 
   getStorage() {
-    const { key, data } = this.data
-    let storageData
+    const { key, data } = this.data;
+    let storageData;
 
     if (key.length === 0) {
       this.setData({
         key,
-        data
-      })
+        data,
+      });
       wx.showModal({
         confirmText: i18n['confirm'],
         cancelText: i18n['cancel'],
         title: i18n['storage1'],
-        content: i18n['storage2']
-      })
+        content: i18n['storage2'],
+      });
     } else {
-      storageData = wx.getStorageSync(key)
-      console.log(storageData)
+      storageData = wx.getStorageSync(key);
+      console.log(storageData);
       if (storageData === '') {
         this.setData({
           key,
-          data: storageData
-        })
+          data: storageData,
+        });
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['storage3'],
-          content: i18n['storage4']
-        })
+          content: i18n['storage4'],
+        });
       } else {
         this.setData({
           key,
-          data: storageData
-        })
+          data: storageData,
+        });
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['storage5'],
-          content: storageData
-        })
+          content: storageData,
+        });
       }
     }
   },
 
   setStorage() {
-    const { key, data } = this.data
+    const { key, data } = this.data;
     if (key.length === 0) {
       this.setData({
         key,
-        data
-      })
+        data,
+      });
       wx.showModal({
         confirmText: i18n['confirm'],
         cancelText: i18n['cancel'],
         title: i18n['storage6'],
-        content: i18n['storage7']
-      })
+        content: i18n['storage7'],
+      });
     } else {
-      wx.setStorageSync(key, data)
+      wx.setStorageSync(key, data);
       this.setData({
         key,
-        data
-
-      })
+        data,
+      });
       wx.showModal({
         confirmText: i18n['confirm'],
         cancelText: i18n['cancel'],
-        title: i18n['storage8']
-      })
+        title: i18n['storage8'],
+      });
     }
   },
 
   clearStorage() {
-    wx.clearStorageSync()
+    wx.clearStorageSync();
     this.setData({
       key: '',
-      data: ''
-    })
+      data: '',
+    });
     wx.showModal({
       confirmText: i18n['confirm'],
       cancelText: i18n['cancel'],
-      title: i18n['storage9']
-    })
+      title: i18n['storage9'],
+    });
   },
 
   batchSetStorage() {
@@ -117,16 +116,16 @@ Page({
       kvList: [
         {
           key: 'TMF1',
-          value: { version: '1.0.1', developer: 'TMF1' }
+          value: { version: '1.0.1', developer: 'TMF1' },
         },
         {
           key: 'TMF2',
-          value: { version: '1.0.2', developer: 'TMF2' }
+          value: { version: '1.0.2', developer: 'TMF2' },
         },
         {
           key: 'TMF3',
-          value: { version: '1.0.3', developer: 'TMF3' }
-        }
+          value: { version: '1.0.3', developer: 'TMF3' },
+        },
       ],
       success(res) {
         console.log('success', res);
@@ -136,7 +135,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
 
@@ -144,12 +143,12 @@ Page({
     wx.batchSetStorageSync([
       {
         key: 'TMF3',
-        value: { version: '1.0.3', developer: 'TMF3_Sync' }
+        value: { version: '1.0.3', developer: 'TMF3_Sync' },
       },
       {
         key: 'TMF4',
-        value: { version: '1.0.4', developer: 'TMF4' }
-      }
+        value: { version: '1.0.4', developer: 'TMF4' },
+      },
     ]);
   },
 
@@ -164,13 +163,13 @@ Page({
       },
       complete: (res) => {
         this.setData({ batchResult: JSON.stringify(res.dataList) });
-      }
+      },
     });
   },
 
   batchGetStorageSync() {
     const valueList = wx.batchGetStorageSync(['TMF3']);
-    console.log('batchGetStorageSync>>>>>>', valueList)
+    console.log('batchGetStorageSync>>>>>>', valueList);
     this.setData({ batchResult: JSON.stringify(valueList) });
   },
 
@@ -186,7 +185,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   saveBoolean() {
@@ -201,7 +200,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   saveNumber() {
@@ -216,7 +215,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   saveString() {
@@ -231,7 +230,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   saveArray() {
@@ -246,7 +245,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   syncSaveObject() {
@@ -277,7 +276,7 @@ Page({
       complete(res) {
         const result = { result: res, type: typeof res.data };
         that.setData({ result: JSON.stringify(result) });
-      }
+      },
     });
   },
   getBoolean() {
@@ -294,7 +293,7 @@ Page({
         console.log('complete', res);
         const result = { result: res, type: typeof res.data };
         that.setData({ result: JSON.stringify(result) });
-      }
+      },
     });
   },
   getNumber() {
@@ -311,7 +310,7 @@ Page({
         console.log('complete', res);
         const result = { result: res, type: typeof res.data };
         that.setData({ result: JSON.stringify(result) });
-      }
+      },
     });
   },
   getString() {
@@ -328,7 +327,7 @@ Page({
         console.log('complete', res);
         const result = { result: res, type: typeof res.data };
         that.setData({ result: JSON.stringify(result) });
-      }
+      },
     });
   },
   getArray() {
@@ -345,7 +344,7 @@ Page({
         console.log('complete', res);
         const result = { result: res, type: Array.isArray(res.data) ? 'array' : undefined };
         that.setData({ result: JSON.stringify(result) });
-      }
+      },
     });
   },
   syncGetObject() {
@@ -389,7 +388,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   delBoolean() {
@@ -403,7 +402,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   delNumber() {
@@ -417,7 +416,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   delString() {
@@ -431,7 +430,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   delArray() {
@@ -445,7 +444,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   syncDelObject() {
@@ -473,7 +472,7 @@ Page({
       },
       complete(res) {
         console.log('complete', res);
-      }
+      },
     });
   },
   syncRemove() {
@@ -482,15 +481,15 @@ Page({
   getStorageInfo() {
     wx.getStorageInfo({
       success: (option) => {
-        console.log('getStorageInfo', option)
+        console.log('getStorageInfo', option);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['storage10'],
-          content: JSON.stringify(option)
-        })
-      }
-    })
+          content: JSON.stringify(option),
+        });
+      },
+    });
   },
   getStorageInfoSync() {
     const storage = wx.getStorageInfoSync();
@@ -499,23 +498,23 @@ Page({
       confirmText: i18n['confirm'],
       cancelText: i18n['cancel'],
       title: i18n['storage11'],
-      content: JSON.stringify(storage)
-    })
+      content: JSON.stringify(storage),
+    });
     // this.setData({ result: JSON.stringify(storage) });
   },
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['storage0']
-    })
+      title: i18n['storage0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

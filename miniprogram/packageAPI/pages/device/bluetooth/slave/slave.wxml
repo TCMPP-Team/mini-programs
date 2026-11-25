@@ -3,7 +3,7 @@
 <import src="../../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'bluetooth'}}"/>
+  <template is="head" data="{{title: 'bluetooth'}}" />
   <view class="page-body" style="display: flex; flex-direction: column">
     <text style="text-align: center; margin: 16px">current serverId {{serverId}}</text>
     <view class="action-area">
@@ -24,10 +24,11 @@
     </view>
     <button type="primary" bindtap="chaneMode">Return to the host mode</button>
     <block wx:if="{{input}}">
-      <input style="width: 200px;margin: 0 auto;background: var(--weui-BG-2);padding: 5px;" 
-        placeholder="Write a number" 
+      <input
+        style="width: 200px; margin: 0 auto; background: var(--weui-BG-2); padding: 5px"
+        placeholder="Write a number"
         bindconfirm="onConfirm"
-      ></input>
+      />
     </block>
     <view>
       <view wx:for="{{connects}}" wx:if="{{connects.length > 0}}" wx:key="{{item}}">

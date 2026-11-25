@@ -3,14 +3,14 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'switch'}}"/>
+  <template is="head" data="{{title: 'switch'}}" />
 
   <view class="page-body">
     <view class="page-section page-section-gap">
       <view class="page-section-title">{{t['switch0']}}</view>
       <view class="body-view">
-        <switch checked bindchange="switch1Change"/>
-        <switch bindchange="switch2Change"/>
+        <switch checked bindchange="switch1Change" />
+        <switch bindchange="switch2Change" />
       </view>
     </view>
 

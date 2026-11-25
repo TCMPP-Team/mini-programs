@@ -7,7 +7,7 @@ button {
   padding: 20px 0;
   display: flex;
   min-height: 150px;
-  background-color: #FFFFFF;
+  background-color: #ffffff;
   justify-content: center;
   align-items: center;
   text-align: center;

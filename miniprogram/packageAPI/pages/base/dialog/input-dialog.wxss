@@ -61,13 +61,13 @@
   text-align: center;
   font-size: 14px;
 }
-.dialog-button-hover{
+.dialog-button-hover {
   background-color: rgba(238, 238, 238, 0.658);
 }
-.dialog-button:first-of-type{
+.dialog-button:first-of-type {
   border-end-start-radius: 10px;
   border-right: 1px solid #ccc;
 }
-.dialog-button:last-of-type{
+.dialog-button:last-of-type {
   border-end-end-radius: 10px;
 }

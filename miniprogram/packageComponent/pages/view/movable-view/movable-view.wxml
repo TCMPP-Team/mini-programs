@@ -7,13 +7,17 @@
 
   <view class="page-body">
     <view class="page-section">
-      <view class="page-section-title first">movable-view{{t['Area is less than']}}movable-area</view>
+      <view class="page-section-title first"
+        >movable-view{{t['Area is less than']}}movable-area</view
+      >
       <movable-area>
         <movable-view x="{{x}}" y="{{y}}" direction="all">text</movable-view>
       </movable-area>
     </view>
     <view class="btn-area">
-      <button bindtap="tap" class="page-body-button" type="primary">{{t['Click to move']}} (30px, 30px)</button>
+      <button bindtap="tap" class="page-body-button" type="primary">
+        {{t['Click to move']}} (30px, 30px)
+      </button>
     </view>
 
     <view class="page-section">
@@ -54,12 +58,23 @@
     <view class="page-section">
       <view class="page-section-title">{{t['Scalable']}}</view>
       <movable-area scale-area>
-        <movable-view direction="all" bindchange="onChange" bindscale="onScale" scale scale-min="0.5" scale-max="4" scale-value="{{scale}}">text</movable-view>
+        <movable-view
+          direction="all"
+          bindchange="onChange"
+          bindscale="onScale"
+          scale
+          scale-min="0.5"
+          scale-max="4"
+          scale-value="{{scale}}"
+          >text</movable-view
+        >
       </movable-area>
     </view>
 
     <view class="btn-area">
-      <button bindtap="tap2" class="page-body-button" type="primary">{{t['Click to enlarge 3 times']}}</button>
+      <button bindtap="tap2" class="page-body-button" type="primary">
+        {{t['Click to enlarge 3 times']}}
+      </button>
     </view>
   </view>
 

@@ -11,7 +11,7 @@
             <view class="weui-label">key</view>
           </view>
           <view class="weui-cell__bd">
-            <input class="weui-input" type="text" placeholder="please enter key" name="key" value="{{key}}" bindinput="keyChange"></input>
+            <input class="weui-input" type="text" placeholder="please enter key" name="key" value="{{key}}" bindinput="keyChange" />
           </view>
         </view>
         <view class="weui-cell weui-cell_input">
@@ -19,7 +19,7 @@
             <view class="weui-label">value</view>
           </view>
           <view class="weui-cell__bd">
-            <input class="weui-input" type="text" placeholder="please enter value" name="data" value="{{data}}" bindinput="dataChange"></input>
+            <input class="weui-input" type="text" placeholder="please enter value" name="data" value="{{data}}" bindinput="dataChange" />
           </view>
         </view>
       </view>
@@ -38,7 +38,14 @@
             <view class="weui-label">key</view>
           </view>
           <view class="weui-cell__bd">
-            <input class="weui-input" type="text" placeholder="{{t['storage42']}}" name="key" value="{{key}}" bindinput="keyChange"></input>
+            <input
+              class="weui-input"
+              type="text"
+              placeholder="{{t['storage42']}}"
+              name="key"
+              value="{{key}}"
+              bindinput="keyChange"
+            />
           </view>
         </view>
         <view class="weui-cell weui-cell_input">
@@ -46,7 +53,14 @@
             <view class="weui-label">value</view>
           </view>
           <view class="weui-cell__bd">
-            <input class="weui-input" type="text" placeholder="{{t['storage43']}}" name="data" value="{{data}}" bindinput="dataChange"></input>
+            <input
+              class="weui-input"
+              type="text"
+              placeholder="{{t['storage43']}}"
+              name="data"
+              value="{{data}}"
+              bindinput="dataChange"
+            />
           </view>
         </view>
       </view>

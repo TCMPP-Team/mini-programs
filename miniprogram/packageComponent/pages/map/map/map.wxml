@@ -3,16 +3,22 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'map'}}"/>
+  <template is="head" data="{{title: 'map'}}" />
 
   <view class="page-body">
-    <view class="page-section-title">{{t['mapComponent0']}}<navigator class="navigator" url="/packageComponent/pages/map-styles/map-styles">{{t['mapComponent1']}}</navigator>。</view>
+    <view class="page-section-title"
+      >{{t['mapComponent0']}}<navigator
+        class="navigator"
+        url="/packageComponent/pages/map-styles/map-styles"
+        >{{t['mapComponent1']}}</navigator
+      >。</view
+    >
     <view class="page-section page-section-gap">
       <map
         id="mapcontext"
         type="google"
         subkey="{{subKey}}"
-        style="width: 100%; height: 300px;"
+        style="width: 100%; height: 300px"
         latitude="{{latitude}}"
         longitude="{{longitude}}"
         enable-poi="{{enablePoi}}"
@@ -53,19 +59,15 @@
 
   <view class="page-section">
     <view class="btn-area">
-      <button  type="default" bindtap="toggleEnablePoi">
+      <button type="default" bindtap="toggleEnablePoi">
         {{ !enablePoi ? t['mapComponent20'] : t['mapComponent21']}}{{t['mapComponent2']}}
       </button>
-      <button  type="default" bindtap="toggleEnableBuilding">
+      <button type="default" bindtap="toggleEnableBuilding">
         {{ !enableBuilding ? t['mapComponent20'] : t['mapComponent21']}}{{t['mapComponent3']}}
       </button>
-      <button  type="default" bindtap="toggleScale">
-        {{t['mapComponent4']}}
-      </button>
-       <button  type="default" bindtap="togglePosition">
-        {{t['mapComponent5']}}
-      </button>
-      <button  type="default" bindtap="toggle3d">
+      <button type="default" bindtap="toggleScale">{{t['mapComponent4']}}</button>
+      <button type="default" bindtap="togglePosition">{{t['mapComponent5']}}</button>
+      <button type="default" bindtap="toggle3d">
         {{ !enable3d ? t['mapComponent22'] : t['mapComponent23']}}{{t['mapComponent6']}}
       </button>
       <button type="default" bindtap="toggleShowCompass">
@@ -95,18 +97,16 @@
       <button type="default" bindtap="toggleScroll">
         {{ !enableScroll ? t['mapComponent25'] : t['mapComponent23'] }}{{t['mapComponent15']}}
       </button>
-       <button type="default" bindtap="toggleSatellite">
+      <button type="default" bindtap="toggleSatellite">
         {{ !enableSatellite ? t['mapComponent25'] : t['mapComponent23'] }}{{t['mapComponent16']}}
       </button>
-       <button type="default" bindtap="toggleTraffic">
+      <button type="default" bindtap="toggleTraffic">
         {{ !enableTraffic ? t['mapComponent25'] : t['mapComponent23'] }}{{t['mapComponent17']}}
       </button>
       <button type="default" bindtap="toggleShowLocation">
         {{ showLocation ? t['mapComponent28'] : t['mapComponent24'] }}{{t['mapComponent18']}}
       </button>
-      <button type="default" bindtap="toggleIncludePoints">
-        {{t['mapComponent19']}}
-      </button>
+      <button type="default" bindtap="toggleIncludePoints">{{t['mapComponent19']}}</button>
     </view>
   </view>
 

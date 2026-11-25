@@ -1,4 +1,4 @@
-.text-box{
+.text-box {
   margin-bottom: 35px;
   padding: 20px 0;
   display: flex;

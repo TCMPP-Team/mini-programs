@@ -6,20 +6,26 @@
   <template is="head" />
   <view class="page-body">
     <view class="jump-input-wrap">
-      <input bindinput="formInputChange" class="jump-weui-input" placeholder="{{t['jump6']}}"/>
+      <input bindinput="formInputChange" class="jump-weui-input" placeholder="{{t['jump6']}}" />
     </view>
 
     <!-- <view class="btn-area">
       <button type="primary" data-mode="fingerPrint" bindtap="openhalfscreenminiprogram">{{t['jump7']}}</button>
     </view> -->
     <view class="btn-area">
-      <button type="primary" data-mode="fingerPrint" bindtap="openanotherminiprogram">{{t['jump8']}}</button>
+      <button type="primary" data-mode="fingerPrint" bindtap="openanotherminiprogram">
+        {{t['jump8']}}
+      </button>
     </view>
     <view class="btn-area">
-      <button type="primary" data-mode="fingerPrint" bindtap="returnminiprogram">{{t['jump9']}}</button>
+      <button type="primary" data-mode="fingerPrint" bindtap="returnminiprogram">
+        {{t['jump9']}}
+      </button>
     </view>
     <view class="btn-area">
-      <button type="primary" data-mode="fingerPrint" bindtap="exitminiprogram">{{t['jump10']}}</button>
+      <button type="primary" data-mode="fingerPrint" bindtap="exitminiprogram">
+        {{t['jump10']}}
+      </button>
     </view>
     <view class="btn-area">
       <button type="primary" data-mode="fingerPrint" bindtap="restartminiprogramvalidpath">{{t['jump11']}}</button>

@@ -1,5 +1,5 @@
-import {compareVersion} from '../../../../util/util'
-import{ i18n, lang } from '../../../../i18n/lang';
+import { compareVersion } from '../../../../util/util';
+import { i18n, lang } from '../../../../i18n/lang';
 
 // WebGL
 const vs = `
@@ -13,7 +13,7 @@ const vs = `
     gl_Position = vec4(vertPosition, 0.0, 1.0);
     fragColor = vertColor;
   }
-`
+`;
 
 const fs = `
   precision mediump float;
@@ -22,42 +22,40 @@ const fs = `
   void main() {
     gl_FragColor = vec4(fragColor, 1.0);
   }
-`
+`;
 
 const triangleVertices = [
-  0.0, 0.5, 1.0, 1.0, 0.0,
-  -0.5, -0.5, 0.7, 0.0, 1.0,
-  0.5, -0.5, 0.1, 1.0, 0.6
-]
+  0.0, 0.5, 1.0, 1.0, 0.0, -0.5, -0.5, 0.7, 0.0, 1.0, 0.5, -0.5, 0.1, 1.0, 0.6,
+];
 
 Page({
   onShareAppMessage() {
     return {
       title: 'canvas',
-      path: 'packageComponent/pages/canvas/webgl/webgl'
-    }
+      path: 'packageComponent/pages/canvas/webgl/webgl',
+    };
   },
   data: {
     theme: 'light',
-    canIUse: true
+    canIUse: true,
   },
   onReady() {
     // Address compatibility issues for base libraries below version 2.7.0
-    const {SDKVersion} = wx.getSystemInfoSync()
+    const { SDKVersion } = wx.getSystemInfoSync();
     if (compareVersion(SDKVersion, '2.7.0') < 0) {
-      console.log('123')
+      console.log('123');
       this.setData({
-        canIUse: false
-      })
+        canIUse: false,
+      });
     } else {
-    // WebGL
+      // WebGL
       wx.createSelectorQuery()
         .select('#canvasWebGL')
         .node()
         .exec((res) => {
-          const canvas = res[0].node
-          this.renderWebGL(canvas)
-        })
+          const canvas = res[0].node;
+          this.renderWebGL(canvas);
+        });
     }
   },
 
@@ -65,39 +63,39 @@ Page({
     // Does not support WebGL
     if (!canvas) {
       this.setData({
-        canIUse: false
-      })
-      return
+        canIUse: false,
+      });
+      return;
     }
-    const gl = canvas.getContext('webgl')
+    const gl = canvas.getContext('webgl');
     if (!gl) {
-      console.error('gl init failed', gl)
-      return
+      console.error('gl init failed', gl);
+      return;
     }
-    gl.viewport(0, 0, 305, 305)
-    const vertShader = gl.createShader(gl.VERTEX_SHADER)
-    gl.shaderSource(vertShader, vs)
-    gl.compileShader(vertShader)
+    gl.viewport(0, 0, 305, 305);
+    const vertShader = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(vertShader, vs);
+    gl.compileShader(vertShader);
 
-    const fragShader = gl.createShader(gl.FRAGMENT_SHADER)
-    gl.shaderSource(fragShader, fs)
-    gl.compileShader(fragShader)
+    const fragShader = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(fragShader, fs);
+    gl.compileShader(fragShader);
 
-    const prog = gl.createProgram()
-    gl.attachShader(prog, vertShader)
-    gl.attachShader(prog, fragShader)
-    gl.deleteShader(vertShader)
-    gl.deleteShader(fragShader)
-    gl.linkProgram(prog)
-    gl.useProgram(prog)
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vertShader);
+    gl.attachShader(prog, fragShader);
+    gl.deleteShader(vertShader);
+    gl.deleteShader(fragShader);
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
 
     const draw = () => {
-      const triangleVertexBufferObject = gl.createBuffer()
-      gl.bindBuffer(gl.ARRAY_BUFFER, triangleVertexBufferObject)
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(triangleVertices), gl.STATIC_DRAW)
+      const triangleVertexBufferObject = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, triangleVertexBufferObject);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(triangleVertices), gl.STATIC_DRAW);
 
-      const positionAttribLocation = gl.getAttribLocation(prog, 'vertPosition')
-      const colorAttribLocation = gl.getAttribLocation(prog, 'vertColor')
+      const positionAttribLocation = gl.getAttribLocation(prog, 'vertPosition');
+      const colorAttribLocation = gl.getAttribLocation(prog, 'vertColor');
       gl.vertexAttribPointer(
         positionAttribLocation,
         2,
@@ -105,7 +103,7 @@ Page({
         gl.FALSE,
         5 * Float32Array.BYTES_PER_ELEMENT,
         0
-      )
+      );
       gl.vertexAttribPointer(
         colorAttribLocation,
         3,
@@ -113,26 +111,26 @@ Page({
         gl.FALSE,
         5 * Float32Array.BYTES_PER_ELEMENT,
         2 * Float32Array.BYTES_PER_ELEMENT
-      )
+      );
 
-      gl.enableVertexAttribArray(positionAttribLocation)
-      gl.enableVertexAttribArray(colorAttribLocation)
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
-      canvas.requestAnimationFrame(draw)
-    }
+      gl.enableVertexAttribArray(positionAttribLocation);
+      gl.enableVertexAttribArray(colorAttribLocation);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      canvas.requestAnimationFrame(draw);
+    };
 
-    canvas.requestAnimationFrame(draw)
+    canvas.requestAnimationFrame(draw);
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

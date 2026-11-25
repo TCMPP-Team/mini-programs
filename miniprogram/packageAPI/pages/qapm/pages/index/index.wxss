@@ -32,7 +32,6 @@
   border-radius: 4px;
 }
 
-
 .title {
   width: 100px;
 }

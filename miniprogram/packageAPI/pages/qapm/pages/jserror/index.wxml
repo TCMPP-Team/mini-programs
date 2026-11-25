@@ -19,10 +19,10 @@
   </view>
   <view class="btn-box">
     <view class="qapm-btn" bindtap="EvalErrorFunc">EvalError</view>
-  </view>  
+  </view>
   <view class="btn-box">
     <view class="qapm-btn" bindtap="UnhandleRejection">UnhandleRejection</view>
-  </view>  
+  </view>
   <view>
     <view class="qapm-btn" bindtap="GoBack">go back</view>
   </view>

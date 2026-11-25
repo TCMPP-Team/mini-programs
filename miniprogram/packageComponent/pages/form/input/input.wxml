@@ -24,7 +24,12 @@
       <view class="weui-cells__title">{{t['input4']}}：{{inputValue}}</view>
       <view class="weui-cells weui-cells_after-title">
         <view class="weui-cell weui-cell_input">
-          <input class="weui-input" maxlength="10" bindinput="bindKeyInput" placeholder="{{t['input5']}}" />
+          <input
+            class="weui-input"
+            maxlength="10"
+            bindinput="bindKeyInput"
+            placeholder="{{t['input5']}}"
+          />
         </view>
       </view>
     </view>
@@ -80,7 +85,11 @@
       <view class="weui-cells__title">{{t['input18']}}</view>
       <view class="weui-cells weui-cells_after-title">
         <view class="weui-cell weui-cell_input">
-          <input class="weui-input" placeholder-style="color:#F76260" placeholder="{{t['input19']}}" />
+          <input
+            class="weui-input"
+            placeholder-style="color:#F76260"
+            placeholder="{{t['input19']}}"
+          />
         </view>
       </view>
     </view>

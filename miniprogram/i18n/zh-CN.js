@@ -19,7 +19,7 @@ export default {
   more: '更多',
   paragraph2: '以下将演示小程序接口能力，具体属性参数详见',
   OpenInterface: '开放接口',
-  'login': '登录',
+  login: '登录',
   'Initiate payment': '发起支付',
   'Data report': '数据上报',
   'Picture sharing': '图片分享',
@@ -159,11 +159,9 @@ export default {
   icon3: '提示',
   icon4: '用于表示信息提示；也常用于缺乏条件的操作拦截，提示用户所需信息',
   icon5: '普通警告',
-  icon6:
-    '用于表示操作后将引起一定后果的情况；也用于表示由于系统原因而造成的负向结果',
+  icon6: '用于表示操作后将引起一定后果的情况；也用于表示由于系统原因而造成的负向结果',
   icon7: '强烈警告',
-  icon8:
-    '用于表示由于用户原因造成的负向结果；也用于表示操作后将引起不可挽回的严重后果的情况',
+  icon8: '用于表示由于用户原因造成的负向结果；也用于表示操作后将引起不可挽回的严重后果的情况',
   icon9: '等待',
   icon10: '用于表示等待，告知用户结果需等待',
   icon11: '多选控件图标_已选择',
@@ -735,8 +733,7 @@ export default {
   pageScroll32: '滚动到页面底部',
   pageScroll33: '返回页面顶部',
   animation0: '关键帧动画',
-  animation1:
-    '从小程序基础库 2.9.0 开始支持一种更友好的动画创建方式，用于代替旧的',
+  animation1: '从小程序基础库 2.9.0 开始支持一种更友好的动画创建方式，用于代替旧的',
   animation2: '示例按钮',
   animation3: '示例超链接',
   animation4: '示例文本',
@@ -865,12 +862,10 @@ export default {
   'bluetooth-peripheral43': '停止广播',
   'bluetooth-peripheral44': '往指定特征写入二进制数据值，并通知已连接的主机',
   'bluetooth-peripheral45': '移除当前外围设备被连接或断开连接事件的监听函数',
-  'bluetooth-peripheral46':
-    '移除已连接的设备请求读当前外围设备的特征值事件的监听函数',
+  'bluetooth-peripheral46': '移除已连接的设备请求读当前外围设备的特征值事件的监听函数',
   'bluetooth-peripheral47': '移除特征订阅事件的监听函数',
   'bluetooth-peripheral48': '移除取消特征订阅事件的监听函数',
-  'bluetooth-peripheral49':
-    '移除已连接的设备请求写当前外围设备的特征值事件的监听函数',
+  'bluetooth-peripheral49': '移除已连接的设备请求写当前外围设备的特征值事件的监听函数',
   'bluetooth-beacon0': '开始搜索',
   'bluetooth-beacon1': '停止搜索',
   'bluetooth-beacon2': '蓝牙-信标',
@@ -1517,7 +1512,8 @@ export default {
   vtabs: '独立分包-vtabs',
   vtabs1: '技术开发',
   vtabs2: '小程序开发进阶',
-  vtabs3: '本视频系列课程，由腾讯课堂NEXT学院与微信团队联合出品，通过实战案例，深入浅出地进行讲解。',
+  vtabs3:
+    '本视频系列课程，由腾讯课堂NEXT学院与微信团队联合出品，通过实战案例，深入浅出地进行讲解。',
   vtabs4: '产品解析',
   vtabs5: '微信小程序直播',
   vtabs6: '微信小程序直播系列课程持续更新中，帮助大家更好地理解、应用微信小程序直播功能。',
@@ -1526,14 +1522,15 @@ export default {
   vtabs9: '提高审核质量',
   vtabs10: '营销经验',
   vtabs11: '流量主小程序',
-  vtabs12: '本课程共四节，将分阶段为开发者展示如何开通流量主功能、如何接入广告组件、不同类型小程序接入的建议。',
+  vtabs12:
+    '本课程共四节，将分阶段为开发者展示如何开通流量主功能、如何接入广告组件、不同类型小程序接入的建议。',
   vtabs13: '高校大赛',
   vtabs14: '2020中国高校计算机大赛',
   vtabs15: '微信小程序应用开发赛',
-  '昵称': '昵称',
-  '请输入昵称': '请输入昵称',
+  昵称: '昵称',
+  请输入昵称: '请输入昵称',
   'Page interaction': '页面交互',
   'Simulated login': '模拟登录',
   'Simulated payment': '模拟支付',
-  'Simulated enter Superapp page': '模拟进入Superapp页面'
+  'Simulated enter Superapp page': '模拟进入Superapp页面',
 };

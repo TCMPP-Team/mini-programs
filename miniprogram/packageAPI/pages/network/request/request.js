@@ -1,50 +1,50 @@
-const requestUrl = require('../../../../config').requestUrl
+const requestUrl = require('../../../../config').requestUrl;
 
-const duration = 2000
-let requestTask = null
+const duration = 2000;
+let requestTask = null;
 
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   data: {
     isListenHeader: false,
     isListenChunk: false,
-    isAbort: false
+    isAbort: false,
   },
   onShareAppMessage() {
     return {
       title: i18n['request0'],
-      path: 'packageAPI/pages/network/request/request'
-    }
+      path: 'packageAPI/pages/network/request/request',
+    };
   },
 
   toggleAbort(e) {
     this.setData({
-      isAbort: e.detail.value
-    })
+      isAbort: e.detail.value,
+    });
   },
   toggleHeader(e) {
     this.setData({
-      isListenHeader: e.detail.value
-    })
+      isListenHeader: e.detail.value,
+    });
   },
   toggleChunk(e) {
     this.setData({
-      isListenChunk: e.detail.value
-    })
+      isListenChunk: e.detail.value,
+    });
   },
 
   makeRequest() {
-    const self = this
+    const self = this;
 
     self.setData({
-      loading: true
-    })
+      loading: true,
+    });
 
     requestTask = wx.request({
       url: requestUrl,
       data: {
         theme: 'light',
-        noncestr: Date.now()
+        noncestr: Date.now(),
       },
       enableChunked: true,
       success(result) {
@@ -52,65 +52,65 @@ Page({
           title: i18n['request1'],
           icon: 'success',
           mask: true,
-          duration
-        })
+          duration,
+        });
         self.setData({
-          loading: false
-        })
-        console.log('request success', result)
+          loading: false,
+        });
+        console.log('request success', result);
       },
 
       fail({ errMsg }) {
-        console.log('request fail', errMsg)
+        console.log('request fail', errMsg);
         self.setData({
-          loading: false
-        })
-      }
-    })
+          loading: false,
+        });
+      },
+    });
 
     if (this.data.isAbort) {
-      this.abortRequest()
+      this.abortRequest();
     } else {
-      requestTask.onHeadersReceived(this.listenHeaderHandler)
+      requestTask.onHeadersReceived(this.listenHeaderHandler);
       if (!this.data.isListenHeader) {
-        requestTask.offHeadersReceived(this.listenHeaderHandler)
+        requestTask.offHeadersReceived(this.listenHeaderHandler);
       }
 
-      requestTask.onChunkReceived(this.listenChunkHandler)
+      requestTask.onChunkReceived(this.listenChunkHandler);
       if (!this.data.isListenChunk) {
-        requestTask.offChunkReceived(this.listenChunkHandler)
+        requestTask.offChunkReceived(this.listenChunkHandler);
       }
     }
   },
   abortRequest() {
-    requestTask.abort()
+    requestTask.abort();
   },
   listenHeaderHandler(res) {
     wx.showModal({
       confirmText: i18n['confirm'],
       cancelText: i18n['cancel'],
       title: i18n['request1'],
-      content: i18n['request3']
-    })
-    console.log('onHeadersReceived===', res)
+      content: i18n['request3'],
+    });
+    console.log('onHeadersReceived===', res);
   },
   listenHeader() {
     if (requestTask) {
       if (this.data.isListenHeader) {
-        requestTask.offHeadersReceived(this.listenHeaderHandler)
+        requestTask.offHeadersReceived(this.listenHeaderHandler);
       } else {
-        requestTask.onHeadersReceived(this.listenHeaderHandler)
+        requestTask.onHeadersReceived(this.listenHeaderHandler);
       }
       this.setData({
-        isListenHeader: !this.data.isListenHeader
-      })
+        isListenHeader: !this.data.isListenHeader,
+      });
     } else {
       wx.showToast({
         title: i18n['request4'],
         icon: 'error',
         mask: true,
-        duration
-      })
+        duration,
+      });
     }
   },
 
@@ -119,43 +119,43 @@ Page({
       confirmText: i18n['confirm'],
       cancelText: i18n['cancel'],
       title: i18n['request5'],
-      content: i18n['request6']
-    })
-    console.log('onChunkReceived===ArrayBuffer', res)
+      content: i18n['request6'],
+    });
+    console.log('onChunkReceived===ArrayBuffer', res);
   },
   listenChunk() {
     if (requestTask) {
       if (this.data.isListenChunk) {
-        requestTask.offChunkReceived(this.listenChunkHandler)
+        requestTask.offChunkReceived(this.listenChunkHandler);
       } else {
-        requestTask.onChunkReceived(this.listenChunkHandler)
+        requestTask.onChunkReceived(this.listenChunkHandler);
       }
       this.setData({
-        isListenChunk: !this.data.isListenChunk
-      })
+        isListenChunk: !this.data.isListenChunk,
+      });
     } else {
       wx.showToast({
         title: i18n['request7'],
         icon: 'error',
         mask: true,
-        duration
-      })
+        duration,
+      });
     }
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['request0']
-    })
+      title: i18n['request0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

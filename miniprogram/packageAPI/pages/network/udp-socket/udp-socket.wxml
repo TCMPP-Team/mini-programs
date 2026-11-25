@@ -1,68 +1,50 @@
-<import src="../../../../common/head.wxml"/>
-<import src="../../../../common/foot.wxml"/>
+<import src="../../../../common/head.wxml" />
+<import src="../../../../common/foot.wxml" />
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'UDPSocket'}}"/>
+  <template is="head" data="{{title: 'UDPSocket'}}" />
 
   <view class="page-body">
     <view wx:if="{{startUDP}}" style="text-align: center">
-        {{t['udp10']}}port: {{port}} {{t['udp11']}}port: {{remote_port}}
+      {{t['udp10']}}port: {{port}} {{t['udp11']}}port: {{remote_port}}
     </view>
     <view wx:if="{{!startUDP}}" class="btn-area">
-      <input placeholder="{{t['udp12']}}" bindinput="handlePortChange"></input>
-      <input placeholder="{{t['udp13']}}" bindinput="handleRemotePortChange"></input>
-      <button type="primary" 
-        disabled="{{!canIUse}}"
-      bind:tap="handleCreateUDPTap">
+      <input placeholder="{{t['udp12']}}" bindinput="handlePortChange" />
+      <input placeholder="{{t['udp13']}}" bindinput="handleRemotePortChange" />
+      <button type="primary" disabled="{{!canIUse}}" bind:tap="handleCreateUDPTap">
         {{t['udp14']}} UDPSocket
       </button>
     </view>
     <block wx:else>
       <view class="btn-area">
-        <button type="primary" bind:tap="handleSendMessage">
-          {{t['udp15']}}
-        </button>
+        <button type="primary" bind:tap="handleSendMessage">{{t['udp15']}}</button>
       </view>
       <view class="btn-area">
-        <button type="primary" bind:tap="handleConnect">
-          {{t['udp16']}} 
-        </button>
+        <button type="primary" bind:tap="handleConnect">{{t['udp16']}}</button>
       </view>
       <view class="btn-area">
-        <button type="primary" bind:tap="handleWriteMessage">
-          {{t['udp17']}} 
-        </button>
+        <button type="primary" bind:tap="handleWriteMessage">{{t['udp17']}}</button>
       </view>
       <view class="btn-area">
-        <button type="primary" bind:tap="changeMode">
-          {{t['udp18']}}
-        </button>
+        <button type="primary" bind:tap="changeMode">{{t['udp18']}}</button>
       </view>
       <block wx:if="{{mode === 'remote'}}">
-        <input placeholder="{{t['udp19']}}: 127.0.0.1" bindinput="handleInputChange"></input>
+        <input placeholder="{{t['udp19']}}: 127.0.0.1" bindinput="handleInputChange" />
         <view class="btn-area">
-          <button type="primary" bind:tap="handleSendRemoteMessage">
-            {{t['udp20']}}
-          </button>
+          <button type="primary" bind:tap="handleSendRemoteMessage">{{t['udp20']}}</button>
         </view>
-        <input placeholder="{{t['udp21']}} " bindinput="handleInputPortChange"></input>
+        <input placeholder="{{t['udp21']}} " bindinput="handleInputPortChange" />
         <view class="btn-area">
-          <button type="primary" bind:tap="handleConnectRemote">
-            {{t['udp22']}}
-          </button>
+          <button type="primary" bind:tap="handleConnectRemote">{{t['udp22']}}</button>
         </view>
         <view class="btn-area">
-          <button type="primary" bind:tap="handleWriteRemoteMessage">
-            {{t['udp23']}}
-          </button>
+          <button type="primary" bind:tap="handleWriteRemoteMessage">{{t['udp23']}}</button>
         </view>
       </block>
-      <input placeholder="{{t['udp24']}}" type="number" bindinput="handleTTLChange"></input>
+      <input placeholder="{{t['udp24']}}" type="number" bindinput="handleTTLChange" />
       <view class="btn-area">
-        <button type="primary" bind:tap="handleSetTTL">
-          {{t['udp25']}}
-        </button>
+        <button type="primary" bind:tap="handleSetTTL">{{t['udp25']}}</button>
       </view>
       <view class="btn-area">
         <button bind:tap="toggleMessage" type="{{isOnMessage ? 'default' : 'primary'}}">
@@ -85,9 +67,7 @@
         </button>
       </view>
       <view class="btn-area">
-        <button bind:tap="handleCloseUDPTap" type="default">
-          {{t['udp38']}}
-        </button>
+        <button bind:tap="handleCloseUDPTap" type="default">{{t['udp38']}}</button>
       </view>
     </block>
   </view>

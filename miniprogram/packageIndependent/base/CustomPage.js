@@ -1,4 +1,4 @@
-import themeMixin from './behaviors/theme'
+import themeMixin from './behaviors/theme';
 
 const CustomPage = function (options) {
   return Page(
@@ -10,18 +10,18 @@ const CustomPage = function (options) {
         // console.log('-------opopopop');
         //   this.themeChanged(app.globalData.theme)
         //   app.watchThemeChange && app.watchThemeChange(this.themeChanged)
-        options.onLoad && options.onLoad.call(this, query)
+        options.onLoad && options.onLoad.call(this, query);
         // }
       },
       onUnload() {
         // const app = getApp()
         // if (this.themeChanged) {
         //   app.unWatchThemeChange && app.unWatchThemeChange(this.themeChanged)
-        options.onUnload && options.onUnload.call(this)
+        options.onUnload && options.onUnload.call(this);
         // }
-      }
+      },
     })
-  )
-}
+  );
+};
 
-export default CustomPage
+export default CustomPage;

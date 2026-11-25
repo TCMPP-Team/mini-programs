@@ -1,22 +1,20 @@
-<import src="../../../../common/head.wxml"/>
-<import src="../../../../common/foot.wxml"/>
+<import src="../../../../common/head.wxml" />
+<import src="../../../../common/foot.wxml" />
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'TCPSocket'}}"/>
+  <template is="head" data="{{title: 'TCPSocket'}}" />
 
   <view class="page-body">
     <view wx:if="{{!startTCP}}" class="btn-area">
-      <button type="primary" 
-        disabled="{{!canIUse}}"
-      bind:tap="handleCreateTCPTap">
+      <button type="primary" disabled="{{!canIUse}}" bind:tap="handleCreateTCPTap">
         {{t['tcp3']}} TCPSocket
       </button>
     </view>
     <block wx:else>
       <view class="btn-area">
         <input bindinput="ipChange" value="{{ip}}" placeholder="{{t['tcp4']}}" />
-        <input bindinput="portChange" value="{{port}}" placeholder="{{t['tcp5']}}"/>
+        <input bindinput="portChange" value="{{port}}" placeholder="{{t['tcp5']}}" />
       </view>
       <view class="btn-area">
         <button type="primary" bind:tap="handleConnect" disabled="{{hasConnected}}">
@@ -24,9 +22,7 @@
         </button>
       </view>
       <view class="btn-area">
-        <button type="primary" bind:tap="handleWrite">
-          {{t['tcp7']}}
-        </button>
+        <button type="primary" bind:tap="handleWrite">{{t['tcp7']}}</button>
       </view>
       <view class="btn-area">
         <button type="primary" bind:tap="handleBindWifi" disabled="{{hasbound || !isAndroid}}">
@@ -59,7 +55,11 @@
         </button>
       </view>
       <view class="btn-area">
-        <button bind:tap="toggleBoundWifi" type="{{isOnBound ? 'default' : 'primary'}}" disabled="{{!isAndroid}}">
+        <button
+          bind:tap="toggleBoundWifi"
+          type="{{isOnBound ? 'default' : 'primary'}}"
+          disabled="{{!isAndroid}}"
+        >
           {{isOnBound ? t['tcp15'] : t['tcp16']}}{{t['tcp14']}}
         </button>
       </view>

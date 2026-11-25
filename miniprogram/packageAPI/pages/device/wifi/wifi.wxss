@@ -92,7 +92,7 @@
 }
 
 .wifi-icon span:after {
-  content: "";
+  content: '';
   display: block;
   position: absolute;
 }

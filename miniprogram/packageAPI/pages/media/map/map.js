@@ -1,33 +1,36 @@
 // packageAPI/pages/media/map/map.js
-import { i18n, lang } from '../../../../i18n/lang'
-import { log } from '../../../../util/util'
+import { i18n, lang } from '../../../../i18n/lang';
+import { log } from '../../../../util/util';
 
 Page({
   onShareAppMessage() {
     return {
       title: 'map',
-      path: 'packageComponent/pages/map/map/map'
-    }
+      path: 'packageComponent/pages/map/map/map',
+    };
   },
   showInputDialog(options) {
-    const op = Object.assign({
-      cancelText: i18n['map0'],
-      confirmText: i18n['map1']
-    }, options);
+    const op = Object.assign(
+      {
+        cancelText: i18n['map0'],
+        confirmText: i18n['map1'],
+      },
+      options
+    );
     op.show = true;
     this.setData({
-      inputOptions: op
+      inputOptions: op,
     });
   },
   onInutCancel() {
     this.setData({
-      'inputOptions.show': false
+      'inputOptions.show': false,
     });
     this.data.inputOptions.onCancel();
   },
   onInputConfirm(e) {
     this.setData({
-      'inputOptions.show': false
+      'inputOptions.show': false,
     });
     this.data.inputOptions.onConfirm(e.detail.value);
   },
@@ -39,117 +42,128 @@ Page({
       placeholder: '',
       cancelText: i18n['map0'],
       confirmText: i18n['map1'],
-      onCancel: () => { },
-      onConfirm: () => { }
+      onCancel: () => {},
+      onConfirm: () => {},
     },
     mapContext: null,
     theme: 'light',
     latitude: 23.099994,
-    longitude: 113.324520,
-    markers: [{
-      id: 101,
-      latitude: 23.099994,
-      longitude: 113.324520,
-      name: 'T.I.T Creative Park',
-      title: 'test111'
-    }, {
-      id: 103,
-      customCallout: { display: 'ALWAYS' },
-      joinCluster: true,
-      iconPath: '/packageComponent/resources/kind/daytime.png',
-      latitude: 23.099994,
-      longitude: 113.322520,
-      name: i18n['map2'],
-      title: 'test222',
-      width: 40,
-      height: 40,
-      label: {
-        width: 50,
-        height: 30,
-        borderWidth: 1,
-        borderRadius: 10,
-        content: 'polymerizationA',
-        bgColor: '#ffffff'
-      }
-    }, {
-      id: 104,
-      joinCluster: true,
-      iconPath: '/packageComponent/resources/kind/daytime.png',
-      latitude: 23.099994,
-      longitude: 113.326520,
-      name: i18n['map2'],
-      title: 'test222',
-      width: 40,
-      height: 40,
-      label: {
-        width: 50,
-        height: 30,
-        borderWidth: 1,
-        borderRadius: 10,
-        content: 'polymerizationB',
-        bgColor: '#ffffff'
-      }
-    }, {
-      id: 105,
-      joinCluster: true,
-      iconPath: '/packageComponent/resources/kind/daytime.png',
-      latitude: 23.096994,
-      longitude: 113.329520,
-      name: i18n['map2'],
-      title: 'test222',
-      width: 40,
-      height: 40,
-      label: {
-        width: 50,
-        height: 30,
-        borderWidth: 1,
-        borderRadius: 10,
-        content: 'polymerizationC',
-        bgColor: '#ffffff'
-      }
-    }],
-    polygons: [{
-      points: [
-        {
-          latitude: 23.099994,
-          longitude: 113.324520
+    longitude: 113.32452,
+    markers: [
+      {
+        id: 101,
+        latitude: 23.099994,
+        longitude: 113.32452,
+        name: 'T.I.T Creative Park',
+        title: 'test111',
+      },
+      {
+        id: 103,
+        customCallout: { display: 'ALWAYS' },
+        joinCluster: true,
+        iconPath: '/packageComponent/resources/kind/daytime.png',
+        latitude: 23.099994,
+        longitude: 113.32252,
+        name: i18n['map2'],
+        title: 'test222',
+        width: 40,
+        height: 40,
+        label: {
+          width: 50,
+          height: 30,
+          borderWidth: 1,
+          borderRadius: 10,
+          content: 'polymerizationA',
+          bgColor: '#ffffff',
         },
-        {
-          latitude: 23.299994,
-          longitude: 113.424520
-        }
-      ],
-      strokeWidth: 3,
-      strokeColor: '#FFFFFFAA'
-    }],
-    polyline: [{
-      id: 100,
-      points: [
-        {
-          latitude: 23.099994,
-          longitude: 113.324520
+      },
+      {
+        id: 104,
+        joinCluster: true,
+        iconPath: '/packageComponent/resources/kind/daytime.png',
+        latitude: 23.099994,
+        longitude: 113.32652,
+        name: i18n['map2'],
+        title: 'test222',
+        width: 40,
+        height: 40,
+        label: {
+          width: 50,
+          height: 30,
+          borderWidth: 1,
+          borderRadius: 10,
+          content: 'polymerizationB',
+          bgColor: '#ffffff',
         },
-        {
-          latitude: 23.098994,
-          longitude: 113.323520
+      },
+      {
+        id: 105,
+        joinCluster: true,
+        iconPath: '/packageComponent/resources/kind/daytime.png',
+        latitude: 23.096994,
+        longitude: 113.32952,
+        name: i18n['map2'],
+        title: 'test222',
+        width: 40,
+        height: 40,
+        label: {
+          width: 50,
+          height: 30,
+          borderWidth: 1,
+          borderRadius: 10,
+          content: 'polymerizationC',
+          bgColor: '#ffffff',
         },
-        {
-          latitude: 23.098994,
-          longitude: 113.325520
-        }
-      ],
-      color: '#ff0000',
-      width: 2
-      //dottedLine: true
-    }],
-    circle: [{
-      latitude: 23.099994,
-      longitude: 113.324520,
-      color: '#ff0000',
-      fillColor: '#f99c9c',
-      radius: 10,
-      strokeWidth: 2
-    }],
+      },
+    ],
+    polygons: [
+      {
+        points: [
+          {
+            latitude: 23.099994,
+            longitude: 113.32452,
+          },
+          {
+            latitude: 23.299994,
+            longitude: 113.42452,
+          },
+        ],
+        strokeWidth: 3,
+        strokeColor: '#FFFFFFAA',
+      },
+    ],
+    polyline: [
+      {
+        id: 100,
+        points: [
+          {
+            latitude: 23.099994,
+            longitude: 113.32452,
+          },
+          {
+            latitude: 23.098994,
+            longitude: 113.32352,
+          },
+          {
+            latitude: 23.098994,
+            longitude: 113.32552,
+          },
+        ],
+        color: '#ff0000',
+        width: 2,
+        //dottedLine: true
+      },
+    ],
+    circle: [
+      {
+        latitude: 23.099994,
+        longitude: 113.32452,
+        color: '#ff0000',
+        fillColor: '#f99c9c',
+        radius: 10,
+        strokeWidth: 2,
+      },
+    ],
     subKey: 'B5QBZ-7JTLU-DSSVA-2BRJ3-TNXLF-2TBR7',
     showCompass: false,
     enableOverlooking: false,
@@ -170,17 +184,17 @@ Page({
     markerClusterCreateHasOn: false,
     markerClusterClickHasOn: false,
     setting: {
-      enableTraffic: true
-    }
+      enableTraffic: true,
+    },
   },
   createMapContext() {
     this.setData({
-      mapContext: wx.createMapContext('myMap')
-    })
+      mapContext: wx.createMapContext('myMap'),
+    });
     wx.showToast({
-      title: i18n['map3']
-    })
-    log('mapContext=======', this.data.mapContext)
+      title: i18n['map3'],
+    });
+    log('mapContext=======', this.data.mapContext);
   },
   toggleArc() {
     log('ARC', this.data.drawArc);
@@ -190,13 +204,13 @@ Page({
         success: (ret) => {
           log('success', ret);
           this.setData({
-            drawArc: !this.data.drawArc
-          })
+            drawArc: !this.data.drawArc,
+          });
           wx.showModal({
             confirmText: i18n['confirm'],
             cancelText: i18n['cancel'],
             title: 'success',
-            content: JSON.stringify(ret)
+            content: JSON.stringify(ret),
           });
         },
         fail: (ret) => {
@@ -205,27 +219,27 @@ Page({
             confirmText: i18n['confirm'],
             cancelText: i18n['cancel'],
             title: 'fail',
-            content: JSON.stringify(ret)
+            content: JSON.stringify(ret),
           });
         },
         complete: (ret) => {
           log('complete', ret);
-        }
-      })
+        },
+      });
     } else {
       this.data.mapContext.addArc({
         id: 1,
         start: {
           longitude: 113.325352,
-          latitude: 23.100769
+          latitude: 23.100769,
         },
         pass: {
           longitude: 113.324052,
-          latitude: 23.100133
+          latitude: 23.100133,
         },
         end: {
           longitude: 113.323654,
-          latitude: 23.099154
+          latitude: 23.099154,
         },
         angle: 90,
         width: 15,
@@ -233,13 +247,13 @@ Page({
         success: (ret) => {
           log('success', ret);
           this.setData({
-            drawArc: !this.data.drawArc
-          })
+            drawArc: !this.data.drawArc,
+          });
           wx.showModal({
             confirmText: i18n['confirm'],
             cancelText: i18n['cancel'],
             title: 'success',
-            content: JSON.stringify(ret)
+            content: JSON.stringify(ret),
           });
         },
         fail: (ret) => {
@@ -248,13 +262,13 @@ Page({
             confirmText: i18n['confirm'],
             cancelText: i18n['cancel'],
             title: 'fail',
-            content: JSON.stringify(ret)
+            content: JSON.stringify(ret),
           });
         },
         complete: (ret) => {
           log('complete', ret);
-        }
-      })
+        },
+      });
     }
   },
   toggleCustomLayer() {
@@ -265,8 +279,8 @@ Page({
           {
             key: 'layerId',
             name: 'layerId',
-            placeholder: '64ddc7436383'
-          }
+            placeholder: '64ddc7436383',
+          },
         ],
         onConfirm: (res) => {
           log(res);
@@ -275,11 +289,11 @@ Page({
             success: (res) => {
               log('success', res);
               this.setData({
-                drawCustomLayer: !this.data.drawCustomLayer
-              })
+                drawCustomLayer: !this.data.drawCustomLayer,
+              });
               wx.showToast({
-                title: i18n['map5']
-              })
+                title: i18n['map5'],
+              });
             },
             fail: (res) => {
               log('fail', res);
@@ -287,9 +301,9 @@ Page({
             },
             complete: (res) => {
               log('complete', res);
-            }
-          })
-        }
+            },
+          });
+        },
       });
     } else {
       this.showInputDialog({
@@ -298,8 +312,8 @@ Page({
           {
             key: 'layerId',
             name: 'layerId',
-            placeholder: '64ddc7436383'
-          }
+            placeholder: '64ddc7436383',
+          },
         ],
         onConfirm: (res) => {
           log('res:', res);
@@ -308,11 +322,11 @@ Page({
             success: (res) => {
               log('success', res);
               this.setData({
-                drawCustomLayer: !this.data.drawCustomLayer
-              })
+                drawCustomLayer: !this.data.drawCustomLayer,
+              });
               wx.showToast({
-                title: i18n['map7']
-              })
+                title: i18n['map7'],
+              });
             },
             fail: (res) => {
               log('fail', res);
@@ -320,9 +334,9 @@ Page({
             },
             complete: (res) => {
               log('complete', res);
-            }
+            },
           });
-        }
+        },
       });
     }
   },
@@ -334,8 +348,8 @@ Page({
           {
             key: 'id',
             name: i18n['map38'],
-            placeholder: `${i18n['map38']}:11`
-          }
+            placeholder: `${i18n['map38']}:11`,
+          },
         ],
         onConfirm: (res) => {
           this.data.mapContext.removeGroundOverlay({
@@ -343,8 +357,8 @@ Page({
             success: (res) => {
               log('success', res);
               this.setData({
-                drawGroundOverlay: !this.data.drawGroundOverlay
-              })
+                drawGroundOverlay: !this.data.drawGroundOverlay,
+              });
             },
             fail: (res) => {
               log('fail', res);
@@ -352,9 +366,9 @@ Page({
             },
             complete: (res) => {
               log('complete', res);
-            }
+            },
           });
-        }
+        },
       });
     } else {
       this.showInputDialog({
@@ -363,13 +377,13 @@ Page({
           {
             key: 'id',
             name: i18n['map38'],
-            placeholder: `${i18n['map38']}:11`
+            placeholder: `${i18n['map38']}:11`,
           },
           {
             key: 'src',
             name: i18n['map39'],
-            placeholder: `${i18n['map39']}:https://res.wx.qq.com/wxdoc/dist/assets/img/0.4cb08bb4.jpg`
-          }
+            placeholder: `${i18n['map39']}:https://res.wx.qq.com/wxdoc/dist/assets/img/0.4cb08bb4.jpg`,
+          },
         ],
         onConfirm: (res) => {
           log(res);
@@ -379,12 +393,12 @@ Page({
             bounds: {
               southwest: {
                 latitude: 23.098994,
-                longitude: 113.323520
+                longitude: 113.32352,
               },
               northeast: {
                 latitude: 23.099994,
-                longitude: 113.324520
-              }
+                longitude: 113.32452,
+              },
             },
             visible: true,
             zIndex: 1,
@@ -392,8 +406,8 @@ Page({
             success: (res) => {
               log('success', res);
               this.setData({
-                drawGroundOverlay: !this.data.drawGroundOverlay
-              })
+                drawGroundOverlay: !this.data.drawGroundOverlay,
+              });
             },
             fail: (res) => {
               log('fail', res);
@@ -401,9 +415,9 @@ Page({
             },
             complete: (res) => {
               log('complete', res);
-            }
+            },
           });
-        }
+        },
       });
     }
   },
@@ -414,13 +428,13 @@ Page({
         {
           key: 'id',
           name: i18n['map38'],
-          placeholder: `${i18n['map38']}:11`
+          placeholder: `${i18n['map38']}:11`,
         },
         {
           key: 'src',
           name: i18n['map39'],
-          placeholder: `${i18n['map39']}:http://resource.gsbankchina.com/res/userIcon/38696951687741122101.png`
-        }
+          placeholder: `${i18n['map39']}:http://resource.gsbankchina.com/res/userIcon/38696951687741122101.png`,
+        },
       ],
       onConfirm: (res) => {
         log(res);
@@ -430,12 +444,12 @@ Page({
           bounds: {
             southwest: {
               longitude: 113.323654,
-              latitude: 23.099154
+              latitude: 23.099154,
             },
             northeast: {
               longitude: 113.325352,
-              latitude: 23.100769
-            }
+              latitude: 23.100769,
+            },
           },
           visible: true,
           zIndex: 1,
@@ -449,9 +463,9 @@ Page({
           },
           complete: (res) => {
             log('complete', res);
-          }
-        })
-      }
+          },
+        });
+      },
     });
   },
   showResult(msg) {
@@ -463,49 +477,47 @@ Page({
       showCancel: false,
       complete: (res) => {
         if (res.cancel) {
-
         }
 
         if (res.confirm) {
-
         }
-      }
-    })
+      },
+    });
   },
   toggleMarkers() {
     if (this.data.drawMarkers) {
       this.data.mapContext.removeMarkers({
         markerIds: [101, 103, 104, 105],
         success: (res) => {
-          log('removeMarkers success', res)
+          log('removeMarkers success', res);
           this.setData({
-            drawMarkers: !this.data.drawMarkers
-          })
+            drawMarkers: !this.data.drawMarkers,
+          });
         },
         fail: (err) => {
           wx.showToast({
             title: err.errMsg,
-            icon: 'none'
-          })
-        }
-      })
+            icon: 'none',
+          });
+        },
+      });
     } else {
       this.data.mapContext.addMarkers({
         markers: this.data.markers,
         clear: false,
         success: (res) => {
-          log('addMarkers success', res)
+          log('addMarkers success', res);
           this.setData({
-            drawMarkers: !this.data.drawMarkers
-          })
+            drawMarkers: !this.data.drawMarkers,
+          });
         },
         fail: (err) => {
           wx.showToast({
             title: err.errMsg,
-            icon: 'none'
-          })
-        }
-      })
+            icon: 'none',
+          });
+        },
+      });
     }
   },
   toggleVisualLayer() {
@@ -516,8 +528,8 @@ Page({
           {
             key: 'layerId',
             name: 'layerId',
-            placeholder: `${i18n['map40']}:ae488bf9ec44`
-          }
+            placeholder: `${i18n['map40']}:ae488bf9ec44`,
+          },
         ],
         onConfirm: (res) => {
           this.data.mapContext.removeVisualLayer({
@@ -525,7 +537,7 @@ Page({
             success: (res) => {
               log('success', res);
               this.setData({
-                drawVisualLayer: !this.data.drawVisualLayer
+                drawVisualLayer: !this.data.drawVisualLayer,
               });
             },
             fail: (res) => {
@@ -533,9 +545,9 @@ Page({
             },
             complete: (res) => {
               log('complete', res);
-            }
-          })
-        }
+            },
+          });
+        },
       });
     } else {
       this.showInputDialog({
@@ -544,8 +556,8 @@ Page({
           {
             key: 'layerId',
             name: 'layerId',
-            placeholder: `${i18n['map40']}:ae488bf9ec44`
-          }
+            placeholder: `${i18n['map40']}:ae488bf9ec44`,
+          },
         ],
         onConfirm: (res) => {
           this.data.mapContext.addVisualLayer({
@@ -554,9 +566,9 @@ Page({
             opacity: 1,
             interval: 20,
             success: (res) => {
-              log('success', res)
+              log('success', res);
               this.setData({
-                drawVisualLayer: !this.data.drawVisualLayer
+                drawVisualLayer: !this.data.drawVisualLayer,
               });
             },
             fail: (res) => {
@@ -564,9 +576,9 @@ Page({
             },
             complete: (res) => {
               log('complete', res);
-            }
+            },
           });
-        }
+        },
       });
     }
   },
@@ -577,28 +589,28 @@ Page({
         {
           key: 'id',
           name: 'id',
-          placeholder: `${i18n['map41']}:100`
+          placeholder: `${i18n['map41']}:100`,
         },
         {
           key: 'index',
           name: 'index',
-          placeholder: `${i18n['map42']}:1`
+          placeholder: `${i18n['map42']}:1`,
         },
         {
           key: 'longitude',
           name: 'longitude',
-          placeholder: '113.323520'
+          placeholder: '113.323520',
         },
         {
           key: 'latitude',
           name: 'latitude',
-          placeholder: '23.098994'
-        }
+          placeholder: '23.098994',
+        },
       ],
       onConfirm: (res) => {
         const id = Number(res.id) || 100;
         const index = Number(res.index) || 1;
-        const longitude = Number(res.longitude) || 113.323520;
+        const longitude = Number(res.longitude) || 113.32352;
         const latitude = Number(res.latitude) || 23.098994;
         log(res, id, index, longitude, latitude);
         this.data.mapContext.eraseLines({
@@ -608,10 +620,10 @@ Page({
               index: index,
               point: {
                 latitude: latitude,
-                longitude: longitude
+                longitude: longitude,
               },
-              clear: true
-            }
+              clear: true,
+            },
           ],
           success: (res) => {
             log('success', res);
@@ -621,11 +633,10 @@ Page({
           },
           complete: (res) => {
             log('complete', res);
-          }
+          },
         });
-      }
+      },
     });
-
   },
   executeVisualLayerCommand() {
     this.showInputDialog({
@@ -634,13 +645,13 @@ Page({
         {
           key: 'layerId',
           name: 'layerId',
-          placeholder: i18n['map26']
+          placeholder: i18n['map26'],
         },
         {
           key: 'command',
           name: 'command',
-          placeholder: i18n['map27']
-        }
+          placeholder: i18n['map27'],
+        },
       ],
       onConfirm: (res) => {
         log(res);
@@ -656,11 +667,10 @@ Page({
           },
           complete: (res) => {
             log('complete', res);
-          }
+          },
         });
-      }
+      },
     });
-
   },
   mapOn(event) {
     const e = event.target.dataset.event;
@@ -668,21 +678,21 @@ Page({
     switch (e) {
       case 'visualLayerEvent': {
         this.setData({
-          visualLayerEventHasOn: true
-        })
-        break
+          visualLayerEventHasOn: true,
+        });
+        break;
       }
       case 'markerClusterCreate': {
         this.setData({
-          markerClusterCreateHasOn: true
-        })
-        break
+          markerClusterCreateHasOn: true,
+        });
+        break;
       }
       case 'markerClusterClick': {
         this.setData({
-          markerClusterClickHasOn: true
-        })
-        break
+          markerClusterClickHasOn: true,
+        });
+        break;
       }
     }
     this.data.mapContext.on(e, (res) => {
@@ -695,125 +705,125 @@ Page({
       x: 50,
       y: 50,
       success: (res) => {
-        log(res)
+        log(res);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['map15'],
-          content: `${i18n['map28']}：${res.longitude}，${i18n['map29']}：${res.latitude}`
-        })
+          content: `${i18n['map28']}：${res.longitude}，${i18n['map29']}：${res.latitude}`,
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   getCenterLocation() {
     this.data.mapContext.getCenterLocation({
       success: (res) => {
-        log(res)
+        log(res);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['map16'],
-          content: `${i18n['map28']}：${res.longitude}，${i18n['map29']}：${res.latitude}`
-        })
+          content: `${i18n['map28']}：${res.longitude}，${i18n['map29']}：${res.latitude}`,
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   getRegion() {
     this.data.mapContext.getRegion({
       success: (res) => {
-        log(res)
-        const { southwest, northeast } = res
+        log(res);
+        const { southwest, northeast } = res;
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['map17'],
-          content: `${i18n['map30']}：${i18n['map28']}（${southwest.longitude}），${i18n['map29']}（${southwest.latitude}），${i18n['map31']}：${i18n['map28']}（${northeast.longitude}），${i18n['map29']}（${northeast.latitude}）`
-        })
+          content: `${i18n['map30']}：${i18n['map28']}（${southwest.longitude}），${i18n['map29']}（${southwest.latitude}），${i18n['map31']}：${i18n['map28']}（${northeast.longitude}），${i18n['map29']}（${northeast.latitude}）`,
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   getRotate() {
     this.data.mapContext.getRotate({
       success: (res) => {
-        log(res)
+        log(res);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['map18'],
-          content: `${i18n['map32']}：${res.rotate}`
-        })
+          content: `${i18n['map32']}：${res.rotate}`,
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   getScale() {
     this.data.mapContext.getScale({
       success: (res) => {
-        log(res)
+        log(res);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['map19'],
-          content: `${i18n['map33']}：${res.scale}`
-        })
+          content: `${i18n['map33']}：${res.scale}`,
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   getSkew() {
     this.data.mapContext.getSkew({
       success: (res) => {
-        log(res)
+        log(res);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['map20'],
-          content: `${i18n['map34']}：${res.skew}`
-        })
+          content: `${i18n['map34']}：${res.skew}`,
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   includePoints() {
     this.data.mapContext.includePoints({
       points: this.data.polygons[0].points,
       complete: (res) => {
-        log(res)
-      }
-    })
+        log(res);
+      },
+    });
   },
   initMarkerCluster() {
     this.data.mapContext.initMarkerCluster({
@@ -827,19 +837,19 @@ Page({
         this.showResult(JSON.stringify(res));
       },
       complete: (res) => {
-        log(res)
-      }
+        log(res);
+      },
     });
   },
   setBoundary() {
     this.data.mapContext.setBoundary({
       southwest: {
         longitude: 113.323654,
-        latitude: 23.099154
+        latitude: 23.099154,
       },
       northeast: {
         longitude: 113.325352,
-        latitude: 23.100769
+        latitude: 23.100769,
       },
       success: (res) => {
         log('success', res);
@@ -850,7 +860,7 @@ Page({
       },
       complete: (res) => {
         log('complete', res);
-      }
+      },
     });
   },
   setCenterOffset() {
@@ -865,18 +875,19 @@ Page({
       },
       complete: (res) => {
         log('complete', res);
-      }
+      },
     });
   },
-  setLocMarkerIcon() { // Only supported on real devices
+  setLocMarkerIcon() {
+    // Only supported on real devices
     this.showInputDialog({
       title: i18n['map21'],
       inputs: [
         {
           key: 'iconPath',
           name: 'iconPath',
-          placeholder: i18n['map22']
-        }
+          placeholder: i18n['map22'],
+        },
       ],
       onConfirm: (res) => {
         this.data.mapContext.setLocMarkerIcon({
@@ -890,11 +901,10 @@ Page({
           },
           complete: (res) => {
             log('complete', res);
-          }
+          },
         });
-      }
+      },
     });
-
   },
   toScreenLocation() {
     this.data.mapContext.toScreenLocation({
@@ -909,43 +919,43 @@ Page({
       },
       complete: (res) => {
         log('complete', res);
-      }
+      },
     });
   },
   moveToLocation() {
     this.data.mapContext.moveToLocation({
-      longitude: 113.324620,
+      longitude: 113.32462,
       latitude: 23.099494,
       complete: (res) => {
-        log(res)
-      }
-    })
+        log(res);
+      },
+    });
   },
   translateMarker() {
     this.data.mapContext.translateMarker({
       markerId: 101,
       destination: {
         latitude: 23.099494,
-        longitude: 113.324620
+        longitude: 113.32462,
       },
       autoRotate: true,
       rotate: 0,
       animationEnd: () => {
-        log('animationEnd')
+        log('animationEnd');
       },
       success: (res) => {
-        log(res)
+        log(res);
         wx.showToast({
-          title: i18n['map23']
-        })
+          title: i18n['map23'],
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   moveAlong() {
     this.data.mapContext.moveAlong({
@@ -955,60 +965,60 @@ Page({
       path: [
         {
           latitude: 23.099994,
-          longitude: 113.324520
+          longitude: 113.32452,
         },
         {
-          latitude: 23.099910,
-          longitude: 113.324620
-        }
+          latitude: 23.09991,
+          longitude: 113.32462,
+        },
       ],
       duration: 1000,
       success: (res) => {
-        log(res)
+        log(res);
         wx.showToast({
-          title: i18n['map24']
-        })
+          title: i18n['map24'],
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   openMapApp() {
     this.data.mapContext.openMapApp({
-      longitude: 113.324620,
+      longitude: 113.32462,
       latitude: 23.099494,
       destination: 'T.I.T Creative Park',
       success: (res) => {
-        log(res)
+        log(res);
         wx.showToast({
-          title: i18n['map25']
-        })
+          title: i18n['map25'],
+        });
       },
       fail: (err) => {
         wx.showToast({
           title: err.errMsg,
-          icon: 'none'
-        })
-      }
-    })
+          icon: 'none',
+        });
+      },
+    });
   },
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['map35']
-    })
+      title: i18n['map35'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
 
     this.createMapContext();
@@ -1030,5 +1040,5 @@ Page({
   },
   onPoiTap(e) {
     log('=======onPoiTap', e);
-  }
-})
+  },
+});

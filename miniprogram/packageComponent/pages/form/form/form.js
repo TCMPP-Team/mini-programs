@@ -1,12 +1,12 @@
-import { i18n, lang } from '../../../../i18n/lang'
-import { log } from '../../../../util/util'
+import { i18n, lang } from '../../../../i18n/lang';
+import { log } from '../../../../util/util';
 
 Page({
   onShareAppMessage() {
     return {
       title: 'form',
-      path: 'packageComponent/pages/form/form/form'
-    }
+      path: 'packageComponent/pages/form/form/form',
+    };
   },
 
   data: {
@@ -14,50 +14,50 @@ Page({
     lang,
     theme: 'light',
     pickerHidden: true,
-    chosen: ''
+    chosen: '',
   },
 
   pickerConfirm(e) {
     this.setData({
-      pickerHidden: true
-    })
+      pickerHidden: true,
+    });
     this.setData({
-      chosen: e.detail.value
-    })
+      chosen: e.detail.value,
+    });
   },
 
   pickerCancel() {
     this.setData({
-      pickerHidden: true
-    })
+      pickerHidden: true,
+    });
   },
 
   pickerShow() {
     this.setData({
-      pickerHidden: false
-    })
+      pickerHidden: false,
+    });
   },
 
   formSubmit(e) {
-    log('Form submitted with data:', e.detail.value)
+    log('Form submitted with data:', e.detail.value);
   },
 
   formReset(e) {
-    log('Form reset event occurred with data:', e.detail.value)
+    log('Form reset event occurred with data:', e.detail.value);
     this.setData({
-      chosen: ''
-    })
+      chosen: '',
+    });
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

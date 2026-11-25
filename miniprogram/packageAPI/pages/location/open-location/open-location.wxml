@@ -7,12 +7,18 @@
     <view class="page-section">
       <form bindsubmit="openLocation">
         <view class="weui-cells weui-cells_after-title">
-        <view class="weui-cell weui-cell_input">
+          <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['openLocation1']}}</view>
             </view>
             <view class="weui-cell__bd">
-              <input class="weui-input" type="text" disabled="{{true}}"  value="google" name="type"></input>
+              <input
+                class="weui-input"
+                type="text"
+                disabled="{{true}}"
+                value="google"
+                name="type"
+              />
             </view>
           </view>
           <view class="weui-cell weui-cell_input">
@@ -20,7 +26,13 @@
               <view class="weui-label">{{t['openLocation2']}}</view>
             </view>
             <view class="weui-cell__bd">
-              <input class="weui-input" type="text" disabled="{{true}}"  value="113.324520" name="longitude"></input>
+              <input
+                class="weui-input"
+                type="text"
+                disabled="{{true}}"
+                value="113.324520"
+                name="longitude"
+              />
             </view>
           </view>
           <view class="weui-cell weui-cell_input">
@@ -28,7 +40,13 @@
               <view class="weui-label">{{t['openLocation3']}}</view>
             </view>
             <view class="weui-cell__bd">
-              <input class="weui-input" type="text" disabled="{{true}}"  value="23.099994" name="latitude"></input>
+              <input
+                class="weui-input"
+                type="text"
+                disabled="{{true}}"
+                value="23.099994"
+                name="latitude"
+              />
             </view>
           </view>
           <view class="weui-cell weui-cell_input">
@@ -36,7 +54,7 @@
               <view class="weui-label">{{t['openLocation4']}}</view>
             </view>
             <view class="weui-cell__bd">
-              <input class="weui-input" type="text" disabled="{{true}}"  value="15" name="scale"></input>
+              <input class="weui-input" type="text" disabled="{{true}}" value="15" name="scale" />
             </view>
           </view>
           <view class="weui-cell weui-cell_input">
@@ -44,7 +62,13 @@
               <view class="weui-label">{{t['openLocation5']}}</view>
             </view>
             <view class="weui-cell__bd">
-              <input class="weui-input" type="text" disabled="{{true}}"  value="T.I.T Creative Park" name="name"></input>
+              <input
+                class="weui-input"
+                type="text"
+                disabled="{{true}}"
+                value="T.I.T Creative Park"
+                name="name"
+              />
             </view>
           </view>
           <view class="weui-cell weui-cell_input">
@@ -52,7 +76,13 @@
               <view class="weui-label">{{t['openLocation6']}}</view>
             </view>
             <view class="weui-cell__bd">
-              <input class="weui-input" type="text" disabled="{{true}}"  value="Xingang Middle Road, Haizhu District, Guangzhou 397 Number" name="address"></input>
+              <input
+                class="weui-input"
+                type="text"
+                disabled="{{true}}"
+                value="Xingang Middle Road, Haizhu District, Guangzhou 397 Number"
+                name="address"
+              />
             </view>
           </view>
         </view>

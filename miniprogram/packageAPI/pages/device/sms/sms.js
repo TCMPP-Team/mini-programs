@@ -1,31 +1,31 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['sms0'],
-      path: 'packageAPI/pages/device/sms/sms'
-    }
+      path: 'packageAPI/pages/device/sms/sms',
+    };
   },
 
   data: {
     theme: 'light',
     phoneNumber: '',
-    content: ''
+    content: '',
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['sms0']
-    })
+      title: i18n['sms0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
   },
 
@@ -34,36 +34,35 @@ Page({
     wx.sendSms({
       phoneNumber,
       content,
-      success: res => {
+      success: (res) => {
         console.log('sms success', res);
         wx.showToast({
           icon: 'none',
-          title: i18n['sms1']
-        })
+          title: i18n['sms1'],
+        });
       },
-      fail: err => {
+      fail: (err) => {
         console.log('sms fail', err);
         wx.showToast({
           icon: 'none',
-          title: i18n['sms2']
-        })
+          title: i18n['sms2'],
+        });
       },
-      complete: res => {
+      complete: (res) => {
         console.log('sms complete', res);
-      }
-    })
+      },
+    });
   },
 
   phoneNumChange(e) {
     this.setData({
-      phoneNumber: e.detail.value
+      phoneNumber: e.detail.value,
     });
   },
 
   contentChange(e) {
     this.setData({
-      content: e.detail.value
+      content: e.detail.value,
     });
-  }
-
-})
+  },
+});

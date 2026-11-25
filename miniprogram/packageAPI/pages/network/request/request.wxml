@@ -5,6 +5,7 @@
 <view class="container page">
   <view class="page-body">
     <view class="page-body-wording">
+      <!-- prettier-ignore -->
       <text class="page-body-text">
         {{t['request8']}}
       </text>
@@ -28,7 +29,14 @@
       </view>
     </view>
     <view class="btn-area">
-      <button bindtap="makeRequest" type="primary" disabled="{{buttonDisabled}}" loading="{{loading}}">{{t['request12']}}</button>
+      <button
+        bindtap="makeRequest"
+        type="primary"
+        disabled="{{buttonDisabled}}"
+        loading="{{loading}}"
+      >
+        {{t['request12']}}
+      </button>
       <!-- <button bindtap="abortRequest" type="default">abort</button> -->
       <!-- <button bindtap="listenHeader" type="default">{{ isListenHeader ? "Cancel" : "" }}monitor Response Header event</button>
       <button bindtap="listenChunk" type="default">{{ isListenChunk ? "Cancel" : "" }}monitor Transfer-Encoding Chunk Received event</button> -->

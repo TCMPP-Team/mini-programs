@@ -1,43 +1,43 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'Wi-Fi',
-      path: 'packageAPI/pages/device/wifi/wifi'
-    }
+      path: 'packageAPI/pages/device/wifi/wifi',
+    };
   },
 
   data: {
     theme: 'light',
     wifiList: [],
     password: '12345678',
-    wifiInfo: {}
+    wifiInfo: {},
   },
 
   onUnload() {
-    this.stopSearch()
+    this.stopSearch();
   },
 
   startWifi() {
     wx.startWifi({
       success(res) {
-        console.log('startWifi success', res.errMsg)
+        console.log('startWifi success', res.errMsg);
       },
-      fail: err => {
+      fail: (err) => {
         console.log('startWifi err', err);
-      }
-    })
+      },
+    });
   },
 
   stopWifi() {
     wx.stopWifi({
       success(res) {
-        console.log('stopWifi success', res.errMsg)
+        console.log('stopWifi success', res.errMsg);
       },
-      fail: err => {
+      fail: (err) => {
         console.log('stopWifi err', err);
-      }
-    })
+      },
+    });
   },
 
   startSearch() {
@@ -49,56 +49,56 @@ Page({
             console.log('=======wifiList', res.wifiList);
             const wifiList = res.wifiList
               .sort((a, b) => b.signalStrength - a.signalStrength)
-              .map(wifi => {
-                const strength = Math.ceil(wifi.signalStrength * 4)
-                return Object.assign(wifi, { strength })
-              })
+              .map((wifi) => {
+                const strength = Math.ceil(wifi.signalStrength * 4);
+                return Object.assign(wifi, { strength });
+              });
             this.setData({
-              wifiList
-            })
-          })
+              wifiList,
+            });
+          });
         },
         fail(err) {
-          console.error(err)
-        }
-      })
-    }
+          console.error(err);
+        },
+      });
+    };
 
     wx.authorize({
       scope: 'scope.userLocation',
       success() {
         // The user has agreed to allow the app to use location services
         wx.showToast({
-          title: i18n['wifi0']
+          title: i18n['wifi0'],
         });
         wx.startWifi({
           success: getWifiList,
           fail(err) {
-            console.error(err)
-          }
+            console.error(err);
+          },
         });
       },
       fail: (err) => {
-        console.log('===err', err)
+        console.log('===err', err);
         wx.showToast({
           title: i18n['wifi1'],
-          icon: 'none'
+          icon: 'none',
         });
-      }
+      },
     });
 
     const startWifi = () => {
       wx.startWifi({
         success: getWifiList,
         fail(err) {
-          console.error(err)
-        }
-      })
-    }
+          console.error(err);
+        },
+      });
+    };
 
     wx.getSystemInfo({
       success(res) {
-        const isIOS = res.platform === 'ios'
+        const isIOS = res.platform === 'ios';
         if (isIOS) {
           wx.showModal({
             confirmText: i18n['confirm'],
@@ -107,25 +107,25 @@ Page({
             content: i18n['wifi3'],
             showCancel: false,
             success() {
-              startWifi()
-            }
-          })
-          return
+              startWifi();
+            },
+          });
+          return;
         }
-        startWifi()
-      }
-    })
+        startWifi();
+      },
+    });
   },
 
   stopSearch() {
     wx.stopWifi({
       success(res) {
-        console.log(res)
+        console.log(res);
       },
       fail(err) {
-        console.error(err)
-      }
-    })
+        console.error(err);
+      },
+    });
   },
 
   onGetWifiListCb(res) {
@@ -136,16 +136,15 @@ Page({
     wx.onGetWifiList(this.onGetWifiListCb);
     wx.showToast({
       icon: 'none',
-      title: i18n['wifi4']
+      title: i18n['wifi4'],
     });
-
   },
 
   offGetWifiList() {
     wx.offGetWifiList(this.onGetWifiListCb);
     wx.showToast({
       icon: 'none',
-      title: i18n['wifi5']
+      title: i18n['wifi5'],
     });
   },
 
@@ -154,18 +153,20 @@ Page({
       console.log('=====wifiList', res);
       if (res.wifiList.length) {
         wx.setWifiList({
-          wifiList: [{
-            SSID: res.wifiList[0].SSID,
-            BSSID: res.wifiList[0].BSSID,
-            password: '123456'
-          }]
-        })
+          wifiList: [
+            {
+              SSID: res.wifiList[0].SSID,
+              BSSID: res.wifiList[0].BSSID,
+              password: '123456',
+            },
+          ],
+        });
       } else {
         wx.setWifiList({
-          wifiList: []
-        })
+          wifiList: [],
+        });
       }
-    })
+    });
   },
 
   partialCb(res) {
@@ -177,55 +178,55 @@ Page({
   },
 
   onWifiConnectedWithPartialInfo() {
-    wx.onWifiConnectedWithPartialInfo(this.partialCb)
+    wx.onWifiConnectedWithPartialInfo(this.partialCb);
     wx.showToast({
       icon: 'none',
-      title: i18n['wifi6']
-    })
+      title: i18n['wifi6'],
+    });
   },
 
   offWifiConnectedWithPartialInfo() {
-    wx.offWifiConnectedWithPartialInfo(this.partialCb)
+    wx.offWifiConnectedWithPartialInfo(this.partialCb);
     wx.showToast({
       icon: 'none',
-      title: i18n['wifi7']
-    })
+      title: i18n['wifi7'],
+    });
   },
 
   onWifiConnected() {
-    wx.onWifiConnected(this.connectCb)
+    wx.onWifiConnected(this.connectCb);
     wx.showToast({
       icon: 'none',
-      title: i18n['wifi8']
+      title: i18n['wifi8'],
     });
   },
 
   offWifiConnected() {
-    wx.offWifiConnected(this.connectCb)
+    wx.offWifiConnected(this.connectCb);
     wx.showToast({
       icon: 'none',
-      title: i18n['wifi9']
-    })
+      title: i18n['wifi9'],
+    });
   },
 
   getConnectedWifi() {
     wx.getConnectedWifi({
-      success: res => {
+      success: (res) => {
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: 'getConnectedWifi success',
-          content: JSON.stringify(res)
-        })
+          content: JSON.stringify(res),
+        });
       },
-      fail: err => {
+      fail: (err) => {
         wx.showToast({
           icon: 'none',
-          title: 'getConnectedWifi fail'
-        })
+          title: 'getConnectedWifi fail',
+        });
         console.log('getConnectedWifi fail', err);
-      }
-    })
+      },
+    });
   },
 
   connectWifi() {
@@ -237,54 +238,54 @@ Page({
           wx.onGetWifiList((res) => {
             const wifiList = res.wifiList
               .sort((a, b) => b.signalStrength - a.signalStrength)
-              .map(wifi => {
-                const strength = Math.ceil(wifi.signalStrength * 4)
-                return Object.assign(wifi, { strength })
+              .map((wifi) => {
+                const strength = Math.ceil(wifi.signalStrength * 4);
+                return Object.assign(wifi, { strength });
               });
             console.log('======= Obtained WiFi list', res.wifiList);
             this.setData({
-              wifiInfo: wifiList[0]
+              wifiInfo: wifiList[0],
             });
             console.log('====== WiFi to connect', wifiList[0]);
             wx.connectWifi({
               SSID: wifiList[0].SSID,
               password,
               success(res) {
-                console.log(res.errMsg)
+                console.log(res.errMsg);
               },
-              fail: err => {
+              fail: (err) => {
                 console.log('connectWifi fail', err);
-              }
-            })
-          })
+              },
+            });
+          });
         },
         fail(err) {
-          console.error(err)
-        }
-      })
-    }
+          console.error(err);
+        },
+      });
+    };
     console.log('=====this.data.password', password);
     wx.authorize({
       scope: 'scope.userLocation',
       success() {
         // The user has agreed to allow the app to use location services
         wx.showToast({
-          title: i18n['wifi10']
+          title: i18n['wifi10'],
         });
         wx.startWifi({
           success: getWifiList,
           fail(err) {
-            console.error(err)
-          }
+            console.error(err);
+          },
         });
       },
       fail: (err) => {
-        console.log('===err', err)
+        console.log('===err', err);
         wx.showToast({
           title: i18n['wifi11'],
-          icon: 'none'
+          icon: 'none',
         });
-      }
+      },
     });
 
     // wx.getSetting({
@@ -317,19 +318,19 @@ Page({
 
   valueChanged(e) {
     this.setData({
-      password: e.detail.value
+      password: e.detail.value,
     });
   },
 
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

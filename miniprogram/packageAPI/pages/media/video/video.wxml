@@ -11,7 +11,11 @@
             <view class="weui-label">{{t['video3']}}:</view>
           </view>
           <view class="weui-cell__bd">
-            <picker range="{{sourceType}}" bindchange="sourceTypeChange" value="{{sourceTypeIndex}}">
+            <picker
+              range="{{sourceType}}"
+              bindchange="sourceTypeChange"
+              value="{{sourceTypeIndex}}"
+            >
               <view class="weui-input">{{sourceType[sourceTypeIndex]}}</view>
             </picker>
           </view>
@@ -47,7 +51,14 @@
           <view class="image-plus-text" bindtap="chooseVideo">{{t['video6']}}</view>
         </block>
         <block wx:if="{{src != ''}}">
-          <video id="myVideo" src="{{src}}" class="video" danmu-list="{{danmuList}}" enable-danmu danmu-btn></video>
+          <video
+            id="myVideo"
+            src="{{src}}"
+            class="video"
+            danmu-list="{{danmuList}}"
+            enable-danmu
+            danmu-btn
+          ></video>
         </block>
       </view>
       <view class="view-flex">
@@ -85,27 +96,17 @@
         <button class="view-button" size="mini" plain="true" bindtap="exitPictureInPicture">
           exitPictureInPicture
         </button>
-        <button class="view-button" size="mini" plain="true" bindtap="pause">
-          pause
-        </button>
-        <button class="view-button" size="mini" plain="true" bindtap="play">
-          play
-        </button>
+        <button class="view-button" size="mini" plain="true" bindtap="pause">pause</button>
+        <button class="view-button" size="mini" plain="true" bindtap="play">play</button>
         <button class="view-button" size="mini" plain="true" bindtap="changePlaybackRate">
           changePlaybackRate
         </button>
-        <button class="view-button" size="mini" plain="true" bindtap="seek">
-          seek
-        </button>
-        <button class="view-button" size="mini" plain="true" bindtap="sendDanmu">
-          sendDanmu
-        </button>
+        <button class="view-button" size="mini" plain="true" bindtap="seek">seek</button>
+        <button class="view-button" size="mini" plain="true" bindtap="sendDanmu">sendDanmu</button>
         <button class="view-button" size="mini" plain="true" bindtap="showStatusBar">
           showStatusBar
         </button>
-        <button class="view-button" size="mini" plain="true" bindtap="stop">
-          stop
-        </button>
+        <button class="view-button" size="mini" plain="true" bindtap="stop">stop</button>
       </view>
     </view>
   </view>

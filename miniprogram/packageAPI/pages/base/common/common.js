@@ -1,11 +1,11 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['common3'],
       path: 'packageAPI/pages/base/common/common',
-      containerStyle1: ''
-    }
+      containerStyle1: '',
+    };
   },
   data: {
     theme: 'light',
@@ -13,29 +13,28 @@ Page({
     canIUseInfo: '',
     base64: '5L2g5aW977yMVE1G',
     base64ToArrayBuffer: [],
-    arrayBufferToBase64: ''
+    arrayBufferToBase64: '',
   },
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['common0']
-    })
+      title: i18n['common0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-
   },
 
   check() {
     const info = wx.env;
     this.setData({
-      envInfo: JSON.stringify(info)
+      envInfo: JSON.stringify(info),
     });
   },
 
@@ -59,7 +58,7 @@ Page({
       'scroll-view.bindrefresherrestore': wx.canIUse('scroll-view.bindrefresherrestore'),
       'scroll-view.bindrefresherabort': wx.canIUse('scroll-view.bindrefresherabort'),
 
-      'swiper': wx.canIUse('swiper'),
+      swiper: wx.canIUse('swiper'),
       'swiper.indicator-dots': wx.canIUse('swiper.indicator-dots'),
       'swiper.indicator-color': wx.canIUse('swiper.indicator-color'),
       'swiper.indicator-active-color': wx.canIUse('swiper.indicator-active-color'),
@@ -76,7 +75,7 @@ Page({
       'swiper.bindchange': wx.canIUse('swiper.bindchange'),
       'swiper.bindanimationfinish': wx.canIUse('swiper.bindanimationfinish'),
 
-      'view': wx.canIUse('view'),
+      view: wx.canIUse('view'),
       'view.hover-class': wx.canIUse('view.hover-class'),
       'view.hover-stop-propagation': wx.canIUse('view.hover-stop-propagation'),
       'view.hover-start-time': wx.canIUse('view.hover-start-time'),
@@ -100,12 +99,12 @@ Page({
       'page-container.bind:afterleave': wx.canIUse('page-container.bind:afterleave'),
       'page-container.bind:clickoverlay': wx.canIUse('page-container.bind:clickoverlay'),
 
-      'icon': wx.canIUse('icon'),
+      icon: wx.canIUse('icon'),
       'icon.type': wx.canIUse('icon.type'),
       'icon.size': wx.canIUse('icon.size'),
       'icon.color': wx.canIUse('icon.color'),
 
-      'text': wx.canIUse('text'),
+      text: wx.canIUse('text'),
       'text.selectable': wx.canIUse('text.selectable'),
       'text.user-select': wx.canIUse('text.user-select'),
       'text.space': wx.canIUse('text.space'),
@@ -114,7 +113,7 @@ Page({
       'text.space.nbsp': wx.canIUse('text.space.nbsp'),
       'text.decode': wx.canIUse('text.decode'),
 
-      'button': wx.canIUse('button'),
+      button: wx.canIUse('button'),
       'button.size': wx.canIUse('button.size'),
       'button.size.default': wx.canIUse('button.size.default'),
       'button.size.mini': wx.canIUse('button.size.mini'),
@@ -125,23 +124,23 @@ Page({
       'button.plain': wx.canIUse('button.plain'),
       'button.hover-class': wx.canIUse('button.hover-class'),
 
-      'getSystemInfo': wx.canIUse('getSystemInfo'),
+      getSystemInfo: wx.canIUse('getSystemInfo'),
       'getSystemInfo.success': wx.canIUse('getSystemInfo.success'),
       'getSystemInfo.success.brand': wx.canIUse('getSystemInfo.success.brand'),
 
-      'getSystemInfoSync': wx.canIUse('getSystemInfoSync'),
-      'getLaunchOptionsSync': wx.canIUse('getLaunchOptionsSync'),
-      'getEnterOptionsSync': wx.canIUse('getEnterOptionsSync'),
+      getSystemInfoSync: wx.canIUse('getSystemInfoSync'),
+      getLaunchOptionsSync: wx.canIUse('getLaunchOptionsSync'),
+      getEnterOptionsSync: wx.canIUse('getEnterOptionsSync'),
 
-      'setEnableDebug': wx.canIUse('setEnableDebug'),
+      setEnableDebug: wx.canIUse('setEnableDebug'),
       'setEnableDebug.object.enableDebug': wx.canIUse('setEnableDebug.object.enableDebug'),
       'setEnableDebug.success': wx.canIUse('setEnableDebug.success'),
 
-      'makePhoneCall': wx.canIUse('makePhoneCall'),
+      makePhoneCall: wx.canIUse('makePhoneCall'),
       'makePhoneCall.object.phoneNumber': wx.canIUse('makePhoneCall.object.phoneNumber'),
       'makePhoneCall.success': wx.canIUse('makePhoneCall.success'),
 
-      'scanCode': wx.canIUse('scanCode'),
+      scanCode: wx.canIUse('scanCode'),
       'scanCode.object.onlyFromCamera': wx.canIUse('scanCode.object.onlyFromCamera'),
       'scanCode.object.scanType': wx.canIUse('scanCode.object.scanType'),
       'scanCode.object.scanType.barCode': wx.canIUse('scanCode.object.scanType.barCode'),
@@ -150,105 +149,109 @@ Page({
       'scanCode.object.scanType.pdf417': wx.canIUse('scanCode.object.scanType.pdf417'),
       'scanCode.success': wx.canIUse('scanCode.success'),
 
-      'getShareInfo': wx.canIUse('getShareInfo'),
+      getShareInfo: wx.canIUse('getShareInfo'),
       'getShareInfo.object.shareTicket': wx.canIUse('getShareInfo.object.shareTicket'),
       'getShareInfo.object.timeout': wx.canIUse('getShareInfo.object.timeout'),
       'getShareInfo.success': wx.canIUse('getShareInfo.success'),
 
-      'setStorageSync': wx.canIUse('setStorageSync'),
+      setStorageSync: wx.canIUse('setStorageSync'),
 
-      'setStorage': wx.canIUse('setStorage'),
+      setStorage: wx.canIUse('setStorage'),
       'setStorage.object.key': wx.canIUse('setStorage.object.key'),
       'setStorage.object.data': wx.canIUse('setStorage.object.data'),
       'setStorage.object.encrypt': wx.canIUse('setStorage.object.encrypt'), // Not supported2.*
       'setStorage.success': wx.canIUse('setStorage.success'),
 
-      'getStorage': wx.canIUse('getStorage'),
+      getStorage: wx.canIUse('getStorage'),
       'getStorage.object.key': wx.canIUse('getStorage.object.key'),
       'getStorage.object.encrypt': wx.canIUse('getStorage.object.encrypt'), // Not supported2.
       'getStorage.success': wx.canIUse('getStorage.success'),
 
-      'getStorageSync': wx.canIUse('getStorageSync'),
+      getStorageSync: wx.canIUse('getStorageSync'),
 
-      'getStorageInfoSync': wx.canIUse('getStorageInfoSync'),
+      getStorageInfoSync: wx.canIUse('getStorageInfoSync'),
       'getStorageInfoSync.return.keys': wx.canIUse('getStorageInfoSync.return.keys'),
       'getStorageInfoSync.return.currentSize': wx.canIUse('getStorageInfoSync.return.currentSize'),
       'getStorageInfoSync.return.limitSize': wx.canIUse('getStorageInfoSync.return.limitSize'),
 
-      'removeStorageSync': wx.canIUse('removeStorageSync'),
-      'clearStorageSync': wx.canIUse('clearStorageSync'),
-      'clearStorage': wx.canIUse('clearStorage'),
+      removeStorageSync: wx.canIUse('removeStorageSync'),
+      clearStorageSync: wx.canIUse('clearStorageSync'),
+      clearStorage: wx.canIUse('clearStorage'),
       'clearStorage.success': wx.canIUse('clearStorage.success'),
 
-      'removeStorage': wx.canIUse('removeStorage'),
+      removeStorage: wx.canIUse('removeStorage'),
       'removeStorage.object.key': wx.canIUse('removeStorage.object.key'),
       'removeStorage.success': wx.canIUse('removeStorage.success'),
 
-      'getLocation': wx.canIUse('getLocation'),
+      getLocation: wx.canIUse('getLocation'),
       'getLocation.object.type': wx.canIUse('getLocation.object.type'),
       'getLocation.object.altitude': wx.canIUse('getLocation.object.altitude'),
       'getLocation.object.isHighAccuracy': wx.canIUse('getLocation.object.isHighAccuracy'),
-      'getLocation.object.highAccuracyExpireTime': wx.canIUse('getLocation.object.highAccuracyExpireTime'),
+      'getLocation.object.highAccuracyExpireTime': wx.canIUse(
+        'getLocation.object.highAccuracyExpireTime'
+      ),
       'getLocation.success': wx.canIUse('getLocation.success'),
 
-      'chooseImage': wx.canIUse('chooseImage'),
+      chooseImage: wx.canIUse('chooseImage'),
       'chooseImage.object.count': wx.canIUse('chooseImage.object.count'),
       'chooseImage.object.sizeType': wx.canIUse('chooseImage.object.sizeType'),
       'chooseImage.object.sizeType.original': wx.canIUse('chooseImage.object.sizeType.original'),
-      'chooseImage.object.sizeType.compressed': wx.canIUse('chooseImage.object.sizeType.compressed'),
+      'chooseImage.object.sizeType.compressed': wx.canIUse(
+        'chooseImage.object.sizeType.compressed'
+      ),
       'chooseImage.object.sourceType': wx.canIUse('chooseImage.object.sourceType'),
       'chooseImage.object.sourceType.album': wx.canIUse('chooseImage.object.sourceType.album'),
       'chooseImage.object.sourceType.camera': wx.canIUse('chooseImage.object.sourceType.camera'),
       'chooseImage.success': wx.canIUse('chooseImage.success'),
 
-      'setNavigationBarTitle': wx.canIUse('setNavigationBarTitle'),
+      setNavigationBarTitle: wx.canIUse('setNavigationBarTitle'),
       'setNavigationBarTitle.object.title': wx.canIUse('setNavigationBarTitle.object.title'),
       'setNavigationBarTitle.success': wx.canIUse('setNavigationBarTitle.success'),
 
-      'showTabBar': wx.canIUse('showTabBar'),
+      showTabBar: wx.canIUse('showTabBar'),
       'showTabBar.object.animation': wx.canIUse('showTabBar.object.animation'),
       'showTabBar.success': wx.canIUse('showTabBar.success'),
 
-      'hideTabBar': wx.canIUse('hideTabBar'),
+      hideTabBar: wx.canIUse('hideTabBar'),
       'hideTabBar.object.animation': wx.canIUse('hideTabBar.object.animation'),
       'hideTabBar.success': wx.canIUse('hideTabBar.success'),
 
-      'setTabBarStyle': wx.canIUse('setTabBarStyle'),
+      setTabBarStyle: wx.canIUse('setTabBarStyle'),
       'setTabBarStyle.object.color': wx.canIUse('setTabBarStyle.object.color'),
       'setTabBarStyle.object.selectedColor': wx.canIUse('setTabBarStyle.object.selectedColor'),
       'setTabBarStyle.object.backgroundColor': wx.canIUse('setTabBarStyle.object.backgroundColor'),
       'setTabBarStyle.object.borderStyle': wx.canIUse('setTabBarStyle.object.borderStyle'),
       'setTabBarStyle.success': wx.canIUse('setTabBarStyle.success'),
 
-      'setTabBarItem': wx.canIUse('setTabBarItem'),
+      setTabBarItem: wx.canIUse('setTabBarItem'),
       'setTabBarItem.object.index': wx.canIUse('setTabBarItem.object.index'),
       'setTabBarItem.object.text': wx.canIUse('setTabBarItem.object.text'),
       'setTabBarItem.object.iconPath': wx.canIUse('setTabBarItem.object.iconPath'),
       'setTabBarItem.object.selectedIconPath': wx.canIUse('setTabBarItem.object.selectedIconPath'),
-      'setTabBarItem.success': wx.canIUse('setTabBarItem.success')
+      'setTabBarItem.success': wx.canIUse('setTabBarItem.success'),
     };
     this.setData({
-      canIUseInfo: JSON.stringify(result)
+      canIUseInfo: JSON.stringify(result),
     });
   },
 
   getArrayBuffer() {
-    const arrayBuffer = wx.base64ToArrayBuffer(this.data.base64)
+    const arrayBuffer = wx.base64ToArrayBuffer(this.data.base64);
     this.setData({
-      base64ToArrayBuffer: arrayBuffer
+      base64ToArrayBuffer: arrayBuffer,
     });
-    console.log('base64ToArrayBuffer===', arrayBuffer)
+    console.log('base64ToArrayBuffer===', arrayBuffer);
   },
 
   getBase64() {
     if (!this.data.base64ToArrayBuffer) {
       wx.showToast({
-        title: i18n['common4']
-      })
+        title: i18n['common4'],
+      });
     }
 
     this.setData({
-      arrayBufferToBase64: wx.arrayBufferToBase64(this.data.base64ToArrayBuffer)
-    })
-  }
-})
+      arrayBufferToBase64: wx.arrayBufferToBase64(this.data.base64ToArrayBuffer),
+    });
+  },
+});

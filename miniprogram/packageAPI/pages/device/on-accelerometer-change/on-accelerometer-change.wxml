@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'onAccelerometerChange'}}"/>
+  <template is="head" data="{{title: 'onAccelerometerChange'}}" />
 
   <view class="page-body">
     <view class="page-section page-section_center">
@@ -18,9 +18,15 @@
         <text class="page-body-title">Z: {{z}}</text>
       </view>
       <view class="page-body-controls">
-        <button bindtap="startAccelerometer" disabled="{{enabled}}">{{t['onAccelerometer4']}}</button>
-        <button bindtap="stopAccelerometer" disabled="{{!enabled}}">{{t['onAccelerometer5']}}</button>
-        <button bindtap="onAccelerometerChange" disabled="{{onDisabled}}">onAccelerometerChange</button>
+        <button bindtap="startAccelerometer" disabled="{{enabled}}">
+          {{t['onAccelerometer4']}}
+        </button>
+        <button bindtap="stopAccelerometer" disabled="{{!enabled}}">
+          {{t['onAccelerometer5']}}
+        </button>
+        <button bindtap="onAccelerometerChange" disabled="{{onDisabled}}">
+          onAccelerometerChange
+        </button>
         <button bindtap="offAccelerometerChange">offAccelerometerChange</button>
       </view>
     </view>

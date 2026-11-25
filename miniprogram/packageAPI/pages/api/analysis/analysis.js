@@ -1,17 +1,17 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   data: {
     analytics: '',
-    eventName: ''
+    eventName: '',
   },
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['analysis3']
-    })
+      title: i18n['analysis3'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
   },
   reportEvent() {
     let obj;
@@ -19,8 +19,8 @@ Page({
       obj = JSON.parse(this.data.eventName);
     } catch (err) {
       wx.showToast({
-        title: i18n['analysis2']
-      })
+        title: i18n['analysis2'],
+      });
       return;
     }
     wx.reportEvent(this.data.eventName, obj);
@@ -31,8 +31,8 @@ Page({
       obj = JSON.parse(this.data.analytics);
     } catch (err) {
       wx.showToast({
-        title: i18n['analysis2']
-      })
+        title: i18n['analysis2'],
+      });
       return;
     }
     wx.reportAnalytics(this.data.analytics, obj);
@@ -42,5 +42,5 @@ Page({
   },
   getEventName(e) {
     this.data.eventName = e.detail.value;
-  }
-})
+  },
+});

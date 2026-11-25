@@ -7,12 +7,8 @@
   <button bindtap="stopMediaAudioPlayer">stop</button>
   <button bindtap="removeAudioSource">removeAudioSource</button>
   <button bindtap="destroyMediaAudioPlayer">destroy</button>
-  <view>
-    state: <text>{{state || "--"}}</text>
-  </view>
-  <view>
-    sampleRate: <text>{{sampleRate || "--"}}</text>
-  </view>
+  <view> state: <text>{{state || "--"}}</text> </view>
+  <view> sampleRate: <text>{{sampleRate || "--"}}</text> </view>
   <view>
     AudioListener:
     <view>【positionX】{{positionX}}</view>
@@ -32,9 +28,7 @@
   <button bindtap="fast">{{t['audio-add22']}}</button>
   <button bindtap="slow">{{t['audio-add23']}}</button>
   <button bindtap="stop">BufferSourceNode.stop</button>
-  <view>
-    currentTime: <text>{{currentTime || "--"}}</text>
-  </view>
+  <view> currentTime: <text>{{currentTime || "--"}}</text> </view>
   <button bindtap="getCurrentTime">{{t['audio-add24']}}</button>
   <canvas type="2d" id="mycanvas" class="canvas"></canvas>
   <button type="primary" bindtap="createAnalyser">createAnalyser</button>

@@ -3,9 +3,9 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: t['aria0']}}"/>
+  <template is="head" data="{{title: t['aria0']}}" />
   <view class="page-body">
-   <view class="page-section">
+    <view class="page-section">
       <view class="page-section-title">
         <text>{{t['aria1']}}</text>
       </view>
@@ -20,7 +20,9 @@
         <text>{{t['aria6']}}</text>
       </view>
       <view class="page-section-spacing">
-        <view aria-role="button" aria-label="{{t['aria7']}}" style="text-align: center">{{t['aria8']}}</view>
+        <view aria-role="button" aria-label="{{t['aria7']}}" style="text-align: center"
+          >{{t['aria8']}}</view
+        >
       </view>
     </view>
   </view>

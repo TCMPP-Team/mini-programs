@@ -11,9 +11,7 @@
       <label class="checkbox">
         <checkbox value="cb" checked="true" />{{t['checkboxComponent2']}}
       </label>
-      <label class="checkbox">
-        <checkbox value="cb" />{{t['checkboxComponent3']}}
-      </label>
+      <label class="checkbox"> <checkbox value="cb" />{{t['checkboxComponent3']}} </label>
     </view>
 
     <view class="page-section">

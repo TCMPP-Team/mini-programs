@@ -1,10 +1,10 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['soter0'],
-      path: 'packageAPI/pages/api/soter-authentication/soter-authentication'
-    }
+      path: 'packageAPI/pages/api/soter-authentication/soter-authentication',
+    };
   },
 
   startAuth() {
@@ -12,46 +12,46 @@ Page({
       wx.startSoterAuthentication({
         authContent: i18n['soter1'],
         success: () => {
-          console.log('startSoterAuthentication success')
+          console.log('startSoterAuthentication success');
           wx.showToast({
-            title: i18n['soter2']
-          })
+            title: i18n['soter2'],
+          });
         },
         fail: (err) => {
-          console.log('startSoterAuthentication fail')
-          console.error(err)
+          console.log('startSoterAuthentication fail');
+          console.error(err);
           wx.showModal({
             confirmText: i18n['confirm'],
             cancelText: i18n['cancel'],
             title: i18n['soter3'],
             content: i18n['soter4'],
-            showCancel: false
-          })
-        }
-      })
-    }
+            showCancel: false,
+          });
+        },
+      });
+    };
 
     const checkIsEnrolled = () => {
       wx.checkIsSoterEnrolledInDevice({
         success: (res) => {
-          console.log(res)
+          console.log(res);
           if (!res.isEnrolled) {
             wx.showModal({
               confirmText: i18n['confirm'],
               cancelText: i18n['cancel'],
               title: i18n['soter5'],
               content: i18n['soter6'],
-              showCancel: false
-            })
-            return
+              showCancel: false,
+            });
+            return;
           }
-          startSoterAuthentication()
+          startSoterAuthentication();
         },
         fail: (err) => {
-          console.error(err)
-        }
-      })
-    }
+          console.error(err);
+        },
+      });
+    };
 
     const notSupported = () => {
       wx.showModal({
@@ -59,34 +59,34 @@ Page({
         cancelText: i18n['cancel'],
         title: i18n['soter7'],
         content: i18n['soter8'],
-        showCancel: false
-      })
-    }
+        showCancel: false,
+      });
+    };
 
     wx.checkIsSupportSoterAuthentication({
       success: () => {
-        console.log('checkIsSupportSoterAuthentication success')
-        checkIsEnrolled()
+        console.log('checkIsSupportSoterAuthentication success');
+        checkIsEnrolled();
       },
       fail: () => {
-        console.log('checkIsSupportSoterAuthentication fail')
-        notSupported()
-      }
-    })
+        console.log('checkIsSupportSoterAuthentication fail');
+        notSupported();
+      },
+    });
   },
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['Biological certification']
-    })
+      title: i18n['Biological certification'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

@@ -1,39 +1,45 @@
-import { i18n,lang } from '../../../../../i18n/lang'
+import { i18n, lang } from '../../../../../i18n/lang';
 Component({
   data: {
     t: i18n,
     lang,
     element: '--',
-    elementIn: '--'
+    elementIn: '--',
   },
-  ready(){
+  ready() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
   },
   methods: {
-    selectQuery (){
+    selectQuery() {
       // Find all nodes
-      const query = wx.createSelectorQuery()
-      query.selectAll('.demo').boundingClientRect((rect) => {
-        console.log('==== Found all .demo nodes', rect)
-        const elements = rect.map((item => item.id))
-        this.setData({
-          element: String(elements)
+      const query = wx.createSelectorQuery();
+      query
+        .selectAll('.demo')
+        .boundingClientRect((rect) => {
+          console.log('==== Found all .demo nodes', rect);
+          const elements = rect.map((item) => item.id);
+          this.setData({
+            element: String(elements),
+          });
         })
-      }).exec()
+        .exec();
     },
-    selectQueryInComp (){
+    selectQueryInComp() {
       // Find nodes within the component
-      const query = wx.createSelectorQuery().in(this)
-      query.selectAll('.demo').boundingClientRect((rect) => {
-        console.log('==== Found .demo nodes within the component', rect)
-        const elements = rect.map((item => item.id))
-        this.setData({
-          elementIn: String(elements)
+      const query = wx.createSelectorQuery().in(this);
+      query
+        .selectAll('.demo')
+        .boundingClientRect((rect) => {
+          console.log('==== Found .demo nodes within the component', rect);
+          const elements = rect.map((item) => item.id);
+          this.setData({
+            elementIn: String(elements),
+          });
         })
-      }).exec()
-    }
-  }
-})
+        .exec();
+    },
+  },
+});

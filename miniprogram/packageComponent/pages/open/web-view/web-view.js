@@ -1,32 +1,32 @@
-import { log } from '../../../../util/util'
+import { log } from '../../../../util/util';
 import { webViewUrl } from '../../../../config';
 
 Page({
   data: {
     theme: 'light',
-    src: ''
+    src: '',
   },
   onShareAppMessage() {
     return {
       title: 'webview',
-      path: 'packageComponent/pages/open/web-view/web-view'
-    }
+      path: 'packageComponent/pages/open/web-view/web-view',
+    };
   },
   onLoad(opt) {
     // console.log("parameter---------------", opt)
     this.setData({
-      src: webViewUrl
-    })
+      src: webViewUrl,
+    });
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
   },
   webviewLoad(e) {
-    log('-------webviewLoad', e)
+    log('-------webviewLoad', e);
   },
   webviewError(e) {
-    log('-------webviewError', e)
-  }
-})
+    log('-------webviewError', e);
+  },
+});

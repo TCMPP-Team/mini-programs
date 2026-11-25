@@ -1,39 +1,39 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['memory0'],
-      path: 'packageAPI/pages/device/memory/memory'
-    }
+      path: 'packageAPI/pages/device/memory/memory',
+    };
   },
 
   data: {
-    theme: 'light'
+    theme: 'light',
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['memory0']
-    })
+      title: i18n['memory0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
     this.listener = function (res) {
-      console.log('===onMemoryWarningReceive===', res)
-    }
+      console.log('===onMemoryWarningReceive===', res);
+    };
   },
 
   onMemoryWarning() {
-    wx.onMemoryWarning(this.listener)
+    wx.onMemoryWarning(this.listener);
   },
 
   offMemoryWarning() {
-    wx.offMemoryWarning(this.listener)
-  }
-})
+    wx.offMemoryWarning(this.listener);
+  },
+});

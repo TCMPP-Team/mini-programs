@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'onNetworkStatusChange'}}"/>
+  <template is="head" data="{{title: 'onNetworkStatusChange'}}" />
 
   <view class="page-body">
     <view class="page-section">
@@ -17,7 +17,9 @@
         </block>
       </view>
 
-    <button type="primary" bindtap="onNetworkStatusChange">{{ isListenStatusChange ? t['onNetwork5'] : t['onNetwork6'] }}{{t['onNetwork7']}}</button>
+      <button type="primary" bindtap="onNetworkStatusChange">
+        {{ isListenStatusChange ? t['onNetwork5'] : t['onNetwork6'] }}{{t['onNetwork7']}}
+      </button>
     </view>
   </view>
 

@@ -1,7 +1,7 @@
 .navigator-hover button {
-  background-color: #DEDEDE;
+  background-color: #dedede;
 }
 
 .other-navigator-hover button {
-  background-color: #DEDEDE;
+  background-color: #dedede;
 }

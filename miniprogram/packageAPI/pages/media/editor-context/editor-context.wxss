@@ -1,7 +1,7 @@
 /* packageAPI/pages/media/editor-context/editor-context.wxss */
-@import "./assets/iconfont.wxss";
+@import './assets/iconfont.wxss';
 
-page>view {
+page > view {
   max-width: 100%;
 }
 
@@ -20,13 +20,13 @@ page>view {
   line-height: 1.5;
   overflow: auto;
   padding: 10px 10px 20px 10px;
-  border: 1px solid #ECECEC;
+  border: 1px solid #ececec;
   -webkit-overflow-scrolling: touch;
   /* Inertial scroll */
 }
 
 .ql-active {
-  color: #22C704;
+  color: #22c704;
 }
 
 .iconfont {
@@ -49,7 +49,7 @@ page>view {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  border: 1px solid #ECECEC;
+  border: 1px solid #ececec;
   border-top: none;
   padding-bottom: constant(safe-area-inset-bottom);
   padding-bottom: env(safe-area-inset-bottom);

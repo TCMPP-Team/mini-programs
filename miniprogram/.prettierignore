@@ -1,7 +1,8 @@
 node_modules/
 miniprogram_npm/
 page/common/lib/
-packageComponent/pages/form/editor/assets/
+**/assets/iconfont.wxss
+packageAPI/pages/media/media-recorder/three.js
 common/compressed.br
 *.wxs
 project.config.json

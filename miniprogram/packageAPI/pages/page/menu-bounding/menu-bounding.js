@@ -1,10 +1,10 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['menuBounding1'],
-      path: 'packageAPI/pages/page/menu-bounding/menu-bounding'
-    }
+      path: 'packageAPI/pages/page/menu-bounding/menu-bounding',
+    };
   },
 
   actionSheetTap() {
@@ -13,23 +13,23 @@ Page({
       confirmText: i18n['confirm'],
       cancelText: i18n['cancel'],
       title: i18n['menuBounding2'],
-      content: JSON.stringify(res)
+      content: JSON.stringify(res),
     });
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['menuBounding0']
-    })
+      title: i18n['menuBounding0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
   },
 
@@ -37,8 +37,8 @@ Page({
     wx.nextTick(() => {
       wx.showToast({
         icon: 'none',
-        title: i18n['menuBounding3']
-      })
-    })
-  }
-})
+        title: i18n['menuBounding3'],
+      });
+    });
+  },
+});

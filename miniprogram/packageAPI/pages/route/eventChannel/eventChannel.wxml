@@ -6,7 +6,9 @@
   <view class="page-body">
     <view class="page-section">
       <view>From navigateTo</view>
-      <button type="primary" bindtap="offOpenerPage" disabled="{{type === 'once'}}">{{t['eventChannel2']}}</button>
+      <button type="primary" bindtap="offOpenerPage" disabled="{{type === 'once'}}">
+        {{t['eventChannel2']}}
+      </button>
     </view>
   </view>
   <template is="foot" wx:if="{{lang==='zh_CN'}}" />

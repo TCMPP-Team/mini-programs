@@ -3,14 +3,18 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'onCompassChange'}}"/>
+  <template is="head" data="{{title: 'onCompassChange'}}" />
 
   <view class="page-body">
     <view class="page-section page-section_center">
       <text class="page-body-text">{{t['onCompass3']}}</text>
       <view class="direction">
         <view class="bg-compass-line"></view>
-        <image class="bg-compass" src="compass.png" style="transform: rotate({{direction}}deg)"></image>
+        <image
+          class="bg-compass"
+          src="compass.png"
+          style="transform: rotate({{direction}}deg)"
+        ></image>
         <view class="direction-value">
           <text>{{direction}}</text>
           <text class="direction-degree">o</text>

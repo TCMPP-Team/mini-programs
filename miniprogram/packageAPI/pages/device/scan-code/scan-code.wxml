@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'scanCode'}}"/>
+  <template is="head" data="{{title: 'scanCode'}}" />
 
   <view class="page-body">
     <view class="weui-cells__title">{{t['scan1']}}</view>

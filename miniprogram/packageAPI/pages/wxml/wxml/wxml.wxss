@@ -39,13 +39,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: .5s;
+  transition: 0.5s;
 }
 
 .ball {
   width: 200rpx;
   height: 200rpx;
-  background: #1AAD19;
+  background: #1aad19;
   border-radius: 50%;
 }
 

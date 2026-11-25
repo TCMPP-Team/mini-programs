@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'tabBar'}}"/>
+  <template is="head" data="{{title: 'tabBar'}}" />
 
   <view class="page-body">
     <view class="btn-area">
@@ -11,7 +11,7 @@
         {{ !hasSetTabBarBadge ? t['setTabBar1'] : t['setTabBar2'] }}
       </button>
       <button bindtap="showTabBarRedDot">
-        {{ !hasShownTabBarRedDot ?  t['setTabBar3'] : t['setTabBar4']}}
+        {{ !hasShownTabBarRedDot ? t['setTabBar3'] : t['setTabBar4']}}
       </button>
       <button bindtap="customStyle">
         {{ !hasCustomedStyle ? t['setTabBar5'] : t['setTabBar6']}}

@@ -1,4 +1,4 @@
-const app = getApp()
+const app = getApp();
 // When using precached data, you need to call setBackgroundFetchToken first. Specific examples can be found in app.js
 
 Date.prototype.Format = function (fmt) {
@@ -9,20 +9,29 @@ Date.prototype.Format = function (fmt) {
     'm+': this.getMinutes(), // Minute
     's+': this.getSeconds(), // Second
     'q+': Math.floor((this.getMonth() + 3) / 3), // Quarter
-    S: this.getMilliseconds() // Millisecond
-  }
+    S: this.getMilliseconds(), // Millisecond
+  };
 
-  if (/(y+)/.test(fmt)) fmt = fmt.replace(RegExp.$1, (this.getFullYear().toString()).substr(4 - RegExp.$1.length))
+  if (/(y+)/.test(fmt))
+    fmt = fmt.replace(
+      RegExp.$1,
+      this.getFullYear()
+        .toString()
+        .substr(4 - RegExp.$1.length)
+    );
   for (const k in o) {
     if (new RegExp(`(${k})`).test(fmt)) {
-      fmt = fmt.replace(RegExp.$1, (RegExp.$1.length === 1) ? (o[k]) : ((`00${o[k]}`).substr((o[k].toString()).length)))
+      fmt = fmt.replace(
+        RegExp.$1,
+        RegExp.$1.length === 1 ? o[k] : `00${o[k]}`.substr(o[k].toString().length)
+      );
     }
   }
 
-  return fmt
-}
+  return fmt;
+};
 
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShow() {
     // Retrieve cached pre-fetch data
@@ -31,15 +40,15 @@ Page({
   onShareAppMessage() {
     return {
       title: 'Pre -pull',
-      path: 'packageAPI/pages/storage/get-background-prefetch-data/get-background-prefetch-data'
-    }
+      path: 'packageAPI/pages/storage/get-background-prefetch-data/get-background-prefetch-data',
+    };
   },
   data: {
     theme: 'light',
     openid: '',
     appid: '',
     getDataTime: '',
-    canIUse: true
+    canIUse: true,
   },
   // getBackgroundFetchData() {
   //   if (wx.getBackgroundFetchData) {
@@ -68,13 +77,13 @@ Page({
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

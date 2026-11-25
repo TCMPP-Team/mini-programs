@@ -3,14 +3,16 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'makePhoneCall'}}"/>
+  <template is="head" data="{{title: 'makePhoneCall'}}" />
 
   <view class="page-body">
     <view class="page-section">
       <view class="desc">{{t['makePhone1']}}</view>
       <input class="input" type="number" name="input" bindinput="bindInput" />
       <view class="btn-area">
-        <button type="primary" bindtap="makePhoneCall" disabled="{{disabled}}">{{t['makePhone2']}}</button>
+        <button type="primary" bindtap="makePhoneCall" disabled="{{disabled}}">
+          {{t['makePhone2']}}
+        </button>
       </view>
     </view>
   </view>

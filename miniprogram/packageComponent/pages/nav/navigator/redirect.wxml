@@ -4,7 +4,7 @@
 
 <mp-navigation-bar title="redirectPage" back="{{true}}"></mp-navigation-bar>
 <scroll-view class="page-scroll-view" scroll-y type="list">
-<view class="container page">
-  <template is="head" data="{{title: t['navigator4']}}"/>
-</view>
+  <view class="container page">
+    <template is="head" data="{{title: t['navigator4']}}" />
+  </view>
 </scroll-view>

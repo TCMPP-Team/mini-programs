@@ -30,8 +30,8 @@
   position: relative;
   align-items: center;
   justify-content: center;
-  background-color: #1AAD19;
-  color: #FFFFFF;
+  background-color: #1aad19;
+  color: #ffffff;
   font-size: 18px;
 }
 
@@ -47,8 +47,8 @@
   position: relative;
   align-items: center;
   justify-content: center;
-  background-color: #2782D7;
-  color: #FFFFFF;
+  background-color: #2782d7;
+  color: #ffffff;
   font-size: 18px;
 }
 
@@ -64,7 +64,7 @@
   position: relative;
   align-items: center;
   justify-content: center;
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
   color: #353535;
   font-size: 18px;
 }

@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'getSystemInfo'}}"/>
+  <template is="head" data="{{title: 'getSystemInfo'}}" />
 
   <view class="page-body">
     <view class="page-section">
@@ -11,9 +11,13 @@
         <view>x: {{x}}</view>
         <view>y: {{y}}</view>
         <view>z: {{z}}</view>
-        <button type="primary" bindtap="startGyroscope" disabled="{{enabled}}">{{t['gyroscope3']}}</button>
+        <button type="primary" bindtap="startGyroscope" disabled="{{enabled}}">
+          {{t['gyroscope3']}}
+        </button>
         <button bindtap="stopGyroscope" disabled="{{!enabled}}">{{t['gyroscope4']}}</button>
-        <button type="primary" bindtap="onGyroscopeChange" disabled="{{onDisabled}}">onGyroscopeChange</button>
+        <button type="primary" bindtap="onGyroscopeChange" disabled="{{onDisabled}}">
+          onGyroscopeChange
+        </button>
         <button bindtap="offGyroscopeChange">offGyroscopeChange</button>
       </view>
     </view>

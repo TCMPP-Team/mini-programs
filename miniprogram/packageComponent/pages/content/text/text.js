@@ -1,5 +1,5 @@
-import { i18n,lang } from '../../../../i18n/lang'
-let texts = []
+import { i18n, lang } from '../../../../i18n/lang';
+let texts = [];
 
 Page({
   onShareAppMessage() {
@@ -7,45 +7,45 @@ Page({
       t: i18n,
       lang,
       title: 'text',
-      path: 'packageComponent/pages/content/text/text'
-    }
+      path: 'packageComponent/pages/content/text/text',
+    };
   },
 
   data: {
     theme: 'light',
     text: '',
     canAdd: true,
-    canRemove: false
+    canRemove: false,
   },
   extraLine: [],
 
   add() {
-    this.extraLine.push(texts[this.extraLine.length % 12])
+    this.extraLine.push(texts[this.extraLine.length % 12]);
     this.setData({
       text: this.extraLine.join('\n'),
       canAdd: this.extraLine.length < 12,
-      canRemove: this.extraLine.length > 0
-    })
+      canRemove: this.extraLine.length > 0,
+    });
     setTimeout(() => {
       this.setData({
-        scrollTop: 99999
-      })
-    }, 0)
+        scrollTop: 99999,
+      });
+    }, 0);
   },
   remove() {
     if (this.extraLine.length > 0) {
-      this.extraLine.pop()
+      this.extraLine.pop();
       this.setData({
         text: this.extraLine.join('\n'),
         canAdd: this.extraLine.length < 12,
-        canRemove: this.extraLine.length > 0
-      })
+        canRemove: this.extraLine.length > 0,
+      });
     }
     setTimeout(() => {
       this.setData({
-        scrollTop: 99999
-      })
-    }, 0)
+        scrollTop: 99999,
+      });
+    }, 0);
   },
   onLoad() {
     texts = [
@@ -61,17 +61,17 @@ Page({
       'lin10: text10',
       'lin11: text11',
       'lin12: text12',
-      '......'
-    ]
+      '......',
+    ];
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

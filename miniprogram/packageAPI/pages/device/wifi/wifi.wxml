@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'Wi-Fi'}}"/>
+  <template is="head" data="{{title: 'Wi-Fi'}}" />
 
   <view class="page-body">
     <view class="page-body-info">
@@ -24,13 +24,15 @@
     </view>
 
     <view>{{t['wifi12']}}wifi: {{ wifiInfo.SSID }}</view>
-    <view style="display: flex; align-items: center; margin-left: 10px;">
-      wifi{{t['wifi13']}}: 
-      <input placeholder="{{t['wifi14']}}" 
-      value="{{password}}" 
-      bindinput="valueChanged" 
-      class="weui-input"
-      style="border: 1px solid #ddd; width:60%; padding:10px;"/>
+    <view style="display: flex; align-items: center; margin-left: 10px">
+      wifi{{t['wifi13']}}:
+      <input
+        placeholder="{{t['wifi14']}}"
+        value="{{password}}"
+        bindinput="valueChanged"
+        class="weui-input"
+        style="border: 1px solid #ddd; width: 60%; padding: 10px"
+      />
     </view>
     <view class="btn-area">
       <button type="primary" bindtap="startSearch">getWifiList</button>
@@ -41,8 +43,12 @@
       <button type="primary" bindtap="setWifiList">setWifiList</button>
       <button type="primary" bindtap="onGetWifiList">onGetWifiList</button>
       <button type="primary" bindtap="offGetWifiList">offGetWifiList</button>
-      <button type="primary" bindtap="onWifiConnectedWithPartialInfo">onWifiConnectedWithPartialInfo</button>
-      <button type="primary" bindtap="offWifiConnectedWithPartialInfo">offWifiConnectedWithPartialInfo</button>
+      <button type="primary" bindtap="onWifiConnectedWithPartialInfo">
+        onWifiConnectedWithPartialInfo
+      </button>
+      <button type="primary" bindtap="offWifiConnectedWithPartialInfo">
+        offWifiConnectedWithPartialInfo
+      </button>
       <button type="primary" bindtap="onWifiConnected">onWifiConnected</button>
       <button type="primary" bindtap="offWifiConnected">offWifiConnected</button>
       <button type="primary" bindtap="getConnectedWifi">getConnectedWifi</button>

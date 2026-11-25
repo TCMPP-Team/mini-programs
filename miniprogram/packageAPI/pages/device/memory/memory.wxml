@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'memory'}}"/>
+  <template is="head" data="{{title: 'memory'}}" />
   <view class="page-body">
     <view class="page-section">
       <view class="page-body-info">

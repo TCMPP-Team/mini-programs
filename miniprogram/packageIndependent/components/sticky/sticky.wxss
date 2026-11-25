@@ -1,9 +1,9 @@
 .weui-sticky {
-  position: relative
+  position: relative;
 }
 
 .weui-sticky__fixed {
   position: fixed;
   left: 0;
-  top: 0
+  top: 0;
 }

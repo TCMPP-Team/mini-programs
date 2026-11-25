@@ -5,11 +5,11 @@
   /* opacity: .7; */
 }
 
-.flex-wrp{
-  display:flex;
+.flex-wrp {
+  display: flex;
 }
 
-.flex-item{
+.flex-item {
   width: 100px;
   height: 150px;
   font-size: 13px;

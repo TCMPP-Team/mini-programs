@@ -1,11 +1,11 @@
 // When using periodic data, you need to call setBackgroundFetchToken first. Specific examples can be found in app.js
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'Cyclical cache',
-      path: 'packageAPI/pages/storage/get-background-fetch-data/get-background-fetch-data'
-    }
+      path: 'packageAPI/pages/storage/get-background-fetch-data/get-background-fetch-data',
+    };
   },
   onShow() {
     // Retrieve cached periodic update data
@@ -15,7 +15,7 @@ Page({
     theme: 'light',
     openid: '',
     appid: '',
-    canIUse: true
+    canIUse: true,
   },
   // getBackgroundFetchData() {
   //   console.log('Reading periodic update data')
@@ -57,13 +57,13 @@ Page({
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

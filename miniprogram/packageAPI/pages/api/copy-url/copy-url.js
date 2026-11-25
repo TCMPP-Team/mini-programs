@@ -1,29 +1,28 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
-  onShareAppMessage() {
-  },
+  onShareAppMessage() {},
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['copy Link']
-    })
+      title: i18n['copy Link'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
   },
   copyUrl() {
     wx.onCopyUrl(() => {
       console.log('=== Detected copy link operation ===');
-      return { query: 'a=1&b=2' }
-    })
+      return { query: 'a=1&b=2' };
+    });
   },
   offCopyUrl() {
-    wx.offCopyUrl()
-  }
-})
+    wx.offCopyUrl();
+  },
+});

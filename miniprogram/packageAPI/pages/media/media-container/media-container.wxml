@@ -3,37 +3,36 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'Audio and video synthesis'}}"/>
+  <template is="head" data="{{title: 'Audio and video synthesis'}}" />
 
   <view class="page-body">
     <view class="page-section">
-      <view class="page-section-title">
-       Source video
-      </view>
+      <view class="page-section-title">  Source video </view>
     </view>
     <view class="page-section">
-     <button type="primary" bindtap="handleChooseVideo" data-video="one">Select source video1</button>
-     <video wx:if="{{one}}" src="{{one}}"></video>
+      <button type="primary" bindtap="handleChooseVideo" data-video="one">
+        Select source video1
+      </button>
+      <video wx:if="{{one}}" src="{{one}}"></video>
     </view>
     <view class="page-section">
-      <button type="primary" bindtap="handleChooseVideo" data-video="two">Select source video2</button>
+      <button type="primary" bindtap="handleChooseVideo" data-video="two">
+        Select source video2
+      </button>
       <video wx:if="{{two}}" src="{{two}}"></video>
     </view>
     <view class="btn-area">
       <button disabled="{{!canIUse}}" type="primary" bind:tap="handleExport">synthesis</button>
-    </view> 
+    </view>
     <block wx:if="{{targetSrc}}">
       <view class="page-section">
+        <view class="page-section-title">  <text>Synthetic video</text> </view>
         <view class="page-section-title">
-           <text>Synthetic video</text>
-        </view>
-        <view class="page-section-title">
-           <text>Synthetic video track is：Source video1Video + Source video2Audio</text>
+           <text>Synthetic video track is：Source video1Video + Source video2Audio</text>
         </view>
       </view>
       <view class="page-section">
-        <video src="{{targetSrc}}">
-        </video>
+        <video src="{{targetSrc}}"></video>
       </view>
     </block>
   </view>

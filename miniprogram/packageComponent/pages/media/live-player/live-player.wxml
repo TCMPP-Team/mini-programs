@@ -5,11 +5,24 @@
   <template is="head" data="{{title: 'live-player'}}" />
   <view class="page-body">
     <view class="page-section">
-      <live-player id="player" src="{{ videoSrc }}" mode="RTC" autoplay bindstatechange="handleLivePlayerStateChange" binderror="handleLivePlayerError"></live-player>
+      <live-player
+        id="player"
+        src="{{ videoSrc }}"
+        mode="RTC"
+        autoplay
+        bindstatechange="handleLivePlayerStateChange"
+        binderror="handleLivePlayerError"
+      ></live-player>
     </view>
     <view class="page-section">
       <view class="page-url">{{t['live-player0']}}:</view>
-      <input class="input" name="input" placeholder="{{t['live-player1']}}" value="{{ videoSrc }}" bindblur="handleVideoSrcInput" />
+      <input
+        class="input"
+        name="input"
+        placeholder="{{t['live-player1']}}"
+        value="{{ videoSrc }}"
+        bindblur="handleVideoSrcInput"
+      />
       <button type="primary" bindtap="handleScanQRCode">{{t['live-player2']}}</button>
     </view>
     <view class="page-section">

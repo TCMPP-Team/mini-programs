@@ -1,13 +1,13 @@
 .button-container {
-    min-height: 40px;
-    height: max-content;
+  min-height: 40px;
+  height: max-content;
 }
 
 .box {
-    width: 100px;
-    height: 100px;
-    background-color: red;
-    text-align: center;
+  width: 100px;
+  height: 100px;
+  background-color: red;
+  text-align: center;
 }
 
 .absolute {

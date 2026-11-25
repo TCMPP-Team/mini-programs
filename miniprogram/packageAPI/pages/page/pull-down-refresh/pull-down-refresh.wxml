@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'on/stopPullDownRefresh'}}"/>
+  <template is="head" data="{{title: 'on/stopPullDownRefresh'}}" />
 
   <view class="page-body">
     <view class="page-section">

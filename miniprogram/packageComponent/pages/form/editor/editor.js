@@ -4,8 +4,8 @@ Page({
   onShareAppMessage() {
     return {
       title: 'editor',
-      path: 'packageComponent/pages/form/editor/editor'
-    }
+      path: 'packageComponent/pages/form/editor/editor',
+    };
   },
   data: {
     formats: {},
@@ -15,126 +15,127 @@ Page({
     keyboardHeight: 0,
     isIOS: false,
     safeHeight: 0,
-    toolBarHeight: 50
+    toolBarHeight: 50,
   },
   readOnlyChange() {
     this.setData({
-      readOnly: !this.data.readOnly
-    })
+      readOnly: !this.data.readOnly,
+    });
   },
   onLoad() {
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-    const {
-      platform, safeArea, screenHeight
-    } = wx.getSystemInfoSync()
-    let safeHeight
+    const { platform, safeArea, screenHeight } = wx.getSystemInfoSync();
+    let safeHeight;
     if (safeArea) {
-      safeHeight = (screenHeight - safeArea.bottom)
+      safeHeight = screenHeight - safeArea.bottom;
     } else {
-      safeHeight = 32
+      safeHeight = 32;
     }
-    this._safeHeight = safeHeight
-    const isIOS = platform === 'ios'
-    this.setData({ isIOS, safeHeight, toolBarHeight: isIOS ? safeHeight + 50 : 50 })
-    const that = this
-    this.updatePosition(0)
-    let keyboardHeight = 0
-    wx.onKeyboardHeightChange(res => {
+    this._safeHeight = safeHeight;
+    const isIOS = platform === 'ios';
+    this.setData({ isIOS, safeHeight, toolBarHeight: isIOS ? safeHeight + 50 : 50 });
+    const that = this;
+    this.updatePosition(0);
+    let keyboardHeight = 0;
+    wx.onKeyboardHeightChange((res) => {
       if (res.height === keyboardHeight) {
-        return
+        return;
       }
-      const duration = res.height > 0 ? res.duration * 1000 : 0
-      keyboardHeight = res.height
+      const duration = res.height > 0 ? res.duration * 1000 : 0;
+      keyboardHeight = res.height;
       setTimeout(() => {
         wx.pageScrollTo({
           scrollTop: 0,
           success() {
-            that.updatePosition(keyboardHeight)
-            that.editorCtx.scrollIntoView()
-          }
-        })
-      }, duration)
-    })
+            that.updatePosition(keyboardHeight);
+            that.editorCtx.scrollIntoView();
+          },
+        });
+      }, duration);
+    });
   },
   updatePosition(keyboardHeight) {
-    const toolbarHeight = 50
-    const { windowHeight } = wx.getSystemInfoSync()
-    let editorHeight = windowHeight
+    const toolbarHeight = 50;
+    const { windowHeight } = wx.getSystemInfoSync();
+    let editorHeight = windowHeight;
     if (keyboardHeight > 0) {
-      editorHeight = windowHeight - keyboardHeight - toolbarHeight
+      editorHeight = windowHeight - keyboardHeight - toolbarHeight;
     }
     if (keyboardHeight === 0) {
       this.setData({
         editorHeight,
         keyboardHeight,
         toolBarHeight: this.data.isIOS ? 50 + this._safeHeight : 50,
-        safeHeight: this._safeHeight
-      })
+        safeHeight: this._safeHeight,
+      });
     } else {
       this.setData({
         editorHeight,
         keyboardHeight,
         toolBarHeight: 50,
-        safeHeight: 0
-      })
+        safeHeight: 0,
+      });
     }
   },
   calNavigationBarAndStatusBar() {
-    const systemInfo = wx.getSystemInfoSync()
-    const { statusBarHeight, platform } = systemInfo
-    const isIOS = platform === 'ios'
-    const navigationBarHeight = isIOS ? 44 : 48
-    return statusBarHeight + navigationBarHeight
+    const systemInfo = wx.getSystemInfoSync();
+    const { statusBarHeight, platform } = systemInfo;
+    const isIOS = platform === 'ios';
+    const navigationBarHeight = isIOS ? 44 : 48;
+    return statusBarHeight + navigationBarHeight;
   },
   onEditorReady() {
-    const that = this
-    wx.createSelectorQuery().select('#editor').context(function (res) {
-      that.editorCtx = res.context
-    }).exec()
+    const that = this;
+    wx.createSelectorQuery()
+      .select('#editor')
+      .context(function (res) {
+        that.editorCtx = res.context;
+      })
+      .exec();
   },
   blur() {
-    this.editorCtx.blur()
+    this.editorCtx.blur();
   },
   format(e) {
-    const { name, value } = e.target.dataset
-    if (!name) return
+    const { name, value } = e.target.dataset;
+    if (!name) return;
     // log('format', name, value)
-    this.editorCtx.format(name, value)
+    this.editorCtx.format(name, value);
   },
   onStatusChange(e) {
-    const formats = e.detail
-    this.setData({ formats })
+    const formats = e.detail;
+    this.setData({ formats });
   },
   insertDivider() {
     this.editorCtx.insertDivider({
       success() {
-        log('insert divider success')
-      }
-    })
+        log('insert divider success');
+      },
+    });
   },
   clear() {
     this.editorCtx.clear({
       success() {
-        log('clear success')
-      }
-    })
+        log('clear success');
+      },
+    });
   },
   removeFormat() {
-    this.editorCtx.removeFormat()
+    this.editorCtx.removeFormat();
   },
   insertDate() {
-    const date = new Date()
-    const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`
+    const date = new Date();
+    const formatDate = `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
     this.editorCtx.insertText({
-      text: formatDate
-    })
+      text: formatDate,
+    });
   },
   insertImage() {
-    const that = this
+    const that = this;
     wx.chooseImage({
       count: 1,
       success(res) {
@@ -142,14 +143,14 @@ Page({
           src: res.tempFilePaths[0],
           data: {
             id: 'abcd',
-            role: 'god'
+            role: 'god',
           },
           width: '80%',
           success() {
-            log('insert image success')
-          }
-        })
-      }
-    })
-  }
-})
+            log('insert image success');
+          },
+        });
+      },
+    });
+  },
+});

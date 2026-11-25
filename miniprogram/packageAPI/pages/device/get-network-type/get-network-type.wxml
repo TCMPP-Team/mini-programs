@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'getNetworkType'}}"/>
+  <template is="head" data="{{title: 'getNetworkType'}}" />
 
   <view class="page-body">
     <view class="page-section">
@@ -17,7 +17,7 @@
           <text class="page-body-text-network-type">{{networkType}}</text>
         </block>
       </view>
-      
+
       <view class="btn-area">
         <button type="primary" bindtap="getNetworkType">{{t['getNetwork4']}}</button>
         <button bindtap="clear">{{t['getNetwork5']}}</button>

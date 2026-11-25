@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'webgl'}}"/>
+  <template is="head" data="{{title: 'webgl'}}" />
 
   <view class="page-body">
     <block wx:if="{{canIUse}}">
@@ -13,7 +13,7 @@
         </view>
       </view>
     </block>
-    <view wx:else style="margin: 15px; text-align:center">
+    <view wx:else style="margin: 15px; text-align: center">
       The WeChat version is too low, this function does not support the time being
     </view>
   </view>

@@ -6,7 +6,14 @@
   <view class="page-section">
     <view class="page-body-info">
       <text class="time-big">{{formattedPlayTime}}</text>
-      <slider class="slider" min="0" max="{{durationStamp}}" step="0.3" value="{{playTime}}" bindchange="seek"></slider>
+      <slider
+        class="slider"
+        min="0"
+        max="{{durationStamp}}"
+        step="0.3"
+        value="{{playTime}}"
+        bindchange="seek"
+      ></slider>
       <view class="play-time">
         <text>00:00:00</text>
         <text>{{duration}}</text>

@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'getBackgroundFetchData'}}"/>
+  <template is="head" data="{{title: 'getBackgroundFetchData'}}" />
 
   <view class="page-body">
     <view class="page-section">
@@ -24,10 +24,10 @@
           </block>
         </block>
         <block>
+          <!-- prettier-ignore -->
           <text class="page-body-text">When the user starts the applet, call wx.getbackgroundFetchdata() to get the cache to the local data。
           </text>
         </block>
-        
       </view>
     </view>
   </view>

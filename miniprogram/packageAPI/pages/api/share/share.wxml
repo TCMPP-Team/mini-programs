@@ -1,9 +1,9 @@
-<import src="../../../../common/head.wxml"/>
-<import src="../../../../common/foot.wxml"/>
+<import src="../../../../common/head.wxml" />
+<import src="../../../../common/foot.wxml" />
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'onShareAppMessage'}}"/>
+  <template is="head" data="{{title: 'onShareAppMessage'}}" />
 
   <view class="page-body">
     <view class="weui-cells__title">{{t['share0']}}</view>
@@ -13,7 +13,7 @@
           <view class="weui-label">{{t['share1']}}</view>
         </view>
         <view class="weui-cell__bd">
-          <input class="weui-input" type="text" disabled="{{true}}" value="{{shareData.title}}"></input>
+          <input class="weui-input" type="text" disabled="{{true}}" value="{{shareData.title}}" />
         </view>
       </view>
       <view class="weui-cell weui-cell_input">
@@ -21,7 +21,7 @@
           <view class="weui-label">{{t['share2']}}</view>
         </view>
         <view class="weui-cell__bd">
-          <input class="weui-input" type="text" disabled="{{true}}" value="{{shareData.desc}}"></input>
+          <input class="weui-input" type="text" disabled="{{true}}" value="{{shareData.desc}}" />
         </view>
       </view>
       <view class="weui-cell weui-cell_input">
@@ -29,7 +29,7 @@
           <view class="weui-label">{{t['share3']}}</view>
         </view>
         <view class="weui-cell__bd">
-          <input class="weui-input" type="text" disabled="{{true}}" value="{{shareData.path}}"></input>
+          <input class="weui-input" type="text" disabled="{{true}}" value="{{shareData.path}}" />
         </view>
       </view>
     </view>

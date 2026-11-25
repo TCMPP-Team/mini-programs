@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <view style="margin:20rpx auto;">Worker</view>
+  <view style="margin: 20rpx auto">Worker</view>
   <view class="page-body">
     <view class="page-body-wrapper">
       <canvas canvas-id="canvas" class="canvas"></canvas>
@@ -26,9 +26,8 @@
     </view>
     <button bindtap="compute">{{t['worker5']}}</button>
     <button type="primary" bindtap="multiThreadCompute">{{t['worker6']}}</button>
-     <view class="page-section-title">{{t['worker7']}}</view>
+    <view class="page-section-title">{{t['worker7']}}</view>
     <view class="btn-area">
-      
       <view>{{t['worker8']}}{"workers": "workers"}</view>
     </view>
   </view>

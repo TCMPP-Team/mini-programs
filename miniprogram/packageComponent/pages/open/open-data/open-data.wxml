@@ -12,7 +12,7 @@
       <open-data type="userLanguage" lang="zh_CN"></open-data>
 -->
 <view class="container page">
-  <template is="head" data="{{title: 'open-data'}}"/>
+  <template is="head" data="{{title: 'open-data'}}" />
   <view class="page-body">
     <view class="avatar">
       <open-data class="avatar-img" type="userAvatarUrl" lang="zh_CN"></open-data>
@@ -55,7 +55,6 @@
             </view>
           </view>
 
-
           <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">language</view>
@@ -69,7 +68,6 @@
         </view>
       </view>
     </form>
-
   </view>
   <template is="foot" wx:if="{{lang==='zh_CN'}}" />
   <template is="foot_en" wx:else />

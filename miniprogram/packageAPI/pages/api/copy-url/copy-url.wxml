@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: t['copy Link']}}"/>
+  <template is="head" data="{{title: t['copy Link']}}" />
 
   <view class="page-body">
     <view class="page-section">

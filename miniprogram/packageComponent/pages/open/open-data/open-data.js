@@ -1,25 +1,25 @@
-import{ i18n, lang } from '../../../../i18n/lang';
+import { i18n, lang } from '../../../../i18n/lang';
 
 Page({
   data: {
-    theme: 'light'
+    theme: 'light',
   },
   onShareAppMessage() {
     return {
       title: 'open-data',
-      path: 'packageComponent/pages/open/open-data/open-data'
-    }
+      path: 'packageComponent/pages/open/open-data/open-data',
+    };
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

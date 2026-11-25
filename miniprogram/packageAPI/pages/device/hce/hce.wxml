@@ -3,10 +3,12 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'HCE'}}"/>
-  
+  <template is="head" data="{{title: 'HCE'}}" />
+
   <view class="page-body">
-    <button bindtap="getHCEState">Determine whether the current device supports HCE capabilities</button>
+    <button bindtap="getHCEState">
+      Determine whether the current device supports HCE capabilities
+    </button>
   </view>
 
   <template is="foot" wx:if="{{lang==='zh_CN'}}" />

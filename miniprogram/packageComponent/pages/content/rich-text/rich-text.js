@@ -1,4 +1,4 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 const htmlSnip = `<div class="div_class">
   <h1>Title</h1>
   <p class="p">
@@ -6,7 +6,7 @@ const htmlSnip = `<div class="div_class">
     <b>&nbsp;chocolates</b>.
   </p>
 </div>
-`
+`;
 
 const nodeSnip = `Page({
   data: {
@@ -24,7 +24,7 @@ const nodeSnip = `Page({
     }]
   }
 })
-`
+`;
 
 Page({
   onShareAppMessage() {
@@ -32,8 +32,8 @@ Page({
       t: i18n,
       lang,
       title: 'rich-text',
-      path: 'packageComponent/pages/content/rich-text/rich-text'
-    }
+      path: 'packageComponent/pages/content/rich-text/rich-text',
+    };
   },
 
   data: {
@@ -42,44 +42,48 @@ Page({
     nodeSnip,
     renderedByHtml: false,
     renderedByNode: false,
-    nodes: [{
-      name: 'div',
-      attrs: {
-        class: 'div_class',
-        style: 'line-height: 60px; color: red;'
+    nodes: [
+      {
+        name: 'div',
+        attrs: {
+          class: 'div_class',
+          style: 'line-height: 60px; color: red;',
+        },
+        children: [
+          {
+            type: 'text',
+            text: "You never know what you're gonna get.",
+          },
+        ],
       },
-      children: [{
-        type: 'text',
-        text: 'You never know what you\'re gonna get.'
-      }]
-    }]
+    ],
   },
   renderHtml() {
     this.setData({
-      renderedByHtml: true
-    })
+      renderedByHtml: true,
+    });
   },
   renderNode() {
     this.setData({
-      renderedByNode: true
-    })
+      renderedByNode: true,
+    });
   },
   enterCode(e) {
-    console.log(e.detail.value)
+    console.log(e.detail.value);
     this.setData({
-      htmlSnip: e.detail.value
-    })
+      htmlSnip: e.detail.value,
+    });
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

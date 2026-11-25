@@ -1,10 +1,10 @@
-import { i18n,lang } from '../../../../../i18n/lang'
+import { i18n, lang } from '../../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['homeButton0'],
-      path: 'packageAPI/pages/page/toast/toast'
-    }
+      path: 'packageAPI/pages/page/toast/toast',
+    };
   },
 
   hideHomeButton() {
@@ -13,17 +13,17 @@ Page({
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['homeButton0']
-    })
+      title: i18n['homeButton0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

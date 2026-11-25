@@ -1,7 +1,6 @@
 // packageAPI/pages/media/audio-add2/audio-add2.js
-import { i18n } from '../../../../i18n/lang'
+import { i18n } from '../../../../i18n/lang';
 Page({
-
   /**
    * Initial data of the page
    */
@@ -9,46 +8,48 @@ Page({
     t: i18n,
     isAdd: false,
     isFilter: false,
-    isPanner: false
+    isPanner: false,
   },
   createDealBefore() {
-    this.audioCtxB = wx.createWebAudioContext()
+    this.audioCtxB = wx.createWebAudioContext();
 
     this.audioCtxB.onstatechange = () => {
       this.setData({
-        state: this.audioCtxB.state
-      })
-    }
-    this.sourceCacheB = new Set()
-    this.playB()
+        state: this.audioCtxB.state,
+      });
+    };
+    this.sourceCacheB = new Set();
+    this.playB();
   },
   playB() {
-    this.loadAudio('https://dl.espressif.com/dl/audio/ff-16b-2c-44100hz.mp3', this.audioCtxB).then(buffer => {
-      this.bufferSourceNodeB = this.audioCtxB.createBufferSource()
-      this.bufferSourceNodeB.buffer = buffer
+    this.loadAudio('https://dl.espressif.com/dl/audio/ff-16b-2c-44100hz.mp3', this.audioCtxB)
+      .then((buffer) => {
+        this.bufferSourceNodeB = this.audioCtxB.createBufferSource();
+        this.bufferSourceNodeB.buffer = buffer;
 
-      this.bufferSourceNodeB.connect(this.audioCtxB.destination)
-      this.sourceCacheB.add(this.bufferSourceNodeB) // Tips: Cache the source to prevent it from being GC'd. If it's GC'd, the audio will be interrupted.
-      this.bufferSourceNodeB.onended = () => {
-        this.sourceCacheB.delete(this.bufferSourceNodeB) // Tips: After playback, clear the source cache.
-      }
-      this.bufferSourceNodeB.start()
-      wx.showToast({
-        title: i18n['audio-addTwo1'],
-        icon: 'success'
-      })  
-    }).catch((err) => {
-      console.log('loadAudio fail', err)
-    })
+        this.bufferSourceNodeB.connect(this.audioCtxB.destination);
+        this.sourceCacheB.add(this.bufferSourceNodeB); // Tips: Cache the source to prevent it from being GC'd. If it's GC'd, the audio will be interrupted.
+        this.bufferSourceNodeB.onended = () => {
+          this.sourceCacheB.delete(this.bufferSourceNodeB); // Tips: After playback, clear the source cache.
+        };
+        this.bufferSourceNodeB.start();
+        wx.showToast({
+          title: i18n['audio-addTwo1'],
+          icon: 'success',
+        });
+      })
+      .catch((err) => {
+        console.log('loadAudio fail', err);
+      });
   },
   suspendB() {
-    this.audioCtxB.suspend()
+    this.audioCtxB.suspend();
   },
   resumeB() {
-    this.audioCtxB.resume()
+    this.audioCtxB.resume();
   },
   createDynamicsCompressor() {
-    if(!this.compressor) {
+    if (!this.compressor) {
       this.compressor = this.audioCtxB.createDynamicsCompressor();
       this.compressor.threshold.setValueAtTime(-50, this.audioCtxB.currentTime);
       this.compressor.knee.setValueAtTime(40, this.audioCtxB.currentTime);
@@ -56,17 +57,17 @@ Page({
       this.compressor.attack.setValueAtTime(0, this.audioCtxB.currentTime);
       this.compressor.release.setValueAtTime(0.25, this.audioCtxB.currentTime);
     }
-    if(this.data.isAdd) {
+    if (this.data.isAdd) {
       this.setData({
-        isAdd: false
-      })
+        isAdd: false,
+      });
       this.bufferSourceNodeB.disconnect(this.compressor);
       this.compressor.disconnect(this.audioCtxB.destination);
       this.bufferSourceNodeB.connect(this.audioCtxB.destination);
     } else {
       this.setData({
-        isAdd: true
-      })
+        isAdd: true,
+      });
       // connect the AudioBufferSourceNode to the destination
       this.bufferSourceNodeB.disconnect(this.audioCtxB.destination);
       this.bufferSourceNodeB.connect(this.compressor);
@@ -74,52 +75,52 @@ Page({
     }
   },
   createIIRFilter() {
-    if(!this.iirFilter) {
+    if (!this.iirFilter) {
       // Change this to change the filter - can be 0-3 and will reference the values in the array below
       const filterNumber = 1;
       const lowPassCoefs = [
         {
           frequency: 200,
           feedforward: [0.00020298, 0.0004059599, 0.00020298],
-          feedback: [1.0126964558, -1.9991880801, 0.9873035442]
+          feedback: [1.0126964558, -1.9991880801, 0.9873035442],
         },
         {
           frequency: 500,
           feedforward: [0.0012681742, 0.0025363483, 0.0012681742],
-          feedback: [1.0317185917, -1.9949273033, 0.9682814083]
+          feedback: [1.0317185917, -1.9949273033, 0.9682814083],
         },
         {
           frequency: 1000,
           feedforward: [0.0050662636, 0.0101325272, 0.0050662636],
-          feedback: [1.0632762845, -1.9797349456, 0.9367237155]
+          feedback: [1.0632762845, -1.9797349456, 0.9367237155],
         },
         {
           frequency: 5000,
           feedforward: [0.1215955842, 0.2431911684, 0.1215955842],
-          feedback: [1.2912769759, -1.5136176632, 0.7087230241]
-        }
+          feedback: [1.2912769759, -1.5136176632, 0.7087230241],
+        },
       ];
-      const feedForward = lowPassCoefs[filterNumber].feedforward
-      const feedBack = lowPassCoefs[filterNumber].feedback
-      this.iirFilter = this.audioCtxB.createIIRFilter(feedForward, feedBack)
+      const feedForward = lowPassCoefs[filterNumber].feedforward;
+      const feedBack = lowPassCoefs[filterNumber].feedback;
+      this.iirFilter = this.audioCtxB.createIIRFilter(feedForward, feedBack);
     }
-    if(this.data.isFilter) {
+    if (this.data.isFilter) {
       this.setData({
-        isFilter: false
-      })
+        isFilter: false,
+      });
       this.bufferSourceNodeB.disconnect(this.iirFilter);
       this.bufferSourceNodeB.connect(this.audioCtxB.destination);
     } else {
       this.setData({
-        isFilter: true
-      })
+        isFilter: true,
+      });
       // connect the AudioBufferSourceNode to the destination
       this.bufferSourceNodeB.disconnect(this.audioCtxB.destination);
       this.bufferSourceNodeB.connect(this.iirFilter).connect(this.audioCtxB.destination);
     }
   },
   createPanner() {
-    if(!this.panner) {
+    if (!this.panner) {
       const listener = this.audioCtxB.listener;
       this.panner = this.audioCtxB.createPanner();
 
@@ -165,18 +166,18 @@ Page({
       }
     }
 
-    if(this.data.isPanner) {
+    if (this.data.isPanner) {
       this.setData({
-        isPanner: false
-      })
+        isPanner: false,
+      });
       this.bufferSourceNodeB.disconnect(this.panner);
       this.bufferSourceNodeB.connect(this.audioCtxB.destination);
     } else {
       this.setData({
-        isPanner: true
-      })
+        isPanner: true,
+      });
       this.bufferSourceNodeB.disconnect(this.audioCtxB.destination);
-      this.bufferSourceNodeB.connect(this.panner)
+      this.bufferSourceNodeB.connect(this.panner);
       // connect the AudioBufferSourceNode to the destination
       this.panner.connect(this.audioCtxB.destination);
       this.positionPanner();
@@ -190,7 +191,7 @@ Page({
   },
   // controls to move left and right past the boom box and zoom in and out
   moveRight() {
-    if(!this.panner) {
+    if (!this.panner) {
       this.createPanner();
     }
     this.boomX -= this.xIterator;
@@ -203,7 +204,7 @@ Page({
     this.positionPanner();
   },
   moveLeft() {
-    if(!this.panner) {
+    if (!this.panner) {
       this.createPanner();
     }
     this.boomX += this.xIterator;
@@ -216,7 +217,7 @@ Page({
     this.positionPanner();
   },
   zoomIn() {
-    if(!this.panner) {
+    if (!this.panner) {
       this.createPanner();
     }
     this.boomZoom += 0.05;
@@ -230,7 +231,7 @@ Page({
     this.positionPanner();
   },
   zoomOut() {
-    if(!this.panner) {
+    if (!this.panner) {
       this.createPanner();
     }
     this.boomZoom -= 0.05;
@@ -243,79 +244,85 @@ Page({
     this.positionPanner();
   },
   createDealAfter() {
-    this.audioCtx = wx.createWebAudioContext()
+    this.audioCtx = wx.createWebAudioContext();
 
     this.audioCtx.onstatechange = () => {
       this.setData({
-        state: this.audioCtx.state
-      })
-    }
-    this.sourceCache = new Set()
-    this.playA()
+        state: this.audioCtx.state,
+      });
+    };
+    this.sourceCache = new Set();
+    this.playA();
   },
   loadAudio(url, context) {
     return new Promise((resolve) => {
       wx.request({
         url,
         responseType: 'arraybuffer',
-        success: res => {
-          context.decodeAudioData(res.data, buffer => {
-            console.log('decodeAudioData success', buffer)
-            resolve(buffer)
-          }, err => {
-            console.error('decodeAudioData fail', err)
-            reject()
-          })
+        success: (res) => {
+          context.decodeAudioData(
+            res.data,
+            (buffer) => {
+              console.log('decodeAudioData success', buffer);
+              resolve(buffer);
+            },
+            (err) => {
+              console.error('decodeAudioData fail', err);
+              reject();
+            }
+          );
         },
-        fail: res => {
-          console.error('loadAudio request fail', res)
-          reject()
-        }
-      })
-    })
+        fail: (res) => {
+          console.error('loadAudio request fail', res);
+          reject();
+        },
+      });
+    });
   },
   playA() {
-    this.loadAudio('https://dl.espressif.com/dl/audio/ff-16b-2c-44100hz.mp3', this.audioCtx).then(buffer => {
-      this.bufferSourceNode = this.audioCtx.createBufferSource()
-      console.log('BufferSourceNode===', this.bufferSourceNode)
-      this.bufferSourceNode.buffer = buffer
+    this.loadAudio('https://dl.espressif.com/dl/audio/ff-16b-2c-44100hz.mp3', this.audioCtx)
+      .then((buffer) => {
+        this.bufferSourceNode = this.audioCtx.createBufferSource();
+        console.log('BufferSourceNode===', this.bufferSourceNode);
+        this.bufferSourceNode.buffer = buffer;
 
-      const channelSplitterNode = this.audioCtx.createChannelSplitter(2);
-      this.bufferSourceNode.connect(channelSplitterNode);
-      const channelMergerNode = this.audioCtx.createChannelMerger(2);
+        const channelSplitterNode = this.audioCtx.createChannelSplitter(2);
+        this.bufferSourceNode.connect(channelSplitterNode);
+        const channelMergerNode = this.audioCtx.createChannelMerger(2);
 
-      // Reduce the volume of the left channel only
-      const gainNode = this.audioCtx.createGain();
-      gainNode.gain.value = 0.1;
-      channelSplitterNode.connect(gainNode, 0);
+        // Reduce the volume of the left channel only
+        const gainNode = this.audioCtx.createGain();
+        gainNode.gain.value = 0.1;
+        channelSplitterNode.connect(gainNode, 0);
 
-      // Connect the splitter back to the second input of the merger: we
-      // effectively swap the channels, here, reversing the stereo image.
-      gainNode.connect(channelMergerNode, 0, 1);
-      channelSplitterNode.connect(channelMergerNode, 1, 0);
+        // Connect the splitter back to the second input of the merger: we
+        // effectively swap the channels, here, reversing the stereo image.
+        gainNode.connect(channelMergerNode, 0, 1);
+        channelSplitterNode.connect(channelMergerNode, 1, 0);
 
-      channelMergerNode.connect(this.audioCtx.destination)
-      this.sourceCache.add(this.bufferSourceNode) // Tips: Cache the source to prevent it from being GC'd. If it's GC'd, the audio will be interrupted.
-      this.bufferSourceNode.onended = () => {
-        this.sourceCache.delete(this.bufferSourceNode) // Tips: After playback, clear the source cache.
-      }
-      this.bufferSourceNode.start()
-      wx.showToast({
-        title: i18n['audio-addTwo1'],
-        icon: 'success'
-      }) 
-    }).catch((err) => {
-      console.log('loadAudio fail', err)
-    })
+        channelMergerNode.connect(this.audioCtx.destination);
+        this.sourceCache.add(this.bufferSourceNode); // Tips: Cache the source to prevent it from being GC'd. If it's GC'd, the audio will be interrupted.
+        this.bufferSourceNode.onended = () => {
+          this.sourceCache.delete(this.bufferSourceNode); // Tips: After playback, clear the source cache.
+        };
+        this.bufferSourceNode.start();
+        wx.showToast({
+          title: i18n['audio-addTwo1'],
+          icon: 'success',
+        });
+      })
+      .catch((err) => {
+        console.log('loadAudio fail', err);
+      });
   },
   suspend() {
-    this.audioCtx.suspend()
+    this.audioCtx.suspend();
   },
   resume() {
-    this.audioCtx.resume()
+    this.audioCtx.resume();
   },
   createConstantSource() {
-    this.audioCtxC = wx.createWebAudioContext()
+    this.audioCtxC = wx.createWebAudioContext();
     // Create a ConstantSourceNode
     const constantSourceNode = this.audioCtxC.createConstantSource();
 
@@ -334,7 +341,7 @@ Page({
     }, 3000); // Stop audio playback
   },
   createOscillator() {
-    this.audioCtxD = wx.createWebAudioContext()
+    this.audioCtxD = wx.createWebAudioContext();
 
     // Define sample points of periodic waveform
     const real = [0, 0.2, 0.4, 0.6, 0.8, 1, 0.8, 0.6, 0.4, 0.2];
@@ -388,7 +395,7 @@ Page({
   onLoad(options) {
     const WIDTH = 1450;
     const HEIGHT = 1300;
-  
+
     this.xPos = Math.floor(WIDTH / 2);
     this.yPos = Math.floor(HEIGHT / 2);
     this.zPos = 295;
@@ -397,58 +404,44 @@ Page({
     this.xIterator = WIDTH / 150;
     this.leftBound = 50 - this.xPos;
     this.rightBound = this.xPos - 50;
-    
+
     this.setData({
-      t: i18n
-    })
+      t: i18n,
+    });
   },
 
   /**
    * Page lifecycle--on initial rendering completion
    */
-  onReady() {
-
-  },
+  onReady() {},
 
   /**
    * Page lifecycle--on page display
    */
-  onShow() {
-
-  },
+  onShow() {},
 
   /**
    * Page lifecycle--on page hide
    */
-  onHide() {
-
-  },
+  onHide() {},
 
   /**
    * Page lifecycle--on page unload
    */
-  onUnload() {
-
-  },
+  onUnload() {},
 
   /**
    * Page-related event handling functions--listen for user pull-down actions
    */
-  onPullDownRefresh() {
-
-  },
+  onPullDownRefresh() {},
 
   /**
    * Page-related event handling functions--handle page bottom pull-up events
    */
-  onReachBottom() {
-
-  },
+  onReachBottom() {},
 
   /**
    * User clicks on the top right corner to share
    */
-  onShareAppMessage() {
-
-  }
-})
+  onShareAppMessage() {},
+});

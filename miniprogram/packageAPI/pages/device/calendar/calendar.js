@@ -1,37 +1,36 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['calendar0'],
-      path: 'packageAPI/pages/device/calender/calender'
-    }
+      path: 'packageAPI/pages/device/calender/calender',
+    };
   },
 
   data: {
-    theme: 'light'
+    theme: 'light',
   },
 
   addPhoneRepeatCalendar() {
     wx.addPhoneRepeatCalendar({
       title: i18n['calendar1'],
       startTime: 1669366315258 / 1000, // Fri Nov 25 2022 16:51:55
-      description: 'i18n[\'calendar2\']{new Date()}',
+      description: "i18n['calendar2']{new Date()}",
       success: (res) => {
-        console.log('addPhoneRepeatCalendar success', res)
+        console.log('addPhoneRepeatCalendar success', res);
         wx.showToast({
           title: i18n['calendar3'],
-          icon: 'success'
-        })
+          icon: 'success',
+        });
       },
       fail: (res) => {
-        console.log('addPhoneRepeatCalendar fail', res)
+        console.log('addPhoneRepeatCalendar fail', res);
         wx.showToast({
           title: res.errMsg,
-          icon: 'none'
-        })
-      }
+          icon: 'none',
+        });
+      },
     });
-
   },
 
   addPhoneCalendar() {
@@ -39,35 +38,35 @@ Page({
       title: i18n['calendar4'],
       startTime: Date.now() / 1000,
       success: (res) => {
-        console.log('addPhoneCalendar success', res)
+        console.log('addPhoneCalendar success', res);
         wx.showToast({
           title: i18n['calendar5'],
-          icon: 'success'
-        })
+          icon: 'success',
+        });
       },
       fail: (res) => {
-        console.log('addPhoneCalendar fail', res)
+        console.log('addPhoneCalendar fail', res);
         wx.showToast({
           title: res.errMsg,
-          icon: 'none'
-        })
-      }
+          icon: 'none',
+        });
+      },
     });
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['calendar0']
-    })
+      title: i18n['calendar0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

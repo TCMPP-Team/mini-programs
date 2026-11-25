@@ -11,7 +11,7 @@
 .animation-element {
   width: 100px;
   height: 100px;
-  background-color: #1AAD19;
+  background-color: #1aad19;
 }
 
 .animation-buttons {

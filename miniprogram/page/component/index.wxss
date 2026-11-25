@@ -1,4 +1,4 @@
-@import "../common/index.wxss";
+@import '../common/index.wxss';
 
 .lang-switch {
   transform: scale(80%);

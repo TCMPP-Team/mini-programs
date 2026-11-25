@@ -1,45 +1,45 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'iBeacon',
-      path: 'packageAPI/pages/device/nfc/nfc'
-    }
+      path: 'packageAPI/pages/device/nfc/nfc',
+    };
   },
 
   data: {
-    theme: 'light'
+    theme: 'light',
   },
 
   getRandomValues() {
     wx.getRandomValues({
       length: 6, // Generate a random number of 6 byte length
-      success: res => {
+      success: (res) => {
         const value = wx.arrayBufferToBase64(res.randomValues);
         wx.showModal({
           confirmText: i18n['confirm'],
           cancelText: i18n['cancel'],
           title: i18n['encrypt0'],
-          content: `${value}`
-        })
-        console.log('random number', value) // Print after converting to Base64 string
-      }
-    })
+          content: `${value}`,
+        });
+        console.log('random number', value); // Print after converting to Base64 string
+      },
+    });
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['encrypt1']
-    })
+      title: i18n['encrypt1'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

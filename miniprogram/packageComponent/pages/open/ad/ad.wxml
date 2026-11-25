@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'ad'}}"/>
+  <template is="head" data="{{title: 'ad'}}" />
 
   <view class="page-body">
     <view class="page-section page-section-gap">

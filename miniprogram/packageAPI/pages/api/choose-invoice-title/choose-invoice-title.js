@@ -1,10 +1,10 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: 'Get the invoice and look up',
-      path: 'packageAPI/pages/api/choose-invoice-title/choose-invoice-title'
-    }
+      path: 'packageAPI/pages/api/choose-invoice-title/choose-invoice-title',
+    };
   },
 
   data: {
@@ -17,7 +17,7 @@ Page({
     companyAddress: '',
     telephone: '',
     bankName: '',
-    bankAccount: ''
+    bankAccount: '',
   },
   chooseInvoiceTitle() {
     wx.chooseInvoiceTitle({
@@ -29,24 +29,24 @@ Page({
           companyAddress: res.companyAddress,
           telephone: res.telephone,
           bankName: res.bankName,
-          bankAccount: res.bankAccount
-        })
+          bankAccount: res.bankAccount,
+        });
       },
       fail: (err) => {
-        console.error(err)
-      }
-    })
+        console.error(err);
+      },
+    });
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

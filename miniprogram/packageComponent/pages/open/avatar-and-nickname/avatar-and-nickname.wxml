@@ -6,7 +6,7 @@
     <view class="page-section-title">{{t['昵称']}}</view>
     <view class="weui-cells weui-cells_after-title">
       <view class="weui-cell weui-cell_input">
-        <view class="weui-cell__bd" style="margin: 30rpx 0" >
+        <view class="weui-cell__bd" style="margin: 30rpx 0">
           <input type="nickname" class="weui-input" placeholder="{{t['请输入昵称']}}" />
         </view>
       </view>

@@ -19,7 +19,7 @@ export default {
   paragraph2:
     'The following will demonstrate the capabilities of Mini Program interfaces. See specific attribute parameters in the',
   OpenInterface: 'Open Interfaces',
-  'login': 'Login',
+  login: 'Login',
   'Initiate payment': 'Initiate Payment',
   'Data report': 'Data Reporting',
   'Picture sharing': 'Picture Sharing',
@@ -167,19 +167,16 @@ export default {
   icon8:
     'Used to indicate negative results caused by user reasons or situations where the operation will have irreversible serious consequences.',
   icon9: 'Waiting',
-  icon10:
-    'Used to indicate waiting, informing users that results need to be awaited.',
+  icon10: 'Used to indicate waiting, informing users that results need to be awaited.',
   icon11: 'Multi-selection Control Icon - Selected',
-  icon12:
-    'Used in multi-selection controls to indicate that the item is selected.',
+  icon12: 'Used in multi-selection controls to indicate that the item is selected.',
   icon13: 'Multi-selection Control Icon - Unselected',
   icon14:
     'Used in multi-selection controls to indicate that the item can be selected but is not yet selected.',
   icon15: 'Error Prompt',
   icon16: 'Used in forms to indicate an error.',
   icon17: 'Single-selection Control Icon - Selected',
-  icon18:
-    'Used in single-selection controls to indicate that the item is selected.',
+  icon18: 'Used in single-selection controls to indicate that the item is selected.',
   icon19: 'Download',
   icon20: 'Used to indicate that downloading is available.',
   icon21: 'Tip',
@@ -241,8 +238,7 @@ export default {
   label2: 'Select the first one when there are multiple inside label',
   label3: 'Option One',
   label4: 'Option Two',
-  label5:
-    'Clicking the text under this label will default to selecting the first checkbox',
+  label5: 'Clicking the text under this label will default to selecting the first checkbox',
   picker0: 'Region selector',
   picker1: 'Time selector',
   picker2: 'Date selector',
@@ -294,10 +290,8 @@ export default {
   mapComponent26: 'Draw',
   mapComponent27: 'Clear',
   mapComponent28: 'Do Not Show',
-  animationComponent0:
-    'Animation alpha channel information on the right side of the video',
-  animationComponent1:
-    'Animation alpha channel information on the left side of the video',
+  animationComponent0: 'Animation alpha channel information on the right side of the video',
+  animationComponent1: 'Animation alpha channel information on the left side of the video',
   animationComponent2: 'Functionality',
   animationComponent3: 'Play',
   animationComponent4: 'Pause',
@@ -313,8 +307,7 @@ export default {
   cameraComponent8: 'Start recording',
   cameraComponent9: 'Stop recording',
   cameraComponent10: 'Scan a one-dimensional code',
-  cameraComponent11:
-    'Click to record or take a photo to preview the effect below',
+  cameraComponent11: 'Click to record or take a photo to preview the effect below',
   'live-player0': 'Video URL (supports flv, rtmp)',
   'live-player1': 'Video playback link',
   'live-player2': 'Scan code',
@@ -363,8 +356,7 @@ export default {
   aria1: 'Accessibility description',
   aria2: 'To better meet the needs of visually impaired people',
   aria3: 'For the accessibility requirements of mini programs',
-  aria4:
-    'Starting from the basic library version 2.7.1, some ARIA tags are supported',
+  aria4: 'Starting from the basic library version 2.7.1, some ARIA tags are supported',
   aria5: 'Accessibility features are accessible in screen reader mode',
   aria6: 'Example',
   aria7: 'Submit form',
@@ -436,8 +428,7 @@ export default {
   soter3: 'Failed',
   soter4: 'Authentication failed',
   soter5: 'Error',
-  soter6:
-    'You have not yet entered biometric information, please enter it and try again',
+  soter6: 'You have not yet entered biometric information, please enter it and try again',
   soter7: 'Error',
   soter8: 'Your device does not support biometric authentication recognition',
   subscribe0: 'Subscribe message',
@@ -494,8 +485,7 @@ export default {
   performance2: 'End global performance event listener',
   performance3: 'Time consuming',
   performance4: 'Time',
-  performance5:
-    'WeChat version is too low, this feature is not supported for now',
+  performance5: 'WeChat version is too low, this feature is not supported for now',
   performance6: 'Performance data',
   performance7: 'Small program start',
   performance8: 'Page first rendering',
@@ -523,11 +513,9 @@ export default {
   updateManager2: 'Basic API - update',
   updateManager3: 'Version update information',
   updateManager4: 'Update prompt',
-  updateManager5:
-    'The new version is ready, do you want to restart the application?',
+  updateManager5: 'The new version is ready, do you want to restart the application?',
   updateManager6: 'New version update failed',
-  canvasComponent0:
-    'WeChat version is too low, this feature is not supported for now',
+  canvasComponent0: 'WeChat version is too low, this feature is not supported for now',
   canvasComponent1: 'Click to select test method',
   canvasComponent2: 'Click to test',
   checkbox0: 'United States',
@@ -779,8 +767,7 @@ export default {
   intersection3: 'Scroll down to make the ball appear',
   bluetooth0: 'Bluetooth',
   bluetooth1: 'Error',
-  bluetooth2:
-    'Bluetooth device not found, please turn on Bluetooth and try again',
+  bluetooth2: 'Bluetooth device not found, please turn on Bluetooth and try again',
   bluetooth3: 'Opened successfully',
   bluetooth4: 'Start searching',
   bluetooth5: 'Stop searching',
@@ -829,10 +816,8 @@ export default {
   bluetooth46: 'Get connected device',
   bluetooth47: 'Get maximum transmission unit of Bluetooth Low Energy',
   bluetooth48: 'Get Bluetooth status',
-  bluetooth49:
-    'Remove listener for Bluetooth Low Energy connection status change event',
-  bluetooth50:
-    'Remove listener for maximum transmission unit change event of Bluetooth Low Energy',
+  bluetooth49: 'Remove listener for Bluetooth Low Energy connection status change event',
+  bluetooth50: 'Remove listener for maximum transmission unit change event of Bluetooth Low Energy',
   bluetooth51: 'Turn on Bluetooth',
   bluetooth52: 'Turn off Bluetooth',
   bluetooth53: 'Cancel listening for Bluetooth adapter status change',
@@ -842,14 +827,12 @@ export default {
   'bluetooth-peripheral0': 'Test Characteristic 1',
   'bluetooth-peripheral1': 'Test Descriptor 1',
   'bluetooth-peripheral2': 'Error',
-  'bluetooth-peripheral3':
-    'Bluetooth device not found, please turn on Bluetooth and try again.',
+  'bluetooth-peripheral3': 'Bluetooth device not found, please turn on Bluetooth and try again.',
   'bluetooth-peripheral4': 'Success: Establish peripheral server',
   'bluetooth-peripheral5': 'Failure: Establish peripheral server',
   'bluetooth-peripheral6': 'Successfully closed current server',
   'bluetooth-peripheral7': 'Failed to close current server',
-  'bluetooth-peripheral8':
-    'Service added successfully, open console to view UUID',
+  'bluetooth-peripheral8': 'Service added successfully, open console to view UUID',
   'bluetooth-peripheral9': 'Failed to add service',
   'bluetooth-peripheral10': 'Required prompt',
   'bluetooth-peripheral11': 'Please enter characteristic and descriptor first',
@@ -860,8 +843,7 @@ export default {
   'bluetooth-peripheral16': 'Successfully broadcast locally created peripheral',
   'bluetooth-peripheral17': 'Failed to broadcast locally created peripheral',
   'bluetooth-peripheral18': 'Required prompt',
-  'bluetooth-peripheral19':
-    'Please enter the service UUID to be broadcast first',
+  'bluetooth-peripheral19': 'Please enter the service UUID to be broadcast first',
   'bluetooth-peripheral20': 'Successfully stopped broadcasting',
   'bluetooth-peripheral21': 'Failed to stop broadcasting',
   'bluetooth-peripheral22': 'Characteristic write successful',
@@ -881,8 +863,7 @@ export default {
   'bluetooth-peripheral35': 'Descriptor',
   'bluetooth-peripheral36': 'Service UUID',
   'bluetooth-peripheral37': 'Characteristic UUID',
-  'bluetooth-peripheral38':
-    'Establish local server as Bluetooth Low Energy peripheral device',
+  'bluetooth-peripheral38': 'Establish local server as Bluetooth Low Energy peripheral device',
   'bluetooth-peripheral39': 'Close current server',
   'bluetooth-peripheral40': 'Add service',
   'bluetooth-peripheral41': 'Remove service',
@@ -894,10 +875,8 @@ export default {
     'Remove event listener for current peripheral device being connected or disconnected',
   'bluetooth-peripheral46':
     'Remove event listener for connected device requesting to read characteristic value of current peripheral device',
-  'bluetooth-peripheral47':
-    'Remove event listener for characteristic subscription',
-  'bluetooth-peripheral48':
-    'Remove event listener for canceling characteristic subscription',
+  'bluetooth-peripheral47': 'Remove event listener for characteristic subscription',
+  'bluetooth-peripheral48': 'Remove event listener for canceling characteristic subscription',
   'bluetooth-peripheral49':
     'Remove event listener for connected device requesting to write characteristic value of current peripheral device',
   'bluetooth-beacon0': 'Start searching',
@@ -910,8 +889,7 @@ export default {
   'bluetooth-beacon7': 'Enum values of device distance',
   'bluetooth-beacon8': 'Device distance',
   'bluetooth-beacon9': 'Device signal strength',
-  'bluetooth-beacon10':
-    'Establish local server as Bluetooth Low Energy peripheral device',
+  'bluetooth-beacon10': 'Establish local server as Bluetooth Low Energy peripheral device',
   'bluetooth-beacon11': 'Close current server',
   'bluetooth-beacon12': 'Add service',
   'bluetooth-beacon13': 'Start broadcasting locally created peripheral',
@@ -920,8 +898,7 @@ export default {
   'bluetooth-beacon16': 'Stop searching for nearby Beacon devices',
   'bluetooth-beacon17': 'Get all searched Beacon devices',
   'bluetooth-beacon18': 'Remove all event listeners for Beacon device update',
-  'bluetooth-beacon19':
-    'Remove all event listeners for Beacon service status change',
+  'bluetooth-beacon19': 'Remove all event listeners for Beacon service status change',
   memory0: 'Memory',
   memory1: 'Start monitoring memory changes',
   memory2: 'Stop monitoring memory changes',
@@ -1336,8 +1313,7 @@ export default {
     'Note: Background music will continue to play after leaving the current page, but will stop when exiting the mini program',
   file0: 'File',
   file1: 'Saved successfully',
-  file2:
-    'This file will still be available the next time you enter the application',
+  file2: 'This file will still be available the next time you enter the application',
   file3: 'Save failed',
   file4: 'It should be a bug',
   file5: 'Please select a file',
@@ -1474,8 +1450,7 @@ export default {
   worker7:
     'Note: When using single-threaded calculation, there will be obvious animation lag. Using Worker threads ensures smooth animation.',
   worker8: 'Please check the workers directory configuration in app.json',
-  canvas0:
-    'The basic library version is too low and this feature is not supported for now',
+  canvas0: 'The basic library version is too low and this feature is not supported for now',
   canvas1: 'Create canvas',
   canvas2: 'Canvas image generated successfully, path',
   canvas3: 'Canvas image generation failed',
@@ -1552,20 +1527,23 @@ export default {
   vtabs: 'Independent Subpackage-vtabs',
   vtabs1: 'Technical Development',
   vtabs2: 'Advanced Mini Program Development',
-  vtabs3: 'This video series course is jointly produced by Tencent Classroom NEXT Institute and the WeChat team, providing in-depth explanations through practical cases.',
+  vtabs3:
+    'This video series course is jointly produced by Tencent Classroom NEXT Institute and the WeChat team, providing in-depth explanations through practical cases.',
   vtabs4: 'Product Analysis',
   vtabs5: 'WeChat Mini Program Live Streaming',
-  vtabs6: 'The WeChat Mini Program Live Streaming series course is continuously updated to help better understand and apply the WeChat Mini Program live streaming function.',
+  vtabs6:
+    'The WeChat Mini Program Live Streaming series course is continuously updated to help better understand and apply the WeChat Mini Program live streaming function.',
   vtabs7: 'Operational Guidelines',
   vtabs8: 'Common Issues and Solutions',
   vtabs9: 'Improving Review Quality',
   vtabs10: 'Marketing Experience',
   vtabs11: 'Traffic Master Mini Program',
-  vtabs12: 'This course consists of four sections and will demonstrate to developers how to open the traffic master function, how to integrate advertising components, and suggestions for integrating different types of mini programs in stages.',
+  vtabs12:
+    'This course consists of four sections and will demonstrate to developers how to open the traffic master function, how to integrate advertising components, and suggestions for integrating different types of mini programs in stages.',
   vtabs13: 'University Competitions',
   vtabs14: '2020 China University Computer Competition',
   vtabs15: 'WeChat Mini Program Application Development Competition',
-  '昵称': 'Nickname',
-  '请输入昵称': 'Please enter a nickname',
+  昵称: 'Nickname',
+  请输入昵称: 'Please enter a nickname',
   'Page interaction': 'Navigation Bar',
 };

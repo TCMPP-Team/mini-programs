@@ -4,7 +4,7 @@ movable-view {
   justify-content: center;
   height: 50px;
   width: 50px;
-  background: #1AAD19;
+  background: #1aad19;
   color: #fff;
 }
 

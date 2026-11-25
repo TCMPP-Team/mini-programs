@@ -11,7 +11,9 @@
       <view class="price">{{money}}</view>
       <view class="desc">{{t['request-payment2']}}</view>
       <view class="btn-area">
-        <button type="primary" bindtap="requestPayment" loading="{{loading}}">{{t['request-payment3']}}</button>
+        <button type="primary" bindtap="requestPayment" loading="{{loading}}">
+          {{t['request-payment3']}}
+        </button>
       </view>
     </view>
   </view>

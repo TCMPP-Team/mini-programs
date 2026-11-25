@@ -1,4 +1,4 @@
-import { i18n } from '../../../i18n/lang'
+import { i18n } from '../../../i18n/lang';
 Component({
   /**
    * Component attribute list
@@ -6,42 +6,42 @@ Component({
   properties: {
     space: {
       type: String,
-      value: ''
+      value: '',
     },
     decode: {
       type: Boolean,
-      value: false
+      value: false,
     },
     placement: {
       type: String,
-      value: 'top'
+      value: 'top',
     },
     showCopyBtn: {
       type: Boolean,
-      value: false
+      value: false,
     },
     value: {
       type: String,
-      value: ''
-    }
+      value: '',
+    },
   },
   observers: {
     onDocumentTap() {
       this.setData({
-        showToolTip: false
-      })
-    }
+        showToolTip: false,
+      });
+    },
   },
-  attached(){
+  attached() {
     this.setData({
-      t: i18n
-    })
+      t: i18n,
+    });
   },
   /**
    * Component initial data
    */
   data: {
-    showToolTip: false
+    showToolTip: false,
   },
 
   /**
@@ -49,20 +49,20 @@ Component({
    */
   methods: {
     handleLongPress() {
-      if (!this.data.showCopyBtn) return
+      if (!this.data.showCopyBtn) return;
       this.setData({
-        showToolTip: true
-      })
+        showToolTip: true,
+      });
     },
     handleCopy() {
       this.setData({
-        showToolTip: false
-      })
+        showToolTip: false,
+      });
       wx.setClipboardData({
-        data: this.data.value
-      })
-      this.triggerEvent('copy', {})
+        data: this.data.value,
+      });
+      this.triggerEvent('copy', {});
     },
-    stopPropagation: function stopPropagation(e) {}
-  }
-})
+    stopPropagation: function stopPropagation(e) {},
+  },
+});

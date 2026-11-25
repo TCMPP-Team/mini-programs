@@ -4,23 +4,27 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'checkIsOpenAccessibility'}}"/>
+  <template is="head" data="{{title: 'checkIsOpenAccessibility'}}" />
 
   <view class="page-body">
-  	<view class="page-section">
-    <view class="weui-cells weui-cells_after-title">
+    <view class="page-section">
+      <view class="weui-cells weui-cells_after-title">
         <view class="weui-cell weui-cell_input">
           <view class="weui-cell__hd">
             <view class="weui-label">{{t['accessibility4']}}</view>
           </view>
           <view class="weui-cell__bd">
-            <input class="weui-input" type="text" disabled="{{true}}" placeholder="{{t['accessibility5']}}" value="{{isOpen}}"></input>
+            <input
+              class="weui-input"
+              type="text"
+              disabled="{{true}}"
+              placeholder="{{t['accessibility5']}}"
+              value="{{isOpen}}"
+            />
           </view>
         </view>
       </view>
-      <button type="primary" bind:tap="checkIsOpenAccessibility" >
-        {{t['accessibility0']}}
-      </button>
+      <button type="primary" bind:tap="checkIsOpenAccessibility">{{t['accessibility0']}}</button>
     </view>
   </view>
   <template is="foot" wx:if="{{lang==='zh_CN'}}" />

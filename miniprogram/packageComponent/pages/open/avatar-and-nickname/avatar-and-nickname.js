@@ -1,5 +1,5 @@
-import{ i18n } from '../../../../i18n/lang';
-const app = getApp()
+import { i18n } from '../../../../i18n/lang';
+const app = getApp();
 
 Page({
   data: {
@@ -8,18 +8,18 @@ Page({
   },
   onLoad() {
     this.setData({
-      t: i18n
-    })
+      t: i18n,
+    });
     wx.onThemeChange((result) => {
       this.setData({
-        theme: result.theme
-      })
-    })
+        theme: result.theme,
+      });
+    });
   },
   onChooseAvatar(e) {
-    const { avatarUrl } = e.detail 
+    const { avatarUrl } = e.detail;
     this.setData({
       avatarUrl,
-    })
-  }
-})
+    });
+  },
+});

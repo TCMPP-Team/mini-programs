@@ -29,7 +29,7 @@
   left: 0;
   width: 520px;
   height: 520px;
-  transition: .1s;
+  transition: 0.1s;
 }
 
 .bg-compass-line {
@@ -38,7 +38,7 @@
   top: -5px;
   width: 3px;
   height: 28px;
-  background-color: #1AAD19;
+  background-color: #1aad19;
   border-radius: 500px;
   z-index: 1;
 }

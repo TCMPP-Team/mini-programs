@@ -1,29 +1,29 @@
-import{ i18n, lang } from '../../../../i18n/lang';
+import { i18n, lang } from '../../../../i18n/lang';
 
-const info = wx.getSystemInfoSync()
+const info = wx.getSystemInfoSync();
 
 Page({
   onShareAppMessage() {
     return {
       title: 'ad',
-      path: 'packageComponent/pages/open/ad/ad'
-    }
+      path: 'packageComponent/pages/open/ad/ad',
+    };
   },
 
   data: {
     theme: 'light',
-    platform: info.platform
+    platform: info.platform,
   },
   onLoad() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
-      wx.onThemeChange(({theme}) => {
-        this.setData({theme})
-      })
+      wx.onThemeChange(({ theme }) => {
+        this.setData({ theme });
+      });
     }
-  }
-})
+  },
+});

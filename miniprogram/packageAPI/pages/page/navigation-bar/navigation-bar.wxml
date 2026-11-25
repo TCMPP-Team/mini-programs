@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'setNaivgationBarTitle'}}"/>
+  <template is="head" data="{{title: 'setNaivgationBarTitle'}}" />
 
   <form class="page-body" bindsubmit="setNaivgationBarTitle">
     <view class="weui-cells weui-cells_after-title">
@@ -12,7 +12,7 @@
           <view class="weui-label">{{t['navigation0']}}</view>
         </view>
         <view class="weui-cell__bd">
-          <input class="weui-input" type="text" placeholder="{{t['navigation1']}}" name="title"></input>
+          <input class="weui-input" type="text" placeholder="{{t['navigation1']}}" name="title" />
         </view>
       </view>
     </view>
@@ -26,7 +26,9 @@
       <button bindtap="setNavigationBarColor">{{t['navigation5']}}</button>
     </view>
     <view class="btn-area">
-      <button class="modal" bindtap="hideHomeButton" style="margin-top: 20px;">wx.hideHomeButton</button>
+      <button class="modal" bindtap="hideHomeButton" style="margin-top: 20px">
+        wx.hideHomeButton
+      </button>
     </view>
   </form>
 

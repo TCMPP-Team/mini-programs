@@ -1,23 +1,24 @@
 <view class="container page" data-weui-theme="{{theme}}">
-  <swiper 
-    class="video-swiper" 
-    circular="{{circular}}" 
-    easing-function="{{easingFunction}}" 
-    vertical 
+  <swiper
+    class="video-swiper"
+    circular="{{circular}}"
+    easing-function="{{easingFunction}}"
+    vertical
     current="1"
-    duration="{{duration}}" 
-    bindanimationfinish="animationfinish">
+    duration="{{duration}}"
+    bindanimationfinish="animationfinish"
+  >
     <!-- curQueue loop will cause the video to be reinserted, and objectFit cannot be changed -->
     <swiper-item wx:for="{{curQueue}}" wx:key="*this">
-      <video 
-        id="video_{{index}}" 
-        class="video_item" 
-        loop="{{loop}}" 
-        enable-play-gesture 
-        enable-progress-gesture 
+      <video
+        id="video_{{index}}"
+        class="video_item"
+        loop="{{loop}}"
+        enable-play-gesture
+        enable-progress-gesture
         show-center-play-btn="{{false}}"
         controls="{{false}}"
-        src="{{item.url}}" 
+        src="{{item.url}}"
         data-id="{{item.id}}"
         object-fit="{{item.objectFit || 'cover'}}"
         data-index="{{index}}"
@@ -29,9 +30,7 @@
         bindwaiting="onWaiting"
         bindprogress="onProgress"
         bindloadedmetadata="onLoadedMetaData"
-      >
-      </video>
+      ></video>
     </swiper-item>
   </swiper>
 </view>
-

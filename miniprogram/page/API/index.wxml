@@ -14,15 +14,32 @@
     <view class="kind-list">
       <block wx:for-items="{{list}}" wx:key="{{item.id}}">
         <view class="kind-list-item">
-          <view id="{{item.id}}" class="kind-list-item-hd {{item.open ? 'kind-list-item-hd-show' : ''}}" bindtap="kindToggle">
+          <view
+            id="{{item.id}}"
+            class="kind-list-item-hd {{item.open ? 'kind-list-item-hd-show' : ''}}"
+            bindtap="kindToggle"
+          >
             <view class="kind-list-text">{{item.name}}</view>
-            <image wx:if="{{theme === 'dark'}}" class="kind-list-img" src="static/{{item.id}}_dark.png"></image>
+            <image
+              wx:if="{{theme === 'dark'}}"
+              class="kind-list-img"
+              src="static/{{item.id}}_dark.png"
+            ></image>
             <image wx:else class="kind-list-img" src="static/{{item.id}}.png"></image>
           </view>
           <view class="kind-list-item-bd {{item.open ? 'kind-list-item-bd-show' : ''}}">
             <view class="navigator-box {{item.open ? 'navigator-box-show' : ''}}">
-              <block wx:if="{{item.open}}" wx:for-items="{{item.pages}}" wx:for-item="page" wx:key="*item">
-                <navigator url="../../packageAPI/pages/{{item.id}}/{{page.url}}" class="navigator" wx:if="{{page.url !== '@set-tab-bar'}}">
+              <block
+                wx:if="{{item.open}}"
+                wx:for-items="{{item.pages}}"
+                wx:for-item="page"
+                wx:key="*item"
+              >
+                <navigator
+                  url="../../packageAPI/pages/{{item.id}}/{{page.url}}"
+                  class="navigator"
+                  wx:if="{{page.url !== '@set-tab-bar'}}"
+                >
                   <view class="navigator-text">{{page.name}}</view>
                   <view class="navigator-arrow"></view>
                 </navigator>

@@ -4,5 +4,9 @@
 
 .page-body-text-network-type {
   font-size: 40px;
-  font-family: -apple-system-font, Helvetica Neue, Helvetica, sans-serif;
+  font-family:
+    -apple-system-font,
+    Helvetica Neue,
+    Helvetica,
+    sans-serif;
 }

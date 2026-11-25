@@ -1,10 +1,10 @@
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Page({
   onShareAppMessage() {
     return {
       title: i18n['screen0'],
-      path: 'packageAPI/pages/device/screen-brightness/screen-brightness'
-    }
+      path: 'packageAPI/pages/device/screen-brightness/screen-brightness',
+    };
   },
 
   data: {
@@ -15,97 +15,90 @@ Page({
     keepScreenOn: false,
     onCaptureDisabled: false,
     onScreenRecordingDisabled: false,
-    visualEffect: 'none'
+    visualEffect: 'none',
   },
 
   onLoad() {
     wx.setNavigationBarTitle({
-      title: i18n['screen0']
-    })
+      title: i18n['screen0'],
+    });
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
-      })
+        this.setData({ theme });
+      });
     }
-    this._updateScreenBrightness()
+    this._updateScreenBrightness();
   },
 
   changeBrightness(e) {
-    const value = Number.parseFloat(
-      (e.detail.value).toFixed(1)
-    )
+    const value = Number.parseFloat(e.detail.value.toFixed(1));
     this.setData({
-      screenBrightness: Number.parseFloat(
-        e.detail.value.toFixed(1)
-      )
-    })
+      screenBrightness: Number.parseFloat(e.detail.value.toFixed(1)),
+    });
     wx.setScreenBrightness({
-      value
-
-    })
+      value,
+    });
   },
 
   _updateScreenBrightness() {
     wx.getScreenBrightness({
       success: (res) => {
-        console.log(res)
+        console.log(res);
         this.setData({
-          screenBrightness: Number.parseFloat(
-            res.value.toFixed(1)
-          )
-        })
+          screenBrightness: Number.parseFloat(res.value.toFixed(1)),
+        });
       },
       fail(err) {
-        console.error(err)
-      }
-    })
+        console.error(err);
+      },
+    });
   },
 
   onUserCaptureScreen() {
     this.setData({
-      onCaptureDisabled: true
-    })
+      onCaptureDisabled: true,
+    });
     wx.onUserCaptureScreen(() => {
-      console.log('===onUserCaptureScreen===')
+      console.log('===onUserCaptureScreen===');
       this.setData({
-        captured: true
-      })
-    })
+        captured: true,
+      });
+    });
   },
 
   offUserCaptureScreen() {
     this.setData({
-      onCaptureDisabled: false
-    })
+      onCaptureDisabled: false,
+    });
     wx.offUserCaptureScreen(() => {
-      console.log('===offUserCaptureScreen===')
-    })
+      console.log('===offUserCaptureScreen===');
+    });
   },
 
   onScreenRecordingStateChanged() {
     this.setData({
-      onScreenRecordingDisabled: true
-    })
+      onScreenRecordingDisabled: true,
+    });
     wx.onScreenRecordingStateChanged((res) => {
       this.setData({
-        recorded: true
-      })
-      console.log('===onScreenRecordingStateChanged===', res)
-    })
+        recorded: true,
+      });
+      console.log('===onScreenRecordingStateChanged===', res);
+    });
   },
 
   offScreenRecordingStateChanged() {
     this.setData({
-      onScreenRecordingDisabled: false
-    })
+      onScreenRecordingDisabled: false,
+    });
     wx.offScreenRecordingStateChanged(() => {
-      console.log('===offScreenRecordingStateChanged===')
-    })
+      console.log('===offScreenRecordingStateChanged===');
+    });
   },
 
   setVisualEffectOnCapture() {
@@ -113,12 +106,12 @@ Page({
     wx.setVisualEffectOnCapture({
       visualEffect,
       success: (res) => {
-        console.log('===setVisualEffectOnCapture===', res)
+        console.log('===setVisualEffectOnCapture===', res);
         this.setData({
-          visualEffect
-        })
-      }
-    })
+          visualEffect,
+        });
+      },
+    });
   },
 
   setKeepScreenOn() {
@@ -127,54 +120,52 @@ Page({
       keepScreenOn: value,
       success: () => {
         wx.showToast({
-          title: 'setKeepScreenOn success'
+          title: 'setKeepScreenOn success',
         });
         this.setData({
-          keepScreenOn: value
+          keepScreenOn: value,
         });
       },
-      fail: err => {
+      fail: (err) => {
         wx.showModal({
           title: 'setKeepScreenOn failed',
-          content: err.errMsg || 'fail'
-        })
-      }
+          content: err.errMsg || 'fail',
+        });
+      },
     });
-    
-   
   },
 
   getScreenBrightness() {
     wx.getScreenBrightness({
-      success: res => {
+      success: (res) => {
         wx.showToast({
           title: `The screen brightness is: ${res.value}`,
-          icon: 'none'
-        })
+          icon: 'none',
+        });
       },
-      fail: err => {
-        console.log('==getScreenBrightness err', err)
+      fail: (err) => {
+        console.log('==getScreenBrightness err', err);
       },
-      complete: res => {
-        console.log('==getScreenBrightness complete', res)
-      }
-    })
+      complete: (res) => {
+        console.log('==getScreenBrightness complete', res);
+      },
+    });
   },
 
   getScreenRecordingState() {
     wx.getScreenRecordingState({
-      success: res => {
+      success: (res) => {
         wx.showToast({
           title: `${i18n['2']}${res.state === 'on' ? i18n['3'] : i18n['4']}`,
-          icon: 'none'
-        })
+          icon: 'none',
+        });
       },
-      fail: err => {
-        console.log('==getScreenRecordingState err', err)
+      fail: (err) => {
+        console.log('==getScreenRecordingState err', err);
       },
-      complete: res => {
-        console.log('==getScreenRecordingState complete', res)
-      }
-    })
-  }
-})
+      complete: (res) => {
+        console.log('==getScreenRecordingState complete', res);
+      },
+    });
+  },
+});

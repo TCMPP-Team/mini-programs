@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'iBeacon'}}"/>
+  <template is="head" data="{{title: 'iBeacon'}}" />
 
   <view class="page-body">
     <view class="page-section">
@@ -21,13 +21,21 @@
     <view class="page-body-info">
       <view class="devices_summary">{{beacons.length}} peripheral devices discovered：</view>
       <scroll-view class="device_list" scroll-y scroll-with-animation>
-        <view wx:for="{{beacons}}" wx:key="index"
-         class="device_item"
-         hover-class="device_item_hover">
-          <view style="font-size: 16px; color: #333;">Primary ID: {{item.major}} <text style="font-size: 12px;">Secondary ID: {{item.minor}}</text></view>
+        <view
+          wx:for="{{beacons}}"
+          wx:key="index"
+          class="device_item"
+          hover-class="device_item_hover"
+        >
+          <view style="font-size: 16px; color: #333"
+            >Primary ID: {{item.major}}
+            <text style="font-size: 12px">Secondary ID: {{item.minor}}</text></view
+          >
           <view style="font-size: 10px">Signal strength: {{item.rssi}}dBm</view>
           <view style="font-size: 10px">UUID: {{item.uuid}}</view>
-          <view style="font-size: 10px">Proximity: {{item.proximity}} Accuracy: {{item.accuracy}}</view>
+          <view style="font-size: 10px"
+            >Proximity: {{item.proximity}} Accuracy: {{item.accuracy}}</view
+          >
         </view>
       </scroll-view>
     </view>

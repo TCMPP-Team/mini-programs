@@ -1,15 +1,15 @@
 const defaultTabBarStyle = {
   color: '#7A7E83',
   selectedColor: '#3cc51f',
-  backgroundColor: '#ffffff'
-}
+  backgroundColor: '#ffffff',
+};
 const darkDefaultTabBarStyle = {
   color: '#FFFFFF',
   selectedColor: '#51A937',
-  backgroundColor: '#1F1F1F'
-}
+  backgroundColor: '#1F1F1F',
+};
 
-import { i18n,lang } from '../../../../i18n/lang'
+import { i18n, lang } from '../../../../i18n/lang';
 Component({
   data: {
     hasSetTabBarBadge: false,
@@ -17,143 +17,143 @@ Component({
     hasCustomedStyle: false,
     hasCustomedItem: false,
     hasHiddenTabBar: false,
-    theme: 'light'
+    theme: 'light',
   },
 
   attached() {
     this.setData({
       t: i18n,
-      lang
-    })
+      lang,
+    });
 
     if (wx.onThemeChange) {
       wx.onThemeChange(({ theme }) => {
-        this.setData({ theme })
+        this.setData({ theme });
         if (this.data.theme == 'dark') {
-          wx.setTabBarStyle(darkDefaultTabBarStyle)
+          wx.setTabBarStyle(darkDefaultTabBarStyle);
         } else {
-          wx.setTabBarStyle(defaultTabBarStyle)
+          wx.setTabBarStyle(defaultTabBarStyle);
         }
-      })
+      });
     }
     wx.pageScrollTo({
       scrollTop: 0,
-      duration: 0
-    })
+      duration: 0,
+    });
   },
 
   detached() {
-    this.removeTabBarBadge()
-    this.hideTabBarRedDot()
-    this.showTabBar()
-    this.removeCustomStyle()
-    this.removeCustomItem()
+    this.removeTabBarBadge();
+    this.hideTabBarRedDot();
+    this.showTabBar();
+    this.removeCustomStyle();
+    this.removeCustomItem();
   },
 
   methods: {
     navigateBack() {
-      this.triggerEvent('unmount')
+      this.triggerEvent('unmount');
     },
 
     setTabBarBadge() {
       if (this.data.hasSetTabBarBadge) {
-        this.removeTabBarBadge()
-        return
+        this.removeTabBarBadge();
+        return;
       }
       this.setData({
-        hasSetTabBarBadge: true
-      })
+        hasSetTabBarBadge: true,
+      });
       wx.setTabBarBadge({
         index: 1,
-        text: '1'
-      })
+        text: '1',
+      });
     },
 
     removeTabBarBadge() {
       this.setData({
-        hasSetTabBarBadge: false
-      })
+        hasSetTabBarBadge: false,
+      });
       wx.removeTabBarBadge({
-        index: 1
-      })
+        index: 1,
+      });
     },
 
     showTabBarRedDot() {
       if (this.data.hasShownTabBarRedDot) {
-        this.hideTabBarRedDot()
-        return
+        this.hideTabBarRedDot();
+        return;
       }
       this.setData({
-        hasShownTabBarRedDot: true
-      })
+        hasShownTabBarRedDot: true,
+      });
       wx.showTabBarRedDot({
-        index: 1
-      })
+        index: 1,
+      });
     },
 
     hideTabBarRedDot() {
       this.setData({
-        hasShownTabBarRedDot: false
-      })
+        hasShownTabBarRedDot: false,
+      });
       wx.hideTabBarRedDot({
-        index: 1
-      })
+        index: 1,
+      });
     },
 
     showTabBar() {
-      this.setData({ hasHiddenTabBar: false })
-      wx.showTabBar()
+      this.setData({ hasHiddenTabBar: false });
+      wx.showTabBar();
     },
 
     hideTabBar() {
       if (this.data.hasHiddenTabBar) {
-        this.showTabBar()
-        return
+        this.showTabBar();
+        return;
       }
-      this.setData({ hasHiddenTabBar: true })
-      wx.hideTabBar()
+      this.setData({ hasHiddenTabBar: true });
+      wx.hideTabBar();
     },
 
     customStyle() {
       if (this.data.hasCustomedStyle) {
-        this.removeCustomStyle()
-        return
+        this.removeCustomStyle();
+        return;
       }
-      this.setData({ hasCustomedStyle: true })
+      this.setData({ hasCustomedStyle: true });
       wx.setTabBarStyle({
         color: '#FFF',
         selectedColor: '#1AAD19',
-        backgroundColor: '#000000'
-      })
+        backgroundColor: '#000000',
+      });
     },
 
     removeCustomStyle() {
-      this.setData({ hasCustomedStyle: false })
+      this.setData({ hasCustomedStyle: false });
       if (this.data.theme == 'dark') {
-        wx.setTabBarStyle(darkDefaultTabBarStyle)
+        wx.setTabBarStyle(darkDefaultTabBarStyle);
       } else {
-        wx.setTabBarStyle(defaultTabBarStyle)
+        wx.setTabBarStyle(defaultTabBarStyle);
       }
     },
 
     customItem() {
       if (this.data.hasCustomedItem) {
-        this.removeCustomItem()
-        return
+        this.removeCustomItem();
+        return;
       }
-      this.setData({ hasCustomedItem: true })
+      this.setData({ hasCustomedItem: true });
       wx.setTabBarItem({
         index: 1,
-        text: 'API'
-      })
+        text: 'API',
+      });
     },
 
     removeCustomItem() {
-      this.setData({ hasCustomedItem: false })
+      this.setData({ hasCustomedItem: false });
       wx.setTabBarItem({
         index: 1,
-        text: i18n['setTabBar0']
-      })
-    }
-  }
-})
+        text: i18n['setTabBar0'],
+      });
+    },
+  },
+});

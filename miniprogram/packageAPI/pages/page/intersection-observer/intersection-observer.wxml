@@ -3,13 +3,15 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'intersectionObserver'}}"/>
+  <template is="head" data="{{title: 'intersectionObserver'}}" />
 
   <view class="page-body">
     <view class="page-section message">
+      <!-- prettier-ignore -->
       <text wx:if="{{appear}}">
          {{t['intersection0']}}
       </text>
+      <!-- prettier-ignore -->
       <text wx:else>
         {{t['intersection1']}}
       </text>

@@ -2,32 +2,32 @@ Component({
   properties: {
     show: {
       type: Boolean,
-      value: false
+      value: false,
     },
     title: {
       type: String,
-      value: 'title'
+      value: 'title',
     },
     inputs: {
       type: Array,
-      value: [{ key: '0', name:'parameter1',placeholder:'Please enter the content' }]
+      value: [{ key: '0', name: 'parameter1', placeholder: 'Please enter the content' }],
     },
     showCancel: {
       type: Boolean,
-      value: true
+      value: true,
     },
     cancelText: {
       type: String,
-      value: 'Cancel'
+      value: 'Cancel',
     },
     confirmText: {
       type: String,
-      value: 'Sure'
-    }
+      value: 'Sure',
+    },
   },
 
   data: {
-    inputValues: {}
+    inputValues: {},
   },
 
   methods: {
@@ -36,9 +36,9 @@ Component({
       const value = e.detail.value;
       const newmap = this.data.inputValues;
       newmap[key] = value;
-      console.log(key,value);
+      console.log(key, value);
       this.setData({
-        inputValues: newmap
+        inputValues: newmap,
       });
     },
 
@@ -48,6 +48,6 @@ Component({
 
     onConfirm: function () {
       this.triggerEvent('confirm', { value: this.data.inputValues });
-    }
-  }
+    },
+  },
 });

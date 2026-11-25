@@ -21,20 +21,49 @@
         <button class="mini-btn" type="default" size="mini">{{t['button4']}}</button>
         <button class="mini-btn" type="warn" size="mini">{{t['button4']}}</button>
       </view>
-      <button type="primary" open-type="contact" bindcontact="handleContact" show-message-card="{{true}}" send-message-title="{{t['button13']}}">
+      <button
+        type="primary"
+        open-type="contact"
+        bindcontact="handleContact"
+        show-message-card="{{true}}"
+        send-message-title="{{t['button13']}}"
+      >
         {{t['button6']}}
       </button>
       <button type="primary" open-type="share">{{t['button7']}}</button>
-      <button type="primary" open-type="getPhoneNumber" bindtap="clickGetPhoneNumber" bindgetphonenumber="handleGetPhoneNumber" loading="{{isPhoneLoading}}">
+      <button
+        type="primary"
+        open-type="getPhoneNumber"
+        bindtap="clickGetPhoneNumber"
+        bindgetphonenumber="handleGetPhoneNumber"
+        loading="{{isPhoneLoading}}"
+      >
         {{t['button8']}}
       </button>
-      <button type="primary" open-type="getEmailAddress" bindtap="clickGetEmailAddress"  bindgetemailaddress="handleGetEmailAddress" loading="{{isEmailLoading}}">
+      <button
+        type="primary"
+        open-type="getEmailAddress"
+        bindtap="clickGetEmailAddress"
+        bindgetemailaddress="handleGetEmailAddress"
+        loading="{{isEmailLoading}}"
+      >
         {{t['button15']}}
       </button>
-      <button wx:if="{{canIUseGetUserProfile}}" type="primary" lang="zh_CN" bindtap="handleGetUserProfile">
+      <button
+        wx:if="{{canIUseGetUserProfile}}"
+        type="primary"
+        lang="zh_CN"
+        bindtap="handleGetUserProfile"
+      >
         {{t['button9']}}
       </button>
-      <button wx:else type="primary" open-type="getUserInfo" lang="zh_CN" bindgetuserinfo="handleGetUserInfo">
+      <button
+        wx:else
+        type="primary"
+        open-type="getUserInfo"
+        lang="zh_CN"
+        bindgetuserinfo="handleGetUserInfo"
+      >
         t{{['button9']}}
       </button>
       <button type="primary" open-type="openSetting" bindopensetting="handleOpenSetting">

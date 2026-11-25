@@ -6,7 +6,9 @@
   <button type="primary" bindtap="createDealBefore">{{t['audio-addTwo2']}}</button>
   <button bindtap="suspendB">{{t['audio-addTwo3']}}</button>
   <button bindtap="resumeB">{{t['audio-addTwo4']}}</button>
-  <button bindtap="createDynamicsCompressor">{{ isAdd ? 'Remove Compressor' : 'Add Compressor' }}</button>
+  <button bindtap="createDynamicsCompressor">
+    {{ isAdd ? 'Remove Compressor' : 'Add Compressor' }}
+  </button>
   <button bindtap="createIIRFilter">{{ isFilter ? 'Remove IIRFilter' : 'Add IIRFilter' }}</button>
   <button bindtap="createPanner">{{ isPanner ? 'Remove Panner' : 'Add Panner' }}</button>
   <button bindtap="moveRight">{{t['audio-addTwo5']}}</button>

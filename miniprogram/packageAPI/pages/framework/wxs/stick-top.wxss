@@ -1,9 +1,9 @@
-.page-banner{
-  height:200px;
+.page-banner {
+  height: 200px;
   background-color: #fff;
-  color:#fff;
+  color: #fff;
 }
-.page-group{
+.page-group {
   display: table;
   /* background-color: rgba(00, 00, 00, 1); */
   width: 100%;
@@ -12,16 +12,16 @@
   top: 0;
   left: 0;
 }
-.page-group-position{
+.page-group-position {
   position: fixed;
 }
-.page-nav-list{
-  padding:15px 0 ;
+.page-nav-list {
+  padding: 15px 0;
   display: table-cell;
   text-align: center;
   color: #07c160;
 }
-.goods-list{
+.goods-list {
   height: 300px;
   background-color: var(--weui-BG-2);
   padding: 10px;
@@ -37,5 +37,5 @@
 .item-desc {
   margin: 5px 10px 0;
   width: 100%;
-  color: var(--weui-FG-2)
+  color: var(--weui-FG-2);
 }

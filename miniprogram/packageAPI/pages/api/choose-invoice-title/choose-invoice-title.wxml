@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'chooseInvoiceTitle'}}"/>
+  <template is="head" data="{{title: 'chooseInvoiceTitle'}}" />
 
   <view class="page-body">
     <form>
@@ -22,56 +22,43 @@
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['choose-invoice3']}}</view>
             </view>
-            <view class="weui-cell__bd">
-              {{ title }}
-            </view>
+            <view class="weui-cell__bd"> {{ title }} </view>
           </view>
 
           <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['choose-invoice4']}}</view>
             </view>
-            <view class="weui-cell__bd">
-              {{taxNumber}}
-            </view>
+            <view class="weui-cell__bd"> {{taxNumber}} </view>
           </view>
 
           <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['choose-invoice5']}}</view>
             </view>
-            <view class="weui-cell__bd">
-              {{companyAddress}}
-            </view>
+            <view class="weui-cell__bd"> {{companyAddress}} </view>
           </view>
 
           <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['choose-invoice6']}}</view>
             </view>
-            <view class="weui-cell__bd">
-              {{telephone}}
-            </view>
+            <view class="weui-cell__bd"> {{telephone}} </view>
           </view>
 
           <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['choose-invoice7']}}</view>
             </view>
-            <view class="weui-cell__bd">
-              {{bankName}}
-            </view>
+            <view class="weui-cell__bd"> {{bankName}} </view>
           </view>
 
           <view class="weui-cell weui-cell_input">
             <view class="weui-cell__hd">
               <view class="weui-label">{{t['choose-invoice8']}}</view>
             </view>
-            <view class="weui-cell__bd">
-              {{bankAccount}}
-            </view>
+            <view class="weui-cell__bd"> {{bankAccount}} </view>
           </view>
-
         </view>
       </view>
     </form>

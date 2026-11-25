@@ -3,7 +3,7 @@
 <import src="../../../../common/foot_en.wxml" />
 
 <view class="container page">
-  <template is="head" data="{{title: 'get/set/ClipboardData'}}"/>
+  <template is="head" data="{{title: 'get/set/ClipboardData'}}" />
 
   <view class="page-body">
     <view class="weui-cells weui-cells_after-title">
@@ -12,7 +12,13 @@
           <view class="weui-label">{{t['clipboard3']}}</view>
         </view>
         <view class="weui-cell__bd">
-          <input class="weui-input" type="text" name="key" value="{{value}}" bindinput="valueChanged"></input>
+          <input
+            class="weui-input"
+            type="text"
+            name="key"
+            value="{{value}}"
+            bindinput="valueChanged"
+          />
         </view>
       </view>
       <view class="weui-cell weui-cell_input">
@@ -20,7 +26,7 @@
           <view class="weui-label">{{t['clipboard4']}}</view>
         </view>
         <view class="weui-cell__bd">
-          <input class="weui-input" type="text" value="{{pasted}}"></input>
+          <input class="weui-input" type="text" value="{{pasted}}" />
         </view>
       </view>
     </view>

@@ -1,6 +1,6 @@
-@import "./page/common/lib/weui-old.wxss";
+@import './page/common/lib/weui-old.wxss';
 /* @import "./page/common/lib/weui.wxss"; */
-@import "./page/common/common.wxss";
+@import './page/common/common.wxss';
 
 /* reset */
 page {
@@ -14,7 +14,7 @@ page {
   justify-content: center;
 }
 
-page>view {
+page > view {
   width: 100vw;
   max-width: 600px;
 }
@@ -54,7 +54,11 @@ input {
   min-height: 100%;
   justify-content: space-between;
   font-size: 16px;
-  font-family: -apple-system-font, Helvetica Neue, Helvetica, sans-serif;
+  font-family:
+    -apple-system-font,
+    Helvetica Neue,
+    Helvetica,
+    sans-serif;
 }
 
 .page-head {
@@ -196,7 +200,8 @@ input {
   padding-right: 0;
 }
 
-.page-section-ctn {}
+.page-section-ctn {
+}
 
 /* widget */
 .btn-area {
@@ -246,8 +251,8 @@ input {
   position: relative;
   align-items: center;
   justify-content: center;
-  background-color: #1AAD19;
-  color: #FFFFFF;
+  background-color: #1aad19;
+  color: #ffffff;
   font-size: 18px;
 }
 
@@ -263,8 +268,8 @@ input {
   position: relative;
   align-items: center;
   justify-content: center;
-  background-color: #2782D7;
-  color: #FFFFFF;
+  background-color: #2782d7;
+  color: #ffffff;
   font-size: 18px;
 }
 
@@ -280,7 +285,7 @@ input {
   position: relative;
   align-items: center;
   justify-content: center;
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
   color: #353535;
   font-size: 18px;
 }

@@ -1,5 +1,3 @@
-
-
 .page-body-info {
   margin-top: 25px;
   padding: 15px 30px;
@@ -21,5 +19,5 @@
   color: var(--weui-FG-HALF);
 }
 .device_item_hover {
-  background-color: rgba(0, 0, 0, .1);
+  background-color: rgba(0, 0, 0, 0.1);
 }
