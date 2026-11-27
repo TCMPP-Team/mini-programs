@@ -1,9 +1,9 @@
 {
 	"projectid": "1108100302_88",
 	"setting": {
-		"urlCheck": false,
+		"urlCheck": true,
 		"es6": true,
-		"postcss": false,
+		"postcss": true,
 		"minified": true,
 		"newFeature": true,
 		"autoAudits": false,
@@ -22,29 +22,59 @@
 		"showShadowRootInWxmlPanel": false,
 		"packNpmRelationList": [],
 		"ignoreUploadUnusedFiles": true,
-		"condition": false
+		"condition": false,
+		"compileWorklet": false,
+		"packNpmManually": false,
+		"minifyWXSS": true,
+		"minifyWXML": true,
+		"localPlugins": false,
+		"disableUseStrict": false,
+		"useCompilerPlugins": false,
+		"swc": false,
+		"disableSWC": true,
+		"scriptsEnable": false
 	},
 	"compileType": "miniprogram",
 	"createTime": 1679652660742,
 	"accessTime": 1679652660742,
 	"TMFappid": "1108100302",
 	"packOptions": {
-		"ignore": [],
+		"ignore": [
+			{
+				"type": "folder",
+				"value": "node_modules"
+			},
+			{
+				"type": "file",
+				"value": ".editorconfig"
+			},
+			{
+				"type": "file",
+				"value": ".eslintrc.js"
+			},
+			{
+				"type": "file",
+				"value": ".prettierrc.json"
+			},
+			{
+				"type": "file",
+				"value": ".prettierignore"
+			},
+			{
+				"type": "file",
+				"value": "package-lock.json"
+			}
+		],
 		"include": []
 	},
-	"projectname": "main-demo",
+	"projectname": "main-demo2",
 	"editorSetting": {
 		"tabIndent": "insertSpaces",
 		"tabSize": 2
 	},
 	"libVersion": "3.0.0",
-	"appid": "wx582fd5a0920beb62",
+	"appid": "wx02ca22f568f78235",
 	"TCMPPappid": "mp45991maeap3uf5",
-	"scripts": {
-		"beforeCompile": "",
-		"beforePreview": "",
-		"beforeUpload": ""
-	},
 	"TCMPPLibVersion": "2.2.4",
 	"mockConfig": {
 		"globalOpen": true,
@@ -68,7 +98,9 @@
 			}
 		]
 	},
-	"TCSASappid": "mp2imcnkr2ou32ak",
+	"simulatorPluginLibVersion": {},
+	"TCSASappid": "mpuroxeh673ez3dt",
+	"scripts": {},
 	"condition": {
 		"plugin": {
 			"current": -1,
